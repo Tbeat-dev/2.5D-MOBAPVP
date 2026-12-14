@@ -1,0 +1,470 @@
+import type { HeroId, TankId } from './catalog';
+import { HERO_TO_TANK_ID, TANK_CATALOG } from './catalog';
+
+export type AttackSchool = 'physical' | 'energy';
+
+export interface HeroSkillUiSpec {
+  key: 'Q' | 'E' | 'R';
+  nativeId?: number;
+  name: string;
+  shortName: string;
+  cooldownLabel: string;
+  cost: number;
+  costLabel: string;
+  color: string;
+  iconUrl?: string;
+  description: string;
+  maxCharges?: number;
+}
+
+export interface HeroSpec {
+  id: HeroId;
+  tankId?: TankId;
+  name: string;
+  title: string;
+  subtitle: string;
+  role: 'marksman' | 'fighter' | 'mage';
+  roleLabel: string;
+  nativeModule: string;
+  attackSchool: AttackSchool;
+  color: string;
+  accent: string;
+  avatarUrl?: string;
+  baseHp: number;
+  baseMana: number;
+  baseAd: number;
+  baseAp: number;
+  speed: number;
+  radius: number;
+  attackRange: number;
+  attackCooldown: number;
+  passiveName: string;
+  passiveSummary: string;
+  introBark: string;
+  killBark: string;
+  skills: {
+    q: HeroSkillUiSpec;
+    e: HeroSkillUiSpec;
+    r: HeroSkillUiSpec;
+  };
+}
+
+export const HERO_REGISTRY: Record<HeroId, HeroSpec> = {
+  zoro: {
+    id: 'zoro',
+    tankId: '10000077',
+    name: 'Zoro',
+    title: 'Đệ Nhất Kiếm Hào · Tam Đao Lưu',
+    subtitle: 'Tank ID 10000077 · zoro_actions',
+    role: 'fighter',
+    roleLabel: 'Đấu Sĩ · Vật Lý',
+    nativeModule: 'zoro_actions',
+    attackSchool: 'physical',
+    color: '#2f754d',
+    accent: '#4ade80',
+    avatarUrl: TANK_CATALOG['10000077'].avatarUrl,
+    baseHp: 740,
+    baseMana: 420,
+    baseAd: 64,
+    baseAp: 25,
+    speed: 230,
+    radius: 22,
+    attackRange: 336,
+    attackCooldown: 0.8,
+    passiveName: 'Dấu Ấn Ác Quỷ (351112)',
+    passiveSummary:
+      'Kỹ năng gắn Dấu Quỷ 3s: đòn chém cận chiến trúng hồi 25% AD và giảm 0.5s hồi chiêu; hạ mục tiêu có dấu hồi ngay Q.',
+    introBark: 'Tam Đao Lưu đã xuất kiếm! Không kẻ nào cản bước Đệ Nhất Kiếm Hào.',
+    killBark: 'Nhát kiếm này vẫn chưa phải giới hạn của Tam Đao Lưu!',
+    skills: {
+      q: {
+        key: 'Q',
+        nativeId: 351201,
+        name: 'Nhất Thiểm (351201)',
+        shortName: 'Nhất Thiểm',
+        cooldownLabel: '10s',
+        cost: 45,
+        costLabel: '45 MP',
+        color: '#4ade80',
+        iconUrl: '/tanks/10000077/assets/source/zh_CN/icon/buff/buff_suolong01.jpg',
+        description:
+          'Trễ 50ms rồi dịch chuyển tối đa 456, chém dải dài 432 gây 207% AD, làm chậm & cường hóa 3 đòn chém diện rộng.',
+      },
+      e: {
+        key: 'E',
+        nativeId: 351301,
+        name: 'Tam Thiên Thế Giới (351301)',
+        shortName: 'Phiền Não',
+        cooldownLabel: '1.5s · 3 lần',
+        cost: 35,
+        costLabel: '35 MP',
+        color: '#22d3ee',
+        iconUrl: '/tanks/10000077/assets/source/zh_CN/icon/buff/buff_suolong03.jpg',
+        maxCharges: 3,
+        description:
+          '3 tích trữ (hồi 10s/lần). Bắn kiếm khí xuyên tường tầm 480: 322% AD + 5% HP mất sát thương chuẩn, chậm 50%.',
+      },
+      r: {
+        key: 'R',
+        nativeId: 351401,
+        iconUrl: '/tanks/10000077/assets/source/zh_CN/icon/buff/buff_suolong01_pf02.jpg',
+        name: 'Cửu Thuật Kiếm (351401)',
+        shortName: 'Phản Kiếm',
+        cooldownLabel: '10s',
+        cost: 60,
+        costLabel: '60 MP',
+        color: '#fbbf24',
+        description:
+          'Vào thế đỡ đạn 2s: chặn đạn địch để tích lượt phản kích (150% AD xuyên tường, ấn R hoặc Chuột Phải để bắn).',
+      },
+    },
+  },
+  apocalypse: {
+    id: 'apocalypse',
+    tankId: '10000072',
+    name: 'Apocalypse',
+    title: 'Pháo Đài Khải Huyền · Liên Xạ',
+    subtitle: 'Tank ID 10000072 · apocalypse_actions',
+    role: 'marksman',
+    roleLabel: 'Xạ Thủ · Vật Lý',
+    nativeModule: 'apocalypse_actions',
+    attackSchool: 'physical',
+    color: '#376f77',
+    accent: '#e58253',
+    avatarUrl: TANK_CATALOG['10000072'].avatarUrl,
+    baseHp: 680,
+    baseMana: 420,
+    baseAd: 58,
+    baseAp: 20,
+    speed: 225,
+    radius: 22,
+    attackRange: 580,
+    attackCooldown: 0.75,
+    passiveName: 'Kiên Nghị & Bắn Nhanh',
+    passiveSummary:
+      'Đánh thường 150% AD; mỗi 3s hoặc sau Q/E/R bắn loạt 3 viên. Dưới 50% HP (30s CD): giải khống chế, hồi 10% + 4%/s (5s).',
+    introBark: 'Hệ thống nạp đạn Khải Huyền sẵn sàng — quét sạch chiến trường!',
+    killBark: 'Mục tiêu đã bị oanh kích tan tác!',
+    skills: {
+      q: {
+        key: 'Q',
+        nativeId: 346201,
+        iconUrl: '/tanks/10000072/assets/source/zh_CN/icon/buff/buff_tianqi01.jpg',
+        name: 'Chấn Động Oanh Kích (346201)',
+        shortName: 'Oanh Kích',
+        cooldownLabel: '6s',
+        cost: 40,
+        costLabel: '40 MP',
+        color: '#f97316',
+        description:
+          'Trễ 0.1s oanh kích đường thẳng 480x72 gây 150% AD, tăng 50% tốc chạy trong 2s & nạp 2 lần Liên Xạ.',
+      },
+      e: {
+        key: 'E',
+        nativeId: 346301,
+        iconUrl: '/tanks/10000072/assets/source/zh_CN/icon/buff/buff_tianqi02.jpg',
+        name: 'Phi Đạn Bạo Phá (346301)',
+        shortName: 'Phi Đạn',
+        cooldownLabel: '25s',
+        cost: 65,
+        costLabel: '65 MP',
+        color: '#ef4444',
+        description:
+          'Bắn tên lửa xuyên tường tầm 840: nổ bán kính 120 tại địch đầu tiên gây 203%–518% AD theo quãng bay + choáng 0.5s.',
+      },
+      r: {
+        key: 'R',
+        nativeId: 346401,
+        iconUrl: '/tanks/10000072/assets/source/zh_CN/tank/bullet/bullet_tianqi03.png',
+        name: 'Bách Phát Bách Trúng (346401)',
+        shortName: 'Tản Xạ',
+        cooldownLabel: '8s',
+        cost: 75,
+        costLabel: '75 MP',
+        color: '#fbbf24',
+        description:
+          'Đẩy lùi địch trong quạt 30° tầm 168 ra 240 và bắn 5 đạn (160% AD/viên, tối đa 250% lên 1 mục tiêu), làm chậm 50% 2s.',
+      },
+    },
+  },
+  chopper: {
+    id: 'chopper',
+    tankId: '10000029',
+    name: 'Chopper',
+    title: 'Bác Sĩ Tuần Lộc · Hộ Vệ Năng Lượng',
+    subtitle: 'Tank ID 10000029 · chopper_actions',
+    role: 'mage',
+    roleLabel: 'Hỗ Trợ · Năng Lượng',
+    nativeModule: 'chopper_actions',
+    attackSchool: 'energy',
+    color: '#8a6337',
+    accent: '#8bcf76',
+    avatarUrl: TANK_CATALOG['10000029'].avatarUrl,
+    baseHp: 700,
+    baseMana: 460,
+    baseAd: 34,
+    baseAp: 58,
+    speed: 222,
+    radius: 22,
+    attackRange: 480,
+    attackCooldown: 0.8,
+    passiveName: 'Khiên Kẹo Bông (304111)',
+    passiveSummary:
+      'Vào trận có khiên bằng 25% HP tối đa; khi vỡ, tự phục hồi khiên sau 15 giây.',
+    introBark: 'Đừng lo! Ta sẽ chữa trị đồng đội và thổi bay kẻ địch!',
+    killBark: 'Lộc Lộc Ba phát huy uy lực tối đa!',
+    skills: {
+      q: {
+        key: 'Q',
+        nativeId: 304201,
+        iconUrl: '/tanks/10000029/assets/source/zh_CN/icon/buff/buff_xiaolimao03.jpg',
+        name: 'Hồi Phục Đồng Đội (304201)',
+        shortName: 'Trị Liệu',
+        cooldownLabel: '6s',
+        cost: 45,
+        costLabel: '45 MP',
+        color: '#4ade80',
+        description:
+          'Hồi cho đồng đội gần con trỏ (hoặc bản thân) trong tầm 480 lượng máu 260% AP và tăng 50% tốc chạy 3s.',
+      },
+      e: {
+        key: 'E',
+        nativeId: 304301,
+        iconUrl: '/tanks/10000029/assets/source/zh_CN/icon/buff/buff_xiaolimao02.jpg',
+        name: 'Hào Quang Bảo Hộ (304301)',
+        shortName: 'Hào Quang',
+        cooldownLabel: '25s (sau 6s)',
+        cost: 70,
+        costLabel: '70 MP',
+        color: '#8bcf76',
+        description:
+          'Bật hào quang 6s (tầm 300): mỗi 0.5s hồi 70% AP cho đồng minh; bản thân giảm 50% sát thương & tăng 50% tốc chạy.',
+      },
+      r: {
+        key: 'R',
+        nativeId: 304401,
+        iconUrl: '/tanks/10000029/assets/source/zh_CN/icon/buff/buff_xiaolimao01.jpg',
+        name: 'Lộc Lộc Ba (304401)',
+        shortName: 'Sóng Đẩy',
+        cooldownLabel: '4s · 2 lần',
+        cost: 55,
+        costLabel: '55 MP',
+        color: '#34d399',
+        maxCharges: 2,
+        description:
+          '2 tích trữ (hồi 8s/lần). Sóng năng lượng tầm 600 xuyên mục tiêu gây 226% AP, chậm 40% 2s & đẩy lùi 240.',
+      },
+    },
+  },
+  panda: {
+    id: 'panda',
+    tankId: '10000003',
+    name: 'Panda',
+    title: 'Kung Fu Gấu Trúc · Đại Hiệp Mê Tung',
+    subtitle: 'Tank ID 10000003 · panda_actions',
+    role: 'fighter',
+    roleLabel: 'Đấu Sĩ · Hút Máu',
+    nativeModule: 'panda_actions',
+    attackSchool: 'physical',
+    color: '#315c86',
+    accent: '#e3a85d',
+    avatarUrl: TANK_CATALOG['10000003'].avatarUrl,
+    baseHp: 780,
+    baseMana: 420,
+    baseAd: 62,
+    baseAp: 20,
+    speed: 228,
+    radius: 22,
+    attackRange: 336,
+    attackCooldown: 0.8,
+    passiveName: 'Bánh Bao Hồi Phục (301100)',
+    passiveSummary: 'Mỗi đòn cận chiến đánh thường trúng đích hồi 1.5% HP tối đa.',
+    introBark: 'Màn thầu nóng hổi và Kung Fu Mê Tung đã sẵn sàng nhập cuộc!',
+    killBark: 'Tâm tĩnh như nước, chiêu thức dứt khoát!',
+    skills: {
+      q: {
+        key: 'Q',
+        nativeId: 301201,
+        iconUrl: '/tanks/10000003/assets/source/zh_CN/icon/buff/buff_xiongmao02.jpg',
+        name: 'Tĩnh Tâm Như Nước (301201)',
+        shortName: 'Tĩnh Tâm',
+        cooldownLabel: '8s',
+        cost: 45,
+        costLabel: '45 MP',
+        color: '#38bdf8',
+        description:
+          'Dùng được khi bị choáng! Giải khống chế, nhận khiên 15% HP (4s), kéo địch trong 192 về 72, choáng 0.5s & gây 157% AD.',
+      },
+      e: {
+        key: 'E',
+        nativeId: 301301,
+        iconUrl: '/tanks/10000003/assets/source/zh_CN/icon/buff/buff_xiongmao03.jpg',
+        name: 'Mê Tung Đại Hiệp (301301)',
+        shortName: 'Mê Tung',
+        cooldownLabel: '20s (sau 5s)',
+        cost: 60,
+        costLabel: '60 MP',
+        color: '#f59e0b',
+        description:
+          'Áp sát địch trong 336 gây 233% AD (100% hút máu), bật hào quang 5s: mỗi 0.25s gây 25% AD + hút máu + chậm 50%; phản 50% AP khi trúng đòn năng lượng.',
+      },
+      r: {
+        key: 'R',
+        nativeId: 301401,
+        iconUrl: '/tanks/10000003/assets/source/zh_CN/icon/buff/buff_xiongmao04.jpg',
+        name: 'Dã Tính Lăn Lộn (301401)',
+        shortName: 'Lăn Tròn',
+        cooldownLabel: '6s',
+        cost: 70,
+        costLabel: '70 MP',
+        color: '#fb923c',
+        description:
+          'Lăn 336 với tốc độ 720 qua địch: gây 171% AD, choáng 1s và làm chậm 50% trong 2s.',
+      },
+    },
+  },
+  thor: {
+    id: 'thor',
+    tankId: '10000039',
+    name: 'Thor',
+    title: 'Lôi Thần Asgard · Sấm Sét Hủy Diệt',
+    subtitle: 'Tank ID 10000039 · thor_actions',
+    role: 'mage',
+    roleLabel: 'Pháp Sư · Năng Lượng',
+    nativeModule: 'thor_actions',
+    attackSchool: 'energy',
+    color: '#315c86',
+    accent: '#60a5fa',
+    avatarUrl: TANK_CATALOG['10000039'].avatarUrl,
+    baseHp: 650,
+    baseMana: 480,
+    baseAd: 34,
+    baseAp: 60,
+    speed: 224,
+    radius: 22,
+    attackRange: 480,
+    attackCooldown: 0.8,
+    passiveName: 'Dấu Ấn Lôi Thần (313101)',
+    passiveSummary:
+      'Kỹ năng Q/E/R trúng máu gây thêm 3% HP tối đa sát thương chuẩn & tích dấu (4s); đủ 3 dấu làm choáng 1.5s và miễn dấu 3s.',
+    introBark: 'Sức mạnh Mjolnir hội tụ — cơn thịnh nộ của Lôi Thần giáng xuống!',
+    killBark: 'Không kẻ nào chịu nổi ba tầng Lôi Ấn!',
+    skills: {
+      q: {
+        key: 'Q',
+        nativeId: 313201,
+        iconUrl: '/tanks/10000039/assets/source/zh_CN/icon/buff/buff_leishenb1.jpg',
+        name: 'Xích Lôi (313201)',
+        shortName: 'Xích Lôi',
+        cooldownLabel: '3s · 2 lần',
+        cost: 35,
+        costLabel: '35 MP',
+        color: '#38bdf8',
+        maxCharges: 2,
+        description:
+          '2 tích trữ (hồi 6s/lần). Tia sét bám mục tiêu tầm 600 gây 193% AP, nảy tối đa 5 địch trong 336 (giảm 25%/lần nảy).',
+      },
+      e: {
+        key: 'E',
+        nativeId: 313301,
+        iconUrl: '/tanks/10000039/assets/source/zh_CN/icon/buff/buff_leishenk.jpg',
+        name: 'Búa Sét (313301)',
+        shortName: 'Búa Sét',
+        cooldownLabel: '25s',
+        cost: 70,
+        costLabel: '70 MP',
+        color: '#818cf8',
+        description:
+          'Trễ 0.15s ném búa tầm 720: nổ 170% AP bán kính 192 & để lại trường sét 4s (tồn tại cả khi chết), giật 4 lần x 85% AP + chậm 50%.',
+      },
+      r: {
+        key: 'R',
+        nativeId: 313401,
+        iconUrl: '/tanks/10000039/assets/source/zh_CN/icon/buff/buff_leishenr.jpg',
+        name: 'Thiên Lôi (313401)',
+        shortName: 'Thiên Lôi',
+        cooldownLabel: '8s',
+        cost: 80,
+        costLabel: '80 MP',
+        color: '#fbbf24',
+        description:
+          'Đánh dấu vị trí trong tầm 600, sau 0.6s sét đánh bán kính 120 gây 229% AP năng lượng + choáng 1s.',
+      },
+    },
+  },
+  kaelen: {
+    id: 'kaelen',
+    name: 'Kaelen',
+    title: 'Vệ Binh Tinh Tú',
+    subtitle: 'Original Aether Rift Hero',
+    role: 'marksman',
+    roleLabel: 'Xạ Thủ · Hỗn Hợp',
+    nativeModule: 'kaelen_builtin',
+    attackSchool: 'physical',
+    color: '#173357',
+    accent: '#3bf0e4',
+    baseHp: 620,
+    baseMana: 420,
+    baseAd: 54,
+    baseAp: 25,
+    speed: 225,
+    radius: 18,
+    attackRange: 255,
+    attackCooldown: 0.567,
+    passiveName: 'Tia Tinh Quang',
+    passiveSummary: 'Xạ thủ cơ động tầm xa với kỹ năng xuyên phá và tia laze toàn bản đồ.',
+    introBark: 'Vì trật tự Hextech! Hôm nay Cổ Ngữ Xanh sẽ tỏa sáng.',
+    killBark: 'Ánh sao không bao giờ trượt mục tiêu!',
+    skills: {
+      q: {
+        key: 'Q',
+        name: 'Mũi Tên Xuyên Phá',
+        shortName: 'Xuyên Phá',
+        cooldownLabel: '4.5s',
+        cost: 45,
+        costLabel: '45 MP',
+        color: '#3bf0e4',
+        description: 'Bắn mũi tên năng lượng xuyên tất cả mục tiêu và làm chậm 1.8s.',
+      },
+      e: {
+        key: 'E',
+        name: 'Vùng Cấm Cổ Ngữ',
+        shortName: 'Vùng Cấm',
+        cooldownLabel: '7.5s',
+        cost: 65,
+        costLabel: '65 MP',
+        color: '#a6fff8',
+        description: 'Đặt vòng cổ ngữ tại con trỏ, phát nổ sau 0.6s gây sát thương & choáng 1.25s.',
+      },
+      r: {
+        key: 'R',
+        name: 'Phán Quyết Tinh Tú',
+        shortName: 'Phán Quyết',
+        cooldownLabel: '18s',
+        cost: 100,
+        costLabel: '100 MP',
+        color: '#ffd166',
+        description: 'Bắn tia laser siêu trường xuyên toàn bản đồ.',
+      },
+    },
+  },
+};
+
+export const PLAYABLE_HERO_ORDER: HeroId[] = [
+  'zoro',
+  'apocalypse',
+  'chopper',
+  'panda',
+  'thor',
+  'kaelen',
+];
+
+export const FIVE_TANK_IDS: HeroId[] = ['zoro', 'apocalypse', 'chopper', 'panda', 'thor'];
+
+export function getHeroSpec(heroId?: HeroId): HeroSpec {
+  return (heroId && HERO_REGISTRY[heroId]) || HERO_REGISTRY.zoro;
+}
+
+export function getTankIdForHero(heroId?: HeroId): TankId | undefined {
+  return heroId ? HERO_TO_TANK_ID[heroId] : undefined;
+}
