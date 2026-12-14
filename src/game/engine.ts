@@ -125,6 +125,9 @@ export interface ActorSnapshot {
   swordLevel: number;
 }
 
+const VOICE_AUDIBLE_DISTANCE = 820;
+const SKILL_AUDIO_AUDIBLE_DISTANCE = 1080;
+
 export interface EnemySnapshot {
   id: number;
   kind: Enemy['kind'];
@@ -806,10 +809,6 @@ export class GameEngine {
     const code = e.code;
     if (
       code === 'Space' ||
-      code === 'ArrowUp' ||
-      code === 'ArrowDown' ||
-      code === 'ArrowLeft' ||
-      code === 'ArrowRight' ||
       this.isActionCode(code)
     ) {
       e.preventDefault();
@@ -1030,6 +1029,32 @@ export class GameEngine {
     return actor.isBot ? 'bot' : 'player';
   }
 
+  private getSpatialAudioScale(sourceX: number, sourceY: number, maxDistance: number): number {
+    const distance = Math.hypot(sourceX - this.player.x, sourceY - this.player.y);
+    if (distance >= maxDistance) return 0;
+    const t = distance / maxDistance;
+    return 1 - t * t * (3 - 2 * t);
+  }
+
+  private playSpatialClip(
+    url: string | null | undefined,
+    volume: number,
+    source: { x: number; y: number },
+    maxDistance = SKILL_AUDIO_AUDIBLE_DISTANCE
+  ): void {
+    const distanceScale = this.getSpatialAudioScale(source.x, source.y, maxDistance);
+    if (distanceScale <= 0) return;
+    this.sfx.playClip(url, volume * distanceScale);
+  }
+
+  private getActorSkillAudioScale(actor: Player): number {
+    return this.getSpatialAudioScale(actor.x, actor.y, SKILL_AUDIO_AUDIBLE_DISTANCE);
+  }
+
+  private playActorOrbCast(actor: Player): void {
+    this.sfx.playOrbCast(this.getActorSkillAudioScale(actor));
+  }
+
   private triggerTankSpriteAttack(actor: Player): void {
     const duration = getTankSpriteAttackDuration(actor.heroId);
     if (duration > 0) actor.spriteAttackTimer = duration;
@@ -1046,6 +1071,8 @@ export class GameEngine {
     }
   ): boolean {
     if (!hasHeroVoice(actor.heroId)) return false;
+    const distanceScale = this.getSpatialAudioScale(actor.x, actor.y, VOICE_AUDIBLE_DISTANCE);
+    if (distanceScale <= 0) return false;
     const channelKey = actor.isBot ? 'voice:bot' : 'voice:player';
     let variantIdx = opts?.variantIndex;
     if (variantIdx === undefined) {
@@ -1055,7 +1082,7 @@ export class GameEngine {
     }
     const url = pickHeroVoiceUrl(actor.heroId, event, variantIdx);
     return this.sfx.playVoice(channelKey, url, {
-      volume: opts?.volume ?? (actor.isBot ? 0.45 : 0.78),
+      volume: (opts?.volume ?? (actor.isBot ? 0.45 : 0.78)) * distanceScale,
       priority: opts?.priority ?? 1,
       cooldownMs: opts?.cooldownMs,
       cooldownKey: `${channelKey}:${event}`,
@@ -1258,7 +1285,7 @@ export class GameEngine {
           this.spawnFloatingText(p.x, p.y - 28, `+${heal}`, '#4ade80', 0.9);
         }
         const cat = getTankCatalog('chopper');
-        this.sfx.playClip(cat?.sounds.eBuff, 0.3);
+        this.playSpatialClip(cat?.sounds.eBuff, 0.3, p);
       }
       if (p.chopperAura.remaining <= 0) {
         p.chopperAura = null;
@@ -1451,10 +1478,38 @@ export class GameEngine {
       }
       if (anyHit) this.hitstopTimer = Math.max(this.hitstopTimer, 0.045);
 
-      this.spawnSpriteEffect('skill_suolong02', dest.x, qVfxY, dashAngle, 1.2, false, false, '10000077');
-      this.spawnSpriteEffect('buff_suolong01', dest.x, qVfxY, 0, 0.94, true, true, '10000077', 'zoroScatter', owner);
+      this.spawnSpriteEffect(
+        'skill_suolong02',
+        dest.x,
+        qVfxY,
+        dashAngle,
+        1.2,
+        false,
+        false,
+        '10000077',
+        undefined,
+        owner,
+        1,
+        undefined,
+        false
+      );
+      this.spawnSpriteEffect(
+        'buff_suolong01',
+        dest.x,
+        qVfxY,
+        0,
+        0.94,
+        true,
+        true,
+        '10000077',
+        'zoroScatter',
+        owner,
+        1,
+        undefined,
+        false
+      );
       this.spawnBurst(dest.x, qVfxY, 16, ZORO_SKINS[p.zoroSkin].accentColor, 60, 220, 3.5, true);
-      this.sfx.playClip(cat.sounds.q, 0.65);
+      this.playSpatialClip(cat.sounds.q, 0.65, p);
       this.playActorVoice(p, 'skillQ', { priority: 2, cooldownMs: 300 });
       this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.28);
       return;
@@ -1602,7 +1657,7 @@ export class GameEngine {
           this.spawnBurst(bx, by, 2, '#e0f2fe', 25, 110, 2.2, true);
         }
         this.spawnSpriteEffect('buff_tianqi03', p.x, p.y, 0, 0.52, true, false, '10000072', undefined, owner);
-        this.sfx.playClip(cat.sounds.q, 0.6);
+        this.playSpatialClip(cat.sounds.q, 0.6, p);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.26);
       } else if (slot === 'e') {
         const sb = cat.skillBullets.e!;
@@ -1645,7 +1700,7 @@ export class GameEngine {
         this.spawnSpriteEffect('tianqi02_blow', p.x + dirX * 24, p.y + dirY * 24, aimAngle, 0.48, false, false, '10000072', undefined, owner, 1.2);
         this.spawnBurst(p.x + dirX * 24, p.y + dirY * 24, 10, '#38bdf8', 50, 190, 3.0, true);
         this.spawnBurst(p.x + dirX * 24, p.y + dirY * 24, 8, '#f97316', 40, 170, 2.8, true);
-        this.sfx.playClip(cat.sounds.e, 0.65);
+        this.playSpatialClip(cat.sounds.e, 0.65, p);
       } else if (slot === 'r') {
         const dirX = Math.cos(aimAngle);
         const dirY = Math.sin(aimAngle);
@@ -1746,7 +1801,7 @@ export class GameEngine {
         }
         this.spawnBurst(p.x + dirX * 26, p.y + dirY * 26, 16, '#fbbf24', 80, 260, 3.6, true);
         this.spawnBurst(p.x + dirX * 26, p.y + dirY * 26, 12, '#38bdf8', 70, 230, 3.2, true);
-        this.sfx.playClip(cat.sounds.r, 0.65);
+        this.playSpatialClip(cat.sounds.r, 0.65, p);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.38);
       }
       return;
@@ -1818,7 +1873,7 @@ export class GameEngine {
         }
         this.spawnSpriteEffect('skill_xiongmao01', p.x, p.y, 0, 0.52, false, false, '10000003');
         this.spawnSpriteEffect('buff_xiongmao01', p.x, p.y, 0, 0.48, true, true, '10000003', 'pandaShield', owner);
-        this.sfx.playClip(cat.sounds.q, 0.65);
+        this.playSpatialClip(cat.sounds.q, 0.65, p);
         return;
       }
 
@@ -1850,7 +1905,7 @@ export class GameEngine {
           });
           this.spawnSpriteEffect('blow_xiongmao_k', opp.x, opp.y, 0, 0.52, false, false, '10000003');
           this.spawnSpriteEffect('buff_xiongmao02', p.x, p.y, 0, 0.55, true, true, '10000003', 'pandaAura', owner);
-          this.sfx.playClip(cat.sounds.e, 0.65);
+          this.playSpatialClip(cat.sounds.e, 0.65, p);
           return;
         }
 
@@ -1877,7 +1932,7 @@ export class GameEngine {
         this.damageEnemy(target, dmg, aimAngle, 90, true, true, { lifesteal: 1.0 });
         this.spawnSpriteEffect('blow_xiongmao_k', target.x, target.y, 0, 0.52, false, false, '10000003');
         this.spawnSpriteEffect('buff_xiongmao02', p.x, p.y, 0, 0.55, true, true, '10000003', 'pandaAura', owner);
-        this.sfx.playClip(cat.sounds.e, 0.65);
+        this.playSpatialClip(cat.sounds.e, 0.65, p);
         return;
       }
     }
@@ -1936,7 +1991,7 @@ export class GameEngine {
         impactAnimScale: 0.95,
         elapsed: 0,
       });
-      this.sfx.playThorHammerThrow(p.isBot ? 0.55 : 0.9);
+      this.sfx.playThorHammerThrow((p.isBot ? 0.55 : 0.9) * this.getActorSkillAudioScale(p));
     }
   }
 
@@ -1973,7 +2028,7 @@ export class GameEngine {
       isSpherical: true,
       elapsed: 0,
     });
-    this.sfx.playClip(cat.sounds.basic, p.isBot ? 0.28 : 0.42);
+    this.playSpatialClip(cat.sounds.basic, p.isBot ? 0.28 : 0.42, p);
   }
 
   private performActorBasicAttack(p: Player, angle: number): void {
@@ -2051,7 +2106,12 @@ export class GameEngine {
         vfxScale,
         false,
         false,
-        '10000077'
+        '10000077',
+        undefined,
+        this.getActorOwnerKey(p),
+        1,
+        undefined,
+        false
       );
 
       let anyHit = false;
@@ -2062,8 +2122,22 @@ export class GameEngine {
           if (opp.oniMarkTimer > 0) {
             const heal = triggerZoroOniMarkHit(p);
             opp.oniMarkTimer = 3.0;
-            this.spawnSpriteEffect('skill_suolong01', opp.x, opp.y, angle, 0.78, false, false, '10000077');
-            this.sfx.playClip(cat.sounds.basicImpact, 0.55);
+            this.spawnSpriteEffect(
+              'skill_suolong01',
+              opp.x,
+              opp.y,
+              angle,
+              0.78,
+              false,
+              false,
+              '10000077',
+              undefined,
+              this.getActorOwnerKey(p),
+              1,
+              undefined,
+              false
+            );
+            this.playSpatialClip(cat.sounds.basicImpact, 0.55, opp);
             this.spawnFloatingText(p.x, p.y - 30, `+${heal} HP`, '#4ade80', 0.95);
           }
           this.damageFighter(opp, p, dmg, p.x, p.y, {
@@ -2080,8 +2154,22 @@ export class GameEngine {
             if (en.oniMarkTimer > 0) {
               const heal = triggerZoroOniMarkHit(p);
               en.oniMarkTimer = 3.0;
-              this.spawnSpriteEffect('skill_suolong01', en.x, en.y, angle, 0.78, false, false, '10000077');
-              this.sfx.playClip(cat.sounds.basicImpact, 0.55);
+              this.spawnSpriteEffect(
+                'skill_suolong01',
+                en.x,
+                en.y,
+                angle,
+                0.78,
+                false,
+                false,
+                '10000077',
+                undefined,
+                this.getActorOwnerKey(p),
+                1,
+                undefined,
+                false
+              );
+              this.playSpatialClip(cat.sounds.basicImpact, 0.55, en);
               this.spawnFloatingText(p.x, p.y - 30, `+${heal} HP`, '#4ade80', 0.95);
             }
             this.damageEnemy(en, dmg, angle, knockback, isScatter || isFinisher, false, { suppressHitVfx: true });
@@ -2092,9 +2180,12 @@ export class GameEngine {
       if (anyHit) {
         this.hitstopTimer = Math.max(this.hitstopTimer, isScatter || isFinisher ? 0.05 : 0.028);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + (isScatter || isFinisher ? 0.38 : 0.2));
-        this.sfx.playHit(isScatter || isFinisher);
+        this.sfx.playHit(
+          isScatter || isFinisher,
+          this.getSpatialAudioScale(p.x, p.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+        );
       }
-      this.sfx.playClip(cat.sounds.basic, p.isBot ? 0.32 : 0.5);
+      this.playSpatialClip(cat.sounds.basic, p.isBot ? 0.32 : 0.5, p);
       this.playActorVoice(p, 'attack', {
         priority: 1,
         cooldownMs: p.comboStep === 3 ? 1400 : 2600,
@@ -2156,7 +2247,7 @@ export class GameEngine {
         impactAnimScale: 0.44,
         elapsed: 0,
       });
-      this.sfx.playClip(cat.sounds.basic, p.isBot ? 0.3 : 0.45);
+      this.playSpatialClip(cat.sounds.basic, p.isBot ? 0.3 : 0.45, p);
       this.playActorVoice(p, 'attack', { priority: 1, cooldownMs: 2600 });
       return;
     }
@@ -2227,9 +2318,9 @@ export class GameEngine {
       if (anyHit) {
         this.hitstopTimer = Math.max(this.hitstopTimer, isFinisher ? 0.045 : 0.025);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + (isFinisher ? 0.36 : 0.2));
-        this.sfx.playHit(isFinisher);
+        this.sfx.playHit(isFinisher, this.getSpatialAudioScale(p.x, p.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
       }
-      this.sfx.playClip(cat.sounds.basic, p.isBot ? 0.32 : 0.5);
+      this.playSpatialClip(cat.sounds.basic, p.isBot ? 0.32 : 0.5, p);
       return;
     }
 
@@ -2268,7 +2359,7 @@ export class GameEngine {
       impactAnimScale: 0.72,
       elapsed: 0,
     });
-    this.sfx.playClip(cat.sounds.basic, p.isBot ? 0.3 : 0.45);
+    this.playSpatialClip(cat.sounds.basic, p.isBot ? 0.3 : 0.45, p);
   }
 
   private tryActorCastQ(p: Player, aimX: number, aimY: number): boolean {
@@ -2319,7 +2410,7 @@ export class GameEngine {
         this.spawnSpriteEffect('fxstart_huifu', p.x, p.y, 0, 0.48, true, false, '10000029', undefined, owner);
         this.spawnSpriteEffect('buff_speed', p.x, p.y, 0, 0.45, true, true, '10000029', 'speedBoost', owner);
         this.spawnFloatingText(p.x, p.y - 34, `+${healAmt} HP`, '#4ade80', 1.1);
-        this.sfx.playClip(cat.sounds.q, 0.6);
+        this.playSpatialClip(cat.sounds.q, 0.6, p);
         this.playActorVoice(p, 'skillQ', { priority: 2, cooldownMs: 300 });
         return true;
       }
@@ -2406,7 +2497,7 @@ export class GameEngine {
           isSpherical: true,
           elapsed: 0,
         });
-        this.sfx.playClip(cat.sounds.q, 0.62);
+        this.playSpatialClip(cat.sounds.q, 0.62, p);
         return true;
       }
       case 'kaelen':
@@ -2438,7 +2529,7 @@ export class GameEngine {
           slowPct: 0.4,
           elapsed: 0,
         });
-        this.sfx.playOrbCast();
+        this.playActorOrbCast(p);
         return true;
       }
     }
@@ -2505,9 +2596,14 @@ export class GameEngine {
           1.14,
           false,
           false,
-          '10000077'
+          '10000077',
+          undefined,
+          owner,
+          1,
+          undefined,
+          false
         );
-        this.sfx.playClip(cat.sounds.e, 0.65);
+        this.playSpatialClip(cat.sounds.e, 0.65, p);
         this.playActorVoice(p, 'skillE', { priority: 2, cooldownMs: 250 });
         return true;
       }
@@ -2552,7 +2648,7 @@ export class GameEngine {
         });
         this.spawnSpriteEffect('skill_xiaolimao02', p.x, p.y, 0, 0.48, true, false, '10000029', undefined, owner);
         this.spawnSpriteEffect('buff_xiaolimao02', p.x, p.y, 0, 0.55, true, true, '10000029', 'chopperAura', owner);
-        this.sfx.playClip(cat.sounds.e, 0.65);
+        this.playSpatialClip(cat.sounds.e, 0.65, p);
         this.playActorVoice(p, 'skillE', { priority: 2, cooldownMs: 300 });
         return true;
       }
@@ -2630,7 +2726,7 @@ export class GameEngine {
           explosionRadius: 68,
           elapsed: 0,
         });
-        this.sfx.playOrbCast();
+        this.playActorOrbCast(p);
         this.spawnBurst(
           p.x + Math.cos(aimAngle) * 18,
           p.y + Math.sin(aimAngle) * 18,
@@ -2687,8 +2783,22 @@ export class GameEngine {
           elapsed: 0,
         });
 
-        this.spawnSpriteEffect('skill_suolong05', p.x, p.y, 0, 0.95, false, false, '10000077');
-        this.sfx.playClip(cat.sounds.rProjectile, 0.68);
+        this.spawnSpriteEffect(
+          'skill_suolong05',
+          p.x,
+          p.y,
+          0,
+          0.95,
+          false,
+          false,
+          '10000077',
+          undefined,
+          owner,
+          1,
+          undefined,
+          false
+        );
+        this.playSpatialClip(cat.sounds.rProjectile, 0.68, p);
         this.playActorVoice(p, 'skillR', { priority: 2, variantIndex: 1 });
         this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.42);
         return true;
@@ -2703,8 +2813,22 @@ export class GameEngine {
       p.facingAngle = aimAngle;
       p.attackTimer = 0.24;
       p.parryTimer = 2.0;
-      this.spawnSpriteEffect('skill_suolong04', p.x, p.y, 0, 0.85, true, true, '10000077', 'zoroParry', owner);
-      this.sfx.playClip(cat.sounds.r, 0.68);
+      this.spawnSpriteEffect(
+        'skill_suolong04',
+        p.x,
+        p.y,
+        0,
+        0.85,
+        true,
+        true,
+        '10000077',
+        'zoroParry',
+        owner,
+        1,
+        undefined,
+        false
+      );
+      this.playSpatialClip(cat.sounds.r, 0.68, p);
       this.playActorVoice(p, 'skillR', { priority: 2, variantIndex: 0 });
       this.spawnFloatingText(p.x, p.y - 34, 'ĐỠ ĐÒN TAM ĐAO!', '#fbbf24', 1.1);
       return true;
@@ -2820,7 +2944,7 @@ export class GameEngine {
         );
         this.spawnBurst(p.x + dirX * 26, p.y + dirY * 26, 14, '#f472b6', 60, 210, 3.6, true);
         this.spawnBurst(p.x + dirX * 26, p.y + dirY * 26, 10, '#34d399', 50, 180, 3.2, true);
-        this.sfx.playClip(cat.sounds.r, 0.65);
+        this.playSpatialClip(cat.sounds.r, 0.65, p);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.24);
         this.playActorVoice(p, 'skillR', { priority: 2, cooldownMs: 250 });
         return true;
@@ -2851,7 +2975,7 @@ export class GameEngine {
           hitIds: new Set(),
         };
         this.spawnSpriteEffect('buff_xiongmao03', p.x, p.y, 0, 0.55, true, true, '10000003', 'pandaRoll', owner);
-        this.sfx.playClip(cat.sounds.r, 0.65);
+        this.playSpatialClip(cat.sounds.r, 0.65, p);
         return true;
       }
       case 'thor': {
@@ -2884,7 +3008,7 @@ export class GameEngine {
           tickTimer: 0,
           ticksLeft: 0,
         });
-        this.sfx.playThorRCast(p.isBot ? 0.55 : 0.85);
+        this.sfx.playThorRCast((p.isBot ? 0.55 : 0.85) * this.getActorSkillAudioScale(p));
         return true;
       }
       case 'kaelen':
@@ -2915,7 +3039,7 @@ export class GameEngine {
             elapsed: 0,
           });
         }
-        this.sfx.playOrbCast();
+        this.playActorOrbCast(p);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.4);
         return true;
       }
@@ -3224,7 +3348,7 @@ export class GameEngine {
     if (anyHit) {
       this.hitstopTimer = Math.max(this.hitstopTimer, stats.hitstop);
       this.shakeTrauma = Math.min(1, this.shakeTrauma + (isCrit ? 0.5 : 0.28));
-      this.sfx.playHit(isCrit);
+      this.sfx.playHit(isCrit, this.getSpatialAudioScale(en.x, en.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
     }
   }
 
@@ -3274,7 +3398,7 @@ export class GameEngine {
         this.spawnSpriteEffect('slow', en.x, en.y, 0, 0.82, false, false, '10000039');
         this.spawnSpriteEffect('normal_bullet_blow02', en.x, en.y, 0, 0.75, false, false, '10000039');
         this.spawnThorElectricBurst(en.x, en.y, 'medium');
-        this.sfx.playThorMarkStun(0.75);
+        this.sfx.playThorMarkStun(0.75 * this.getSpatialAudioScale(en.x, en.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
         this.spawnFloatingText(en.x, en.y - 36, 'LÔI ẤN CHOÁNG!', '#60a5fa', 1.05);
       }
     }
@@ -3403,7 +3527,7 @@ export class GameEngine {
         this.spawnSpriteEffect('slow', victim.x, victim.y, 0, 0.82, false, false, '10000039');
         this.spawnSpriteEffect('normal_bullet_blow02', victim.x, victim.y, 0, 0.75, false, false, '10000039');
         this.spawnThorElectricBurst(victim.x, victim.y, 'medium');
-        this.sfx.playThorMarkStun(0.75);
+        this.sfx.playThorMarkStun(0.75 * this.getSpatialAudioScale(victim.x, victim.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
         this.spawnFloatingText(victim.x, victim.y - 36, 'LÔI ẤN CHOÁNG!', '#60a5fa', 1.05);
       }
     }
@@ -3465,7 +3589,10 @@ export class GameEngine {
     if (isBotVictim) {
       this.shakeTrauma = Math.min(1, this.shakeTrauma + (opts?.isCrit ? 0.36 : 0.22));
       this.hitstopTimer = Math.max(this.hitstopTimer, opts?.isCrit ? 0.04 : 0.025);
-      this.sfx.playHit(Boolean(opts?.isCrit));
+      this.sfx.playHit(
+        Boolean(opts?.isCrit),
+        this.getSpatialAudioScale(victim.x, victim.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+      );
     } else {
       this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.45);
       this.hitstopTimer = Math.max(this.hitstopTimer, 0.04);
@@ -3482,7 +3609,7 @@ export class GameEngine {
         this.playActorVoice(victim, 'dead', { priority: 3 });
       } else if (victim.tankId) {
         const cat = getTankCatalog(victim.heroId);
-        if (cat?.sounds.death) this.sfx.playClip(cat.sounds.death, 0.55);
+        if (cat?.sounds.death) this.playSpatialClip(cat.sounds.death, 0.55, victim);
       }
       if (isBotVictim) {
         this.kills += 1;
@@ -3650,7 +3777,9 @@ export class GameEngine {
             this.spawnThorLightningArc(z.x, z.y, px, py);
           }
           this.spawnThorElectricBurst(z.x, z.y, 'heavy');
-          this.sfx.playThorRStrike(fromBot ? 0.6 : 0.95);
+          this.sfx.playThorRStrike(
+            (fromBot ? 0.6 : 0.95) * this.getSpatialAudioScale(z.x, z.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+          );
           if (this.mode === 'pvp') {
             const target = fromBot ? this.player : this.bot;
             const attacker = fromBot ? this.bot : this.player;
@@ -3720,7 +3849,9 @@ export class GameEngine {
             z.tickTimer += 0.9;
             z.ticksLeft -= 1;
             this.spawnThorElectricBurst(z.x, z.y, 'light');
-            this.sfx.playThorFieldTick(fromBot ? 0.45 : 0.75);
+            this.sfx.playThorFieldTick(
+              (fromBot ? 0.45 : 0.75) * this.getSpatialAudioScale(z.x, z.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+            );
             if (this.mode === 'pvp') {
               const target = fromBot ? this.player : this.bot;
               const attacker = fromBot ? this.bot : this.player;
@@ -3892,7 +4023,10 @@ export class GameEngine {
     this.spawnSpriteEffect('normal_bullet_blow02', proj.x, proj.y, 0, 1.25, false, false, '10000039');
     this.spawnSpriteEffect('slow01', proj.x, proj.y, 0, 1.65, false, false, '10000039');
     this.spawnThorElectricBurst(proj.x, proj.y, 'heavy');
-    this.sfx.playThorHammerDetonate(proj.fromPlayer ? 0.9 : 0.55);
+    this.sfx.playThorHammerDetonate(
+      (proj.fromPlayer ? 0.9 : 0.55) *
+        this.getSpatialAudioScale(proj.x, proj.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+    );
 
     if (this.mode === 'pvp') {
       const target = proj.fromPlayer ? this.bot : this.player;
@@ -4167,7 +4301,7 @@ export class GameEngine {
               }
               this.hitstopTimer = Math.max(this.hitstopTimer, 0.04);
               this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.34);
-              this.sfx.playHit(true);
+              this.sfx.playHit(true, this.getSpatialAudioScale(en.x, en.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
             } else {
               if (proj.slowDuration && proj.slowDuration > 0) {
                 en.slowTimer = Math.max(en.slowTimer, proj.slowDuration);
@@ -4194,9 +4328,23 @@ export class GameEngine {
               if (proj.isZoroBasic && en.oniMarkTimer > 0 && this.player.heroId === 'zoro') {
                 const heal = triggerZoroOniMarkHit(this.player);
                 en.oniMarkTimer = 3.0;
-                this.spawnSpriteEffect('skill_suolong01', en.x, en.y, 0, 0.72, false, false, '10000077');
+                this.spawnSpriteEffect(
+                  'skill_suolong01',
+                  en.x,
+                  en.y,
+                  0,
+                  0.72,
+                  false,
+                  false,
+                  '10000077',
+                  undefined,
+                  proj.fromPlayer ? 'player' : 'bot',
+                  1,
+                  undefined,
+                  false
+                );
                 const zCat = getTankCatalog('zoro');
-                this.sfx.playClip(zCat?.sounds.basicImpact, 0.55);
+                this.playSpatialClip(zCat?.sounds.basicImpact, 0.55, en);
                 this.spawnFloatingText(this.player.x, this.player.y - 30, `+${heal} HP`, '#4ade80', 0.95);
               }
               if (proj.isPandaBasic && this.player.heroId === 'panda') {
@@ -4254,7 +4402,10 @@ export class GameEngine {
                 }
                 if (nextTarget) {
                   this.spawnThorLightningArc(en.x, en.y, nextTarget.x, nextTarget.y);
-                  this.sfx.playThorChainBounce(proj.fromPlayer ? 0.75 : 0.45);
+                  this.sfx.playThorChainBounce(
+                    (proj.fromPlayer ? 0.75 : 0.45) *
+                      this.getSpatialAudioScale(en.x, en.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+                  );
                   const nextAng = Math.atan2(nextTarget.y - en.y, nextTarget.x - en.x);
                   this.projectiles.push({
                     ...proj,

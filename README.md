@@ -14,11 +14,25 @@
   - `sylvan-sanctum.html` — Bản đóng gói HTML độc lập để tải về.
 - `docs/` — Tài liệu kỹ thuật (`3D_SKILL_VFX_GUIDE.md`).
 
+## Chạy local trên Windows
+
+Cần cài Node.js và npm. Mở `run-local.bat` trong thư mục dự án; lần đầu chạy, script sẽ cài các package cần thiết rồi khởi động server.
+
+Hoặc chạy trong PowerShell:
+
+```powershell
+npm install
+npm run dev:local
+```
+
+Mở **http://127.0.0.1:3000** trong trình duyệt. Nhấn `Ctrl+C` trong cửa sổ terminal để dừng server.
+
 ## Lệnh phát triển
 
 ```bash
-npm run dev     # Chạy dev server tại cổng 3000
-npm run lint    # Kiểm tra TypeScript (tsc --noEmit)
-npm test        # Chạy toàn bộ unit test
-npm run build   # Đóng gói production vào dist/
+npm run dev:local # Chạy local tại http://127.0.0.1:3000
+npm run dev       # Chạy dev server trên các giao diện mạng tại cổng 3000
+npm run lint      # Kiểm tra TypeScript (tsc --noEmit)
+npm test          # Chạy toàn bộ unit test
+npm run build     # Đóng gói production vào dist/
 ```

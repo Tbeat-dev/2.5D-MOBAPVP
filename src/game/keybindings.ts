@@ -13,13 +13,28 @@ export type KeyAction =
 
 export type KeyBindings = Record<KeyAction, string>;
 
-export const KEYBIND_STORAGE_KEY = 'sylvan-sanctum-keybinds-v1';
+export const KEYBIND_STORAGE_KEY = 'sylvan-sanctum-keybinds-v2';
+const LEGACY_KEYBIND_STORAGE_KEY = 'sylvan-sanctum-keybinds-v1';
 
 export const HEAL_SPELL_COOLDOWN = 60;
 export const FLASH_SPELL_COOLDOWN = 120;
 export const FLASH_SPELL_RANGE = 320;
 
 export const DEFAULT_KEY_BINDINGS: KeyBindings = {
+  moveUp: 'KeyW',
+  moveDown: 'KeyS',
+  moveLeft: 'KeyA',
+  moveRight: 'KeyD',
+  basicAttack: 'KeyJ',
+  skillQ: 'KeyQ',
+  skillE: 'KeyR',
+  skillR: 'KeyE',
+  spellHeal: 'Digit1',
+  spellFlash: 'KeyF',
+  openChest: 'Space',
+};
+
+const LEGACY_DEFAULT_KEY_BINDINGS: KeyBindings = {
   moveUp: 'ArrowUp',
   moveDown: 'ArrowDown',
   moveLeft: 'ArrowLeft',
@@ -170,8 +185,21 @@ export function sanitizeKeyBindings(raw: Partial<Record<KeyAction, unknown>> | n
 export function loadSavedKeyBindings(): KeyBindings {
   try {
     const raw = localStorage.getItem(KEYBIND_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_KEY_BINDINGS };
-    return sanitizeKeyBindings(JSON.parse(raw) as Partial<Record<KeyAction, unknown>>);
+    if (raw) {
+      return sanitizeKeyBindings(JSON.parse(raw) as Partial<Record<KeyAction, unknown>>);
+    }
+
+    const legacyRaw = localStorage.getItem(LEGACY_KEYBIND_STORAGE_KEY);
+    if (!legacyRaw) return { ...DEFAULT_KEY_BINDINGS };
+
+    const legacy = JSON.parse(legacyRaw) as Partial<Record<KeyAction, unknown>>;
+    const migrated: Partial<Record<KeyAction, unknown>> = { ...legacy };
+    for (const action of KEYBIND_ORDER) {
+      if (legacy[action] === LEGACY_DEFAULT_KEY_BINDINGS[action]) {
+        migrated[action] = DEFAULT_KEY_BINDINGS[action];
+      }
+    }
+    return sanitizeKeyBindings(migrated);
   } catch {
     return { ...DEFAULT_KEY_BINDINGS };
   }

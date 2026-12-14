@@ -49,8 +49,8 @@ const WASD_PRESET_BINDINGS: KeyBindings = {
   moveRight: 'KeyD',
   basicAttack: 'KeyJ',
   skillQ: 'KeyQ',
-  skillE: 'KeyE',
-  skillR: 'KeyR',
+  skillE: 'KeyR',
+  skillR: 'KeyE',
   spellHeal: 'Digit1',
   spellFlash: 'Digit2',
   openChest: 'KeyF',
@@ -303,7 +303,7 @@ export function GraphicsSettingsModal({
                   }}
                   className="px-2.5 py-1 rounded border border-white/15 bg-[#0a1019] hover:border-[#3bf0e4]/60 text-[11px] font-semibold text-[#9dece5] transition-colors cursor-pointer"
                 >
-                  Mặc Định (D/F)
+                  Mặc Định (1/F)
                 </button>
               </div>
             </div>
