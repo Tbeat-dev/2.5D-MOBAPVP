@@ -1,4 +1,4 @@
-export type HeroId = 'zoro' | 'kaelen';
+export type HeroId = 'zoro' | 'naruto' | 'kakashi';
 export type ZoroSkinId = '593' | '595' | '10641' | '10642';
 export type ZoroAnimKey =
   | 'skill_suolong01'

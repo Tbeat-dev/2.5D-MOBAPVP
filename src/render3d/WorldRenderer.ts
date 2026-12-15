@@ -35,6 +35,11 @@ import {
   type FoliageWindUniforms,
 } from './foliageWind';
 import {
+  NARUTO_Q_RING_LOOP_FRAMES,
+  resolveNineTailsPlacement,
+  type NineTailsPlacementOut,
+} from './narutoVfx';
+import {
   angleToDir8,
   DIRS_8,
   setPlaneSubRectUV,
@@ -457,6 +462,9 @@ const DIRECTIONAL_ANIMS = new Set([
   'skill_suolong02',
   'skill_suolong03',
   'skill_tianqi01',
+  'buff_xuanwo_r01',
+  'buff_leiqie',
+  'leiqie',
 ]);
 
 // Tự động: các chiêu quét/đất nằm song song mặt đất; buff/hào quang/nổ/sét giáng hướng camera (Billboard)
@@ -466,6 +474,13 @@ const GROUND_SKILL_ANIMS = new Set([
   'skill_suolong03',
   'skill_tianqi01',
   'slow01',
+  'si_xuanwo_k01',
+  'xuanwo_buff',
+  'buff_xuanwo_r01',
+  'buff_speed',
+  'si_fuzhirenzhe_k01',
+  'si_fuzhirenzhe_k02',
+  'buff_tishenshu',
 ]);
 
 function probeSoftwareWebGL(): boolean {
@@ -585,6 +600,7 @@ export class WorldRenderer {
   // Shared lightweight geometries for contact shadows, ground rings, slashes, HP bars
   private shadowGeo: THREE.PlaneGeometry;
   private ringGeo: THREE.RingGeometry;
+  private thinRingGeo: THREE.RingGeometry;
   private discGeo: THREE.CircleGeometry;
   private slashGeo: THREE.PlaneGeometry;
   private hpGeo: THREE.PlaneGeometry;
@@ -641,6 +657,18 @@ export class WorldRenderer {
 
   private tmp3D = { x: 0, z: 0 };
   private tmp2D = { x: 0, y: 0 };
+  private nineTailsOut: NineTailsPlacementOut = {
+    centerX: 0,
+    centerY: 0,
+    centerZ: 0,
+    rotX: 0,
+    rotY: 0,
+    rotZ: 0,
+    renderOrder: 3,
+    backDirX: 0,
+    backDirZ: 0,
+    tipOffsetY: 0,
+  };
 
   // Camera rig state
   private cameraPreset: CameraPresetId = 'hd2d';
@@ -783,6 +811,9 @@ export class WorldRenderer {
 
     this.ringGeo = new THREE.RingGeometry(0.72, 1.0, 28);
     this.ringGeo.rotateX(-Math.PI / 2);
+
+    this.thinRingGeo = new THREE.RingGeometry(0.93, 1.0, 36);
+    this.thinRingGeo.rotateX(-Math.PI / 2);
 
     this.discGeo = new THREE.CircleGeometry(1, 28);
     this.discGeo.rotateX(-Math.PI / 2);
@@ -2969,12 +3000,22 @@ export class WorldRenderer {
       if (actor.parryActive) {
         rig.ringMaterial.color.setHex(0xfbbf24);
         rig.ringMaterial.opacity = 0.85;
+        rig.ring.scale.setScalar(1.35);
       } else if (actor.shield > 0) {
         rig.ringMaterial.color.setHex(0xe2e8f0);
         rig.ringMaterial.opacity = 0.72;
+        rig.ring.scale.setScalar(1.35);
+      } else if (actor.heroId === 'naruto' && actor.auraActive) {
+        rig.ringMaterial.color.setHex(0xf97316);
+        rig.ringMaterial.opacity = 0.72 + 0.18 * Math.sin(this.simTime * 10);
+      } else if (actor.heroId === 'kakashi' && actor.auraActive) {
+        rig.ringMaterial.color.setHex(0x38bdf8);
+        rig.ringMaterial.opacity = 0.74 + 0.2 * Math.sin(this.simTime * 12);
+        rig.ring.scale.setScalar(1.55 + 0.12 * Math.sin(this.simTime * 8));
       } else {
         rig.ringMaterial.color.setHex(actor.isBot ? 0xff4769 : 0x3bf0e4);
         rig.ringMaterial.opacity = 0.55;
+        rig.ring.scale.setScalar(1.35);
       }
     } else {
       rig.ring.visible = false;
@@ -3307,8 +3348,9 @@ export class WorldRenderer {
           rig.material.color.setHex(0xffffff);
           rig.material.opacity = 1;
           const isChopperSphereWave = pr.tankId === '10000029' && rw >= 100;
+          const isNarutoGlowBullet = pr.tankId === '10000044' && rw >= 40;
           rig.material.blending =
-            isChopperSphereWave || pr.isSpherical
+            (isChopperSphereWave || isNarutoGlowBullet || pr.isSpherical) && pr.tankId !== '10000055'
               ? THREE.AdditiveBlending
               : THREE.NormalBlending;
           setPlaneSubRectUV(rig.geometry, sx, 0, sw, sh, img.naturalWidth, img.naturalHeight);
@@ -3478,7 +3520,7 @@ export class WorldRenderer {
         dir,
         i % clipInfo.frameCount
       );
-      rig.material.color.setHex(0x3bf0e4);
+      rig.material.color.set(af.tint || '#3bf0e4');
       rig.material.opacity = THREE.MathUtils.clamp(af.alpha * 0.85, 0, 1);
 
       rig.sprite.visible = true;
@@ -3571,6 +3613,9 @@ export class WorldRenderer {
       rig.innerMesh.position.set(this.tmp3D.x, groundY + 0.12, this.tmp3D.z);
       rig.pulseMesh.position.set(this.tmp3D.x, groundY + 0.16, this.tmp3D.z);
 
+      rig.mesh.geometry = z.kind === 'narutoVortex' ? this.thinRingGeo : this.ringGeo;
+      rig.pulseMesh.geometry = z.kind === 'narutoVortex' ? this.thinRingGeo : this.ringGeo;
+
       if (z.kind === 'thorStrikeCue' && !z.detonated) {
         const prog = THREE.MathUtils.clamp(1 - z.delay / 0.6, 0, 1);
         const pulse = 0.72 + 0.28 * Math.sin(this.simTime * 22);
@@ -3621,6 +3666,34 @@ export class WorldRenderer {
         rig.pulseMesh.scale.setScalar(r3d * (0.28 + ripple * 0.72));
         rig.pulseMat.color.setHex(0x86efac);
         rig.pulseMat.opacity = (1 - ripple) * 0.55 * fade;
+      } else if (z.kind === 'narutoVortex') {
+        const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
+        const ripple = (this.simTime * 1.45) % 1;
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(0xf97316);
+        rig.material.opacity = (0.38 + 0.1 * Math.sin(this.simTime * 11 + z.id)) * fade;
+
+        rig.innerMesh.scale.setScalar(r3d * 0.98);
+        rig.innerMat.color.setHex(0xea580c);
+        rig.innerMat.opacity = (0.05 + 0.02 * Math.sin(this.simTime * 8 + z.id)) * fade;
+
+        rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
+        rig.pulseMat.color.setHex(0xfef08a);
+        rig.pulseMat.opacity = (1 - ripple) * 0.44 * fade;
+      } else if (z.kind === 'kakashiKamui') {
+        const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
+        const ripple = (this.simTime * 1.55) % 1;
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(0x818cf8);
+        rig.material.opacity = (0.46 + 0.12 * Math.sin(this.simTime * 12 + z.id)) * fade;
+
+        rig.innerMesh.scale.setScalar(r3d * 0.98);
+        rig.innerMat.color.setHex(0x312e81);
+        rig.innerMat.opacity = (0.08 + 0.03 * Math.sin(this.simTime * 9 + z.id)) * fade;
+
+        rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
+        rig.pulseMat.color.setHex(0x38bdf8);
+        rig.pulseMat.opacity = (1 - ripple) * 0.56 * fade;
       } else {
         const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
         const ripple = (this.simTime * 1.15) % 1;
@@ -3701,9 +3774,13 @@ export class WorldRenderer {
       const def = resolveTankAnim(fx.anim, fx.tankId);
       if (!def || def.frames.length === 0) continue;
 
+      const isNarutoQBuffRing = fx.tankId === '10000044' && fx.anim === 'xuanwo_buff' && fx.loop;
+      const effectiveLen = isNarutoQBuffRing
+        ? Math.min(def.frames.length, NARUTO_Q_RING_LOOP_FRAMES)
+        : def.frames.length;
       const rawIdx = Math.floor(fx.elapsed * def.fps);
       const idx = fx.loop
-        ? rawIdx % def.frames.length
+        ? rawIdx % effectiveLen
         : Math.min(def.frames.length - 1, Math.max(0, rawIdx));
       const frame = def.frames[idx];
       if (!frame || frame.empty) continue;
@@ -3730,6 +3807,24 @@ export class WorldRenderer {
           fx.anim === 'buff_xiaolimao01' ||
           fx.anim === 'normal_bullet_blow02' ||
           fx.anim === 'slow01');
+      const isNarutoAoe =
+        fx.tankId === '10000044' &&
+        (fx.anim === 'si_xuanwo_k01' ||
+          fx.anim === 'skill_xuanwo_k01' ||
+          fx.anim === 'skill_xuanwo_r01' ||
+          fx.anim === 'xuanwo_buff' ||
+          fx.anim === 'yingfenshenjiansu' ||
+          fx.anim === 'buff_xuanwo_r01' ||
+          fx.anim === 'slow01');
+      const isNarutoNineTails = fx.tankId === '10000044' && fx.anim === 'buff_xuanwo_b01';
+      const isKakashiAoe =
+        fx.tankId === '10000055' &&
+        (fx.anim === 'si_fuzhirenzhe_k01' ||
+          fx.anim === 'si_fuzhirenzhe_k02' ||
+          fx.anim === 'si_fuzhirenzhe_k03' ||
+          fx.anim === 'si_fuzhirenzhe_r02' ||
+          fx.anim === 'leiqie' ||
+          fx.anim === 'slow01');
       const scale3dBoost =
         fx.tankId === '10000039'
           ? isThorAoe
@@ -3745,7 +3840,19 @@ export class WorldRenderer {
               ? isChopperSphere
                 ? 1.38
                 : 1.2
-              : 1.0;
+              : fx.tankId === '10000044'
+                ? isNarutoNineTails
+                  ? 1.15
+                  : isNarutoQBuffRing
+                    ? 1.22
+                    : isNarutoAoe
+                      ? 1.42
+                      : 1.25
+                : fx.tankId === '10000055'
+                  ? isKakashiAoe
+                    ? 1.45
+                    : 1.2
+                  : 1.0;
       const effScale = fx.scale * scale3dBoost;
       const wM = frame.w * effScale * VFX_PX_TO_3D;
       const hM = frame.h * effScale * VFX_PX_TO_3D;
@@ -3775,11 +3882,28 @@ export class WorldRenderer {
           fx.anim === 'buff_xiaolimao01' ||
           fx.anim === 'normal_bullet_blow02' ||
           fx.anim === 'slow01');
+      const isNarutoGlowSprite =
+        fx.tankId === '10000044' &&
+        (fx.anim === 'si_xuanwo_k01' ||
+          fx.anim === 'buff_xuanwo_b01' ||
+          fx.anim === 'buff_xuanwo_r01' ||
+          fx.anim === 'xuanwo_buff' ||
+          fx.anim === 'yingfenshenjiansu' ||
+          fx.anim === 'buff_speed' ||
+          fx.anim === 'slow01' ||
+          fx.anim === 'skill_xuanwo_k01' ||
+          fx.anim === 'skill_xuanwo_r01' ||
+          fx.anim === 'normal_bullet_blow');
+      const isKakashiGlowSprite = fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu';
       rig.material.blending =
-        isThorGlowSprite || isApocGlowSprite || isChopperGlowSprite
+        isThorGlowSprite ||
+        isApocGlowSprite ||
+        isChopperGlowSprite ||
+        isNarutoGlowSprite ||
+        isKakashiGlowSprite
           ? THREE.AdditiveBlending
           : THREE.NormalBlending;
-      setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH);
+      setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH, false);
 
       if (fx.tankId === '10000072' && fx.anim === 'si_tianqi01_blow' && fx.elapsed < 0.65) {
         const apocFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.65), 1.35);
@@ -3800,6 +3924,34 @@ export class WorldRenderer {
           bestFlashY = groundY + 2.2;
           bestFlashZ = this.tmp3D.z;
           bestFlashColor = 0xf472b6;
+        }
+      } else if (
+        fx.tankId === '10000044' &&
+        (fx.anim === 'skill_xuanwo_r01' || fx.anim === 'skill_xuanwo_k01' || fx.anim === 'yingfenshenjiansu') &&
+        fx.elapsed < 0.55
+      ) {
+        const narutoFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.55), 1.3);
+        const flash = (fx.anim === 'yingfenshenjiansu' ? 6.2 : 8.4) * narutoFade;
+        if (flash > bestFlashIntensity) {
+          bestFlashIntensity = flash;
+          bestFlashX = this.tmp3D.x;
+          bestFlashY = groundY + 2.4;
+          bestFlashZ = this.tmp3D.z;
+          bestFlashColor = 0xf97316;
+        }
+      } else if (
+        fx.tankId === '10000055' &&
+        (fx.anim === 'leiqie' || fx.anim === 'si_fuzhirenzhe_k03' || fx.anim === 'si_fuzhirenzhe_r02') &&
+        fx.elapsed < 0.55
+      ) {
+        const kakashiFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.55), 1.3);
+        const flash = (fx.anim === 'si_fuzhirenzhe_k03' ? 8.8 : 7.4) * kakashiFade;
+        if (flash > bestFlashIntensity) {
+          bestFlashIntensity = flash;
+          bestFlashX = this.tmp3D.x;
+          bestFlashY = groundY + 2.5;
+          bestFlashZ = this.tmp3D.z;
+          bestFlashColor = fx.anim === 'si_fuzhirenzhe_k03' ? 0x818cf8 : 0x38bdf8;
         }
       }
 
@@ -3877,6 +4029,48 @@ export class WorldRenderer {
         rig.crossMeshB.rotation.set(0, fx.angle + Math.PI / 2, 0);
         rig.crossMeshB.scale.set(side, side, 1);
         rig.crossMeshB.renderOrder = 6;
+      } else if (isNarutoNineTails) {
+        const nt = resolveNineTailsPlacement(
+          this.tmp3D.x,
+          groundY,
+          this.tmp3D.z,
+          fx.angle,
+          this.getActiveCamYaw(),
+          hM,
+          this.nineTailsOut
+        );
+        const pulse = 1 + 0.045 * Math.sin(this.simTime * 8.5);
+        this.tmpQuatA.setFromEuler(this.tmpEuler.set(nt.rotX, nt.rotY, nt.rotZ, 'YXZ'));
+
+        rig.mesh.position.set(nt.centerX, nt.centerY, nt.centerZ);
+        rig.mesh.quaternion.copy(this.tmpQuatA);
+        rig.mesh.scale.set(wM * pulse, hM * pulse, 1);
+        rig.mesh.renderOrder = nt.renderOrder;
+
+        // 3D volumetric Nine-Tails chakra mantle: two crossed planes rolled around the tail spine axis
+        const sideScale = 1.06 * pulse;
+        this.tmpQuatB.setFromAxisAngle(UP_VECTOR, Math.PI / 5.2);
+        rig.crossMeshA.visible = true;
+        rig.crossMeshA.position.set(nt.centerX, nt.centerY + 0.14, nt.centerZ);
+        rig.crossMeshA.quaternion.copy(this.tmpQuatA).multiply(this.tmpQuatB);
+        rig.crossMeshA.scale.set(wM * sideScale, hM * sideScale, 1);
+        rig.crossMeshA.renderOrder = nt.renderOrder;
+
+        this.tmpQuatB.setFromAxisAngle(UP_VECTOR, -Math.PI / 5.2);
+        rig.crossMeshB.visible = true;
+        rig.crossMeshB.position.set(nt.centerX, nt.centerY + 0.14, nt.centerZ);
+        rig.crossMeshB.quaternion.copy(this.tmpQuatA).multiply(this.tmpQuatB);
+        rig.crossMeshB.scale.set(wM * sideScale, hM * sideScale, 1);
+        rig.crossMeshB.renderOrder = nt.renderOrder;
+
+        const kyubiFlash = 5.4 + 1.3 * Math.sin(this.simTime * 11);
+        if (kyubiFlash > bestFlashIntensity) {
+          bestFlashIntensity = kyubiFlash;
+          bestFlashX = this.tmp3D.x + nt.backDirX * 1.1;
+          bestFlashY = groundY + 2.2;
+          bestFlashZ = this.tmp3D.z + nt.backDirZ * 1.1;
+          bestFlashColor = 0xf97316;
+        }
       } else {
         // Anchor billboard aura/buff/explosion at torso height (or ground center for vertical sky strikes)
         const isChopperAuraTall =
@@ -4504,6 +4698,7 @@ export class WorldRenderer {
 
     this.shadowGeo.dispose();
     this.ringGeo.dispose();
+    this.thinRingGeo.dispose();
     this.discGeo.dispose();
     this.slashGeo.dispose();
     this.hpGeo.dispose();

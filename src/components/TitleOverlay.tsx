@@ -142,12 +142,12 @@ export function TitleOverlay({
           </div>
         </div>
 
-        {/* 6 Playable Characters Grid */}
+        {/* Playable Characters Grid */}
         <div className="mb-3.5">
           <div className="text-[11px] font-bold uppercase tracking-widest text-[#88a4bd] mb-2">
-            Chọn Chiến Binh Của Bạn (6 Nhân Vật Huyền Thoại)
+            Chọn Chiến Binh Của Bạn ({PLAYABLE_HERO_ORDER.length} Nhân Vật Huyền Thoại)
           </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-3xl">
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 max-w-4xl">
             {PLAYABLE_HERO_ORDER.map((id) => {
               const spec = getHeroSpec(id);
               const isSelected = id === selectedHero;
@@ -180,11 +180,11 @@ export function TitleOverlay({
 
         {/* Bot Opponent Selector when PvP Mode is selected */}
         {selectedMode === 'pvp' && (
-          <div className="mb-3.5 max-w-3xl">
+          <div className="mb-3.5 max-w-4xl">
             <div className="text-[11px] font-bold uppercase tracking-widest text-[#fda4af] mb-1.5">
               Chọn Đối Thủ Bot (PvP 1v1)
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2">
               {PLAYABLE_HERO_ORDER.map((id) => {
                 const spec = getHeroSpec(id);
                 const isBotSelected = id === selectedBotHero;

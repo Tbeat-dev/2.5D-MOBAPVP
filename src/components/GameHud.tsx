@@ -333,11 +333,47 @@ export function GameHud({
           hud.reflectCharges > 0 ||
           hud.apocBurstReady ||
           hud.apocCastBurstCount > 0 ||
+          hud.narutoShots > 0 ||
+          hud.narutoNineTailsActive ||
+          hud.kakashiQShots > 0 ||
+          hud.kakashiEmpowerActive ||
+          hud.kakashiStacks > 0 ||
+          hud.kakashiKamuiActive ||
           hud.auraActive) && (
           <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold">
             {hud.scatterShots > 0 && (
               <span className="px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/60 text-emerald-300">
                 Tán Xạ ×{hud.scatterShots}
+              </span>
+            )}
+            {hud.narutoShots > 0 && (
+              <span className="px-2 py-0.5 rounded bg-orange-950/90 border border-orange-400/70 text-orange-300">
+                Phân Thân ×{hud.narutoShots}
+              </span>
+            )}
+            {hud.narutoNineTailsActive && (
+              <span className="px-2 py-0.5 rounded bg-amber-950/90 border border-amber-400/75 text-amber-300">
+                Cửu Vĩ Cuồng Nộ
+              </span>
+            )}
+            {hud.kakashiQShots > 0 && (
+              <span className="px-2 py-0.5 rounded bg-red-950/90 border border-red-400/70 text-red-300">
+                Sharingan ×{hud.kakashiQShots}
+              </span>
+            )}
+            {hud.kakashiEmpowerActive && (
+              <span className="px-2 py-0.5 rounded bg-sky-950/90 border border-sky-400/70 text-sky-300">
+                Lôi Ảnh Tập Kích
+              </span>
+            )}
+            {hud.kakashiKamuiActive && (
+              <span className="px-2 py-0.5 rounded bg-indigo-950/90 border border-indigo-400/70 text-indigo-300">
+                Kamui Hút Xoáy
+              </span>
+            )}
+            {hud.kakashiStacks > 0 && (
+              <span className="px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-400/70 text-cyan-300">
+                Sao Chép ×{hud.kakashiStacks} (+{hud.kakashiStacks * 10}%)
               </span>
             )}
             {hud.parryActive && (
@@ -355,7 +391,7 @@ export function GameHud({
                 Liên Xạ 3 Viên
               </span>
             )}
-            {hud.auraActive && (
+            {hud.auraActive && !hud.narutoNineTailsActive && !hud.kakashiEmpowerActive && hud.kakashiQShots === 0 && (
               <span className="px-2 py-0.5 rounded bg-teal-950/90 border border-teal-400/70 text-teal-200">
                 Hào Quang Kích Hoạt
               </span>

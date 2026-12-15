@@ -44,6 +44,10 @@ export function getHeroAccentTint(player: Player): string {
       return '#f59e0b';
     case 'apocalypse':
       return '#fb923c';
+    case 'naruto':
+      return '#f97316';
+    case 'kakashi':
+      return '#38bdf8';
     default:
       return '#3bf0e4';
   }
@@ -990,6 +994,134 @@ function drawApocalypse(
   ctx.restore();
 }
 
+function drawNaruto(
+  ctx: CanvasRenderingContext2D,
+  player: Player,
+  time: number
+): void {
+  const flash = player.hitFlashTimer > 0;
+  const nineTails = player.narutoNineTailsTimer > 0;
+  const bob = player.isMoving ? Math.sin(player.walkDist * 0.16) * 2.1 : Math.sin(time * 3.1) * 0.6;
+  const outline = '#0e131b';
+  const facing = player.facingAngle;
+  const atkProg = player.attackTimer > 0 ? Math.min(1, player.attackTimer / 0.22) : 0;
+
+  drawGroundShadow(ctx, 14.5, 6.4, 13);
+  ctx.scale(player.squashX, player.squashY);
+
+  // Nine-Tails golden chakra cloak aura
+  if (nineTails && !flash) {
+    const pulse = 0.72 + Math.sin(time * 14) * 0.2;
+    ctx.save();
+    ctx.globalAlpha = 0.52 * pulse;
+    ctx.fillStyle = '#fb923c';
+    ctx.beginPath();
+    ctx.ellipse(0, -10 + bob, 16, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Ninja boots
+  drawStrideFeet(ctx, player.walkDist, player.isMoving, flash ? '#ffffff' : '#1e293b', outline, 10);
+
+  // Shippuden orange & black ninja tracksuit torso
+  ctx.fillStyle = flash ? '#ffffff' : nineTails ? '#fb923c' : '#ea580c';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(-9.5, -8.5 + bob, 19, 17.5, 5);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    // Black jacket upper chest & collar
+    ctx.fillStyle = '#18181b';
+    ctx.fillRect(-9.5, -9 + bob, 19, 6.5);
+    // White zipper strip & Uzumaki red swirl on back/shoulder
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(-1, -8 + bob, 2, 16);
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(0, 1 + bob, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Head
+  ctx.fillStyle = flash ? '#ffffff' : '#f4cfb0';
+  ctx.beginPath();
+  ctx.arc(0, -15.5 + bob, 8.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    // Spiky golden hair
+    ctx.fillStyle = nineTails ? '#fef08a' : '#facc15';
+    ctx.beginPath();
+    ctx.moveTo(-9, -18 + bob);
+    ctx.lineTo(-10.5, -24 + bob);
+    ctx.lineTo(-5, -22 + bob);
+    ctx.lineTo(-2, -28 + bob);
+    ctx.lineTo(2, -23 + bob);
+    ctx.lineTo(6.5, -27.5 + bob);
+    ctx.lineTo(8, -22 + bob);
+    ctx.lineTo(10.5, -23 + bob);
+    ctx.lineTo(9, -17.5 + bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Konoha headband + steel plate
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(-9, -20.5 + bob, 18, 3.2);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(-4.5, -20.6 + bob, 9, 3.4);
+
+    // Eyes & whisker marks
+    const ex = Math.cos(facing) * 3.2;
+    const ey = Math.sin(facing) * 2;
+    ctx.fillStyle = nineTails ? '#dc2626' : '#0284c7';
+    ctx.fillRect(ex - 3.6, -16 + ey + bob, 2.3, 2.3);
+    ctx.fillRect(ex + 1.4, -16 + ey + bob, 2.3, 2.3);
+    ctx.fillStyle = '#7c2d12';
+    ctx.fillRect(ex - 6.5, -14 + ey + bob, 2.4, 0.9);
+    ctx.fillRect(ex - 6.5, -12.4 + ey + bob, 2.4, 0.9);
+    ctx.fillRect(ex + 4.1, -14 + ey + bob, 2.4, 0.9);
+    ctx.fillRect(ex + 4.1, -12.4 + ey + bob, 2.4, 0.9);
+  }
+
+  // Hand holding kunai or glowing orange chakra orb
+  const handDist = atkProg > 0 ? 13 : 10;
+  const hx = Math.cos(facing) * handDist;
+  const hy = Math.sin(facing) * (handDist * 0.78) - 2 + bob;
+  if (player.narutoShots > 0 || nineTails || player.forcedMotion?.kind === 'narutoDash') {
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 4.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#f97316';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  } else {
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.rotate(facing);
+    ctx.fillStyle = flash ? '#ffffff' : '#cbd5e1';
+    ctx.beginPath();
+    ctx.moveTo(0, -2.5);
+    ctx.lineTo(10, 0);
+    ctx.lineTo(0, 2.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
 export function drawHumanoidHero(
   ctx: CanvasRenderingContext2D,
   player: Player,
@@ -1013,6 +1145,9 @@ export function drawHumanoidHero(
       break;
     case 'apocalypse':
       drawApocalypse(ctx, player, time, getImage);
+      break;
+    case 'naruto':
+      drawNaruto(ctx, player, time);
       break;
     default:
       break;

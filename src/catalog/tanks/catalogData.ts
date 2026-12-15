@@ -10410,5 +10410,2789 @@ export const TANK_CATALOG_DATA = {
         ]
       }
     }
+  },
+  "10000044": {
+    "tankId": "10000044",
+    "name": "Naruto",
+    "nativeModule": "naruto_actions",
+    "avatarUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/avatar/micro/xuanwo_small.png",
+    "bodyFrames": [],
+    "framesPerDirection": 1,
+    "ticksPerFrame": 1,
+    "nominalTickMs": 50,
+    "cannonFrames": [],
+    "cannonSize": 88,
+    "basicBullet": {
+      "url": "/tanks/10000044_Naruto/assets/source/zh_CN/tank/bullet/bullet_xuanwo.png",
+      "frameWidth": 38,
+      "frameHeight": 211,
+      "frameCount": 1,
+      "fps": 24,
+      "renderWidth": 16,
+      "renderHeight": 62
+    },
+    "sounds": {
+      "basic": "/tanks/10000044_Naruto/assets/source/zh_CN/sound/bullet/xuanwo1.mp3",
+      "basicImpact": null,
+      "death": "/tanks/10000044_Naruto/assets/source/zh_CN/sound/death/deadtank2.mp3",
+      "q": "/tanks/10000044_Naruto/assets/source/zh_CN/sound/bullet/minrenliandan.mp3",
+      "e": "/tanks/10000044_Naruto/assets/source/zh_CN/sound/bullet/shoulijian.mp3",
+      "eBuff": null,
+      "r": "/tanks/10000044_Naruto/assets/source/zh_CN/sound/bullet/xuanwo1.mp3",
+      "rProjectile": null
+    },
+    "skillBullets": {
+      "q": {
+        "url": "/tanks/10000044_Naruto/assets/source/zh_CN/tank/bullet/bullet_xuanwo_e.png",
+        "frameWidth": 186,
+        "frameHeight": 288,
+        "frameCount": 6,
+        "fps": 24,
+        "renderWidth": 68,
+        "renderHeight": 96
+      },
+      "e": {
+        "url": "/tanks/10000044_Naruto/assets/source/zh_CN/tank/bullet/bullet_xuanwo_k.png",
+        "frameWidth": 167,
+        "frameHeight": 168,
+        "frameCount": 6,
+        "fps": 24,
+        "renderWidth": 88,
+        "renderHeight": 88
+      },
+      "r": null,
+      "reflect": null
+    },
+    "animations": {
+      "normal_bullet_blow": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png",
+        "fps": 24,
+        "frames": [
+          { "sx": 0, "sy": 0, "w": 100, "h": 100, "offsetX": -50, "offsetY": -50, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png" },
+          { "sx": 100, "sy": 0, "w": 100, "h": 100, "offsetX": -50, "offsetY": -50, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png" },
+          { "sx": 200, "sy": 0, "w": 100, "h": 100, "offsetX": -50, "offsetY": -50, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png" },
+          { "sx": 300, "sy": 0, "w": 100, "h": 100, "offsetX": -50, "offsetY": -50, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png" },
+          { "sx": 400, "sy": 0, "w": 100, "h": 100, "offsetX": -50, "offsetY": -50, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png" },
+          { "sx": 500, "sy": 0, "w": 100, "h": 100, "offsetX": -50, "offsetY": -50, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/source/zh_CN/swf/skills/normal_bullet_blow.png" }
+        ]
+      },
+      "si_xuanwo_k01": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png",
+        "fps": 18,
+        "frames": [
+          { "sx": 6, "sy": 6, "w": 323, "h": 323, "offsetX": -162, "offsetY": -162, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 341, "sy": 6, "w": 323, "h": 323, "offsetX": -162, "offsetY": -162, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 675, "sy": 6, "w": 325, "h": 324, "offsetX": -163, "offsetY": -162, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 1010, "sy": 6, "w": 325, "h": 324, "offsetX": -163, "offsetY": -162, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 1343, "sy": 3, "w": 316, "h": 315, "offsetX": -158, "offsetY": -158, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 1665, "sy": 3, "w": 316, "h": 315, "offsetX": -158, "offsetY": -158, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 6, "sy": 341, "w": 323, "h": 323, "offsetX": -162, "offsetY": -162, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 341, "sy": 341, "w": 323, "h": 323, "offsetX": -162, "offsetY": -162, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 674, "sy": 340, "w": 327, "h": 327, "offsetX": -164, "offsetY": -164, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 1010, "sy": 340, "w": 327, "h": 327, "offsetX": -164, "offsetY": -164, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 1345, "sy": 339, "w": 316, "h": 315, "offsetX": -158, "offsetY": -158, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" },
+          { "sx": 1667, "sy": 339, "w": 316, "h": 315, "offsetX": -158, "offsetY": -158, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/401e661a935a0ce5f97a_root_0.png" }
+        ]
+      },
+      "buff_xuanwo_b01": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png",
+        "fps": 20,
+        "frames": [
+          { "sx": 6, "sy": 7, "w": 198, "h": 175, "offsetX": -99, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 216, "sy": 7, "w": 198, "h": 175, "offsetX": -99, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 427, "sy": 7, "w": 198, "h": 175, "offsetX": -99, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 639, "sy": 7, "w": 198, "h": 175, "offsetX": -99, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 6, "sy": 196, "w": 199, "h": 174, "offsetX": -100, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 217, "sy": 196, "w": 199, "h": 174, "offsetX": -100, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 429, "sy": 196, "w": 198, "h": 173, "offsetX": -99, "offsetY": -114, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 640, "sy": 196, "w": 198, "h": 173, "offsetX": -99, "offsetY": -114, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 7, "sy": 384, "w": 196, "h": 171, "offsetX": -98, "offsetY": -113, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 217, "sy": 384, "w": 196, "h": 171, "offsetX": -98, "offsetY": -113, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 427, "sy": 384, "w": 196, "h": 170, "offsetX": -98, "offsetY": -112, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 637, "sy": 384, "w": 196, "h": 170, "offsetX": -98, "offsetY": -112, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 6, "sy": 569, "w": 196, "h": 170, "offsetX": -98, "offsetY": -112, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 215, "sy": 569, "w": 196, "h": 170, "offsetX": -98, "offsetY": -112, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 424, "sy": 569, "w": 195, "h": 171, "offsetX": -98, "offsetY": -113, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 632, "sy": 569, "w": 195, "h": 171, "offsetX": -98, "offsetY": -113, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 5, "sy": 754, "w": 195, "h": 172, "offsetX": -98, "offsetY": -114, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 211, "sy": 754, "w": 195, "h": 172, "offsetX": -98, "offsetY": -114, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 417, "sy": 754, "w": 195, "h": 174, "offsetX": -98, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 623, "sy": 754, "w": 195, "h": 174, "offsetX": -98, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 6, "sy": 942, "w": 195, "h": 175, "offsetX": -98, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 213, "sy": 942, "w": 195, "h": 175, "offsetX": -98, "offsetY": -115, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 419, "sy": 942, "w": 196, "h": 176, "offsetX": -98, "offsetY": -116, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" },
+          { "sx": 627, "sy": 942, "w": 196, "h": 176, "offsetX": -98, "offsetY": -116, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/c60acd56f2c9089efa5a_root_0.png" }
+        ]
+      },
+      "skill_xuanwo_k01": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png",
+        "fps": 22,
+        "frames": [
+          { "sx": 1, "sy": 2, "w": 284, "h": 322, "offsetX": -142, "offsetY": -161, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 287, "sy": 2, "w": 284, "h": 322, "offsetX": -142, "offsetY": -161, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 576, "sy": 1, "w": 242, "h": 284, "offsetX": -121, "offsetY": -142, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 4, "sy": 327, "w": 242, "h": 284, "offsetX": -121, "offsetY": -142, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 248, "sy": 327, "w": 224, "h": 204, "offsetX": -112, "offsetY": -102, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 474, "sy": 327, "w": 224, "h": 204, "offsetX": -112, "offsetY": -102, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 700, "sy": 327, "w": 254, "h": 202, "offsetX": -127, "offsetY": -101, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 1, "sy": 613, "w": 254, "h": 202, "offsetX": -127, "offsetY": -101, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 257, "sy": 613, "w": 275, "h": 237, "offsetX": -138, "offsetY": -119, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 534, "sy": 613, "w": 275, "h": 237, "offsetX": -138, "offsetY": -119, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 1, "sy": 852, "w": 260, "h": 226, "offsetX": -130, "offsetY": -113, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 263, "sy": 852, "w": 260, "h": 226, "offsetX": -130, "offsetY": -113, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 525, "sy": 852, "w": 178, "h": 183, "offsetX": -89, "offsetY": -92, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" },
+          { "sx": 705, "sy": 852, "w": 178, "h": 183, "offsetX": -89, "offsetY": -92, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/cef1ddb418f4108f5a63_root_0.png" }
+        ]
+      },
+      "skill_xuanwo_r01": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png",
+        "fps": 22,
+        "frames": [
+          { "sx": 1, "sy": 2, "w": 290, "h": 322, "offsetX": -145, "offsetY": -161, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 293, "sy": 2, "w": 290, "h": 322, "offsetX": -145, "offsetY": -161, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 589, "sy": 6, "w": 323, "h": 307, "offsetX": -162, "offsetY": -154, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 921, "sy": 6, "w": 323, "h": 307, "offsetX": -162, "offsetY": -154, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 1250, "sy": 3, "w": 328, "h": 311, "offsetX": -164, "offsetY": -156, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 1583, "sy": 3, "w": 328, "h": 311, "offsetX": -164, "offsetY": -156, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 7, "sy": 330, "w": 336, "h": 279, "offsetX": -168, "offsetY": -140, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 354, "sy": 330, "w": 336, "h": 279, "offsetX": -168, "offsetY": -140, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 701, "sy": 335, "w": 334, "h": 276, "offsetX": -167, "offsetY": -138, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" },
+          { "sx": 1048, "sy": 335, "w": 334, "h": 276, "offsetX": -167, "offsetY": -138, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/5c12a2e56f61cdf50018_root_0.png" }
+        ]
+      },
+      "xuanwo_buff": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png",
+        "fps": 32,
+        "frames": [
+          {"sx": 3, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 140, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 277, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 415, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 553, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 691, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 830, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 970, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1110, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1249, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1387, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1525, "sy": 2, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1663, "sy": 2, "w": 128, "h": 144, "offsetX": -64, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1799, "sy": 2, "w": 128, "h": 144, "offsetX": -64, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 4, "sy": 153, "w": 128, "h": 144, "offsetX": -64, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 140, "sy": 153, "w": 130, "h": 144, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 278, "sy": 153, "w": 130, "h": 144, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 416, "sy": 153, "w": 130, "h": 144, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 554, "sy": 153, "w": 131, "h": 145, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 694, "sy": 153, "w": 131, "h": 145, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 834, "sy": 153, "w": 131, "h": 145, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 974, "sy": 153, "w": 130, "h": 143, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1112, "sy": 153, "w": 130, "h": 143, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1250, "sy": 153, "w": 130, "h": 143, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1387, "sy": 153, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1524, "sy": 153, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1661, "sy": 153, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1799, "sy": 153, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 4, "sy": 304, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 142, "sy": 304, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 281, "sy": 304, "w": 130, "h": 145, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 420, "sy": 304, "w": 131, "h": 145, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 559, "sy": 304, "w": 132, "h": 145, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 698, "sy": 304, "w": 133, "h": 145, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 836, "sy": 304, "w": 135, "h": 145, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 976, "sy": 304, "w": 136, "h": 145, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1118, "sy": 304, "w": 135, "h": 144, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1259, "sy": 304, "w": 136, "h": 144, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1401, "sy": 304, "w": 137, "h": 144, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1544, "sy": 304, "w": 139, "h": 144, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1688, "sy": 304, "w": 140, "h": 144, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1834, "sy": 304, "w": 140, "h": 144, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1, "sy": 455, "w": 141, "h": 145, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 149, "sy": 455, "w": 141, "h": 145, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 296, "sy": 455, "w": 142, "h": 145, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 444, "sy": 455, "w": 142, "h": 143, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 592, "sy": 455, "w": 142, "h": 143, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 740, "sy": 455, "w": 142, "h": 143, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 888, "sy": 455, "w": 142, "h": 145, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1036, "sy": 455, "w": 142, "h": 145, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1184, "sy": 455, "w": 142, "h": 145, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1331, "sy": 455, "w": 142, "h": 145, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1478, "sy": 455, "w": 142, "h": 145, "offsetX": -71, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1626, "sy": 455, "w": 141, "h": 145, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1772, "sy": 455, "w": 141, "h": 145, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 2, "sy": 606, "w": 140, "h": 144, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 148, "sy": 606, "w": 140, "h": 144, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 295, "sy": 606, "w": 139, "h": 144, "offsetX": -70, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 440, "sy": 606, "w": 138, "h": 144, "offsetX": -69, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 584, "sy": 606, "w": 137, "h": 144, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 727, "sy": 606, "w": 135, "h": 144, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 867, "sy": 606, "w": 135, "h": 144, "offsetX": -68, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1008, "sy": 606, "w": 133, "h": 144, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1147, "sy": 606, "w": 133, "h": 144, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1286, "sy": 606, "w": 132, "h": 144, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1423, "sy": 606, "w": 131, "h": 144, "offsetX": -66, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1559, "sy": 606, "w": 130, "h": 144, "offsetX": -65, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1696, "sy": 606, "w": 128, "h": 144, "offsetX": -64, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1830, "sy": 606, "w": 127, "h": 144, "offsetX": -64, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 2, "sy": 757, "w": 125, "h": 143, "offsetX": -60, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 133, "sy": 757, "w": 123, "h": 143, "offsetX": -58, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 261, "sy": 757, "w": 122, "h": 143, "offsetX": -57, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 389, "sy": 757, "w": 120, "h": 146, "offsetX": -55, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 514, "sy": 757, "w": 118, "h": 146, "offsetX": -53, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 638, "sy": 757, "w": 116, "h": 146, "offsetX": -51, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 760, "sy": 757, "w": 114, "h": 146, "offsetX": -49, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 880, "sy": 757, "w": 112, "h": 146, "offsetX": -47, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 998, "sy": 757, "w": 110, "h": 146, "offsetX": -45, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1114, "sy": 757, "w": 108, "h": 145, "offsetX": -43, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1229, "sy": 757, "w": 106, "h": 145, "offsetX": -41, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1342, "sy": 757, "w": 104, "h": 145, "offsetX": -39, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1452, "sy": 757, "w": 102, "h": 145, "offsetX": -37, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1559, "sy": 757, "w": 100, "h": 146, "offsetX": -35, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1665, "sy": 757, "w": 97, "h": 147, "offsetX": -32, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1768, "sy": 757, "w": 94, "h": 148, "offsetX": -29, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1868, "sy": 757, "w": 92, "h": 149, "offsetX": -27, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 3, "sy": 910, "w": 89, "h": 150, "offsetX": -24, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 99, "sy": 910, "w": 88, "h": 151, "offsetX": -23, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 194, "sy": 910, "w": 86, "h": 152, "offsetX": -21, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 287, "sy": 910, "w": 84, "h": 152, "offsetX": -19, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 378, "sy": 910, "w": 82, "h": 153, "offsetX": -17, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 468, "sy": 910, "w": 80, "h": 153, "offsetX": -15, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 556, "sy": 910, "w": 78, "h": 154, "offsetX": -13, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 642, "sy": 910, "w": 76, "h": 154, "offsetX": -11, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 725, "sy": 910, "w": 74, "h": 154, "offsetX": -9, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 806, "sy": 910, "w": 72, "h": 154, "offsetX": -7, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 884, "sy": 910, "w": 71, "h": 154, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 962, "sy": 910, "w": 70, "h": 154, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1039, "sy": 910, "w": 70, "h": 154, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1116, "sy": 910, "w": 70, "h": 154, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1193, "sy": 910, "w": 70, "h": 154, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1270, "sy": 910, "w": 70, "h": 153, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1347, "sy": 910, "w": 70, "h": 153, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1425, "sy": 910, "w": 70, "h": 152, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1503, "sy": 910, "w": 70, "h": 152, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1581, "sy": 910, "w": 70, "h": 151, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1658, "sy": 910, "w": 70, "h": 150, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1735, "sy": 910, "w": 70, "h": 150, "offsetX": -5, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1812, "sy": 910, "w": 69, "h": 149, "offsetX": -4, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1888, "sy": 910, "w": 69, "h": 148, "offsetX": -4, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1964, "sy": 910, "w": 69, "h": 147, "offsetX": -4, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 3, "sy": 1068, "w": 70, "h": 145, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 80, "sy": 1068, "w": 70, "h": 145, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 157, "sy": 1068, "w": 70, "h": 143, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 234, "sy": 1068, "w": 70, "h": 142, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 312, "sy": 1068, "w": 70, "h": 140, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 390, "sy": 1068, "w": 70, "h": 139, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 468, "sy": 1068, "w": 70, "h": 137, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 545, "sy": 1068, "w": 70, "h": 136, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 622, "sy": 1068, "w": 70, "h": 134, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 699, "sy": 1068, "w": 70, "h": 132, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 776, "sy": 1068, "w": 70, "h": 131, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 853, "sy": 1068, "w": 70, "h": 129, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 930, "sy": 1068, "w": 70, "h": 127, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1007, "sy": 1068, "w": 70, "h": 125, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1084, "sy": 1068, "w": 70, "h": 123, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1161, "sy": 1068, "w": 70, "h": 121, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1239, "sy": 1068, "w": 70, "h": 119, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1317, "sy": 1068, "w": 72, "h": 117, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1395, "sy": 1068, "w": 73, "h": 115, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1472, "sy": 1068, "w": 74, "h": 113, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1550, "sy": 1068, "w": 75, "h": 110, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1630, "sy": 1068, "w": 76, "h": 108, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1711, "sy": 1068, "w": 77, "h": 106, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1793, "sy": 1068, "w": 78, "h": 103, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1876, "sy": 1068, "w": 79, "h": 101, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1959, "sy": 1068, "w": 79, "h": 99, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 3, "sy": 1217, "w": 80, "h": 96, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 88, "sy": 1217, "w": 81, "h": 95, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 173, "sy": 1217, "w": 81, "h": 93, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 259, "sy": 1217, "w": 82, "h": 91, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 345, "sy": 1217, "w": 82, "h": 89, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 431, "sy": 1217, "w": 82, "h": 87, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 518, "sy": 1217, "w": 82, "h": 85, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 605, "sy": 1217, "w": 82, "h": 83, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 692, "sy": 1217, "w": 82, "h": 82, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 779, "sy": 1217, "w": 82, "h": 81, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 866, "sy": 1217, "w": 82, "h": 79, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 953, "sy": 1217, "w": 82, "h": 78, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1040, "sy": 1217, "w": 82, "h": 77, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1126, "sy": 1217, "w": 81, "h": 76, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1212, "sy": 1217, "w": 81, "h": 75, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1297, "sy": 1217, "w": 80, "h": 74, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1382, "sy": 1217, "w": 80, "h": 72, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1466, "sy": 1217, "w": 79, "h": 71, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1549, "sy": 1217, "w": 78, "h": 71, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1632, "sy": 1217, "w": 77, "h": 70, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1714, "sy": 1217, "w": 76, "h": 69, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1795, "sy": 1217, "w": 75, "h": 69, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1875, "sy": 1217, "w": 74, "h": 68, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1953, "sy": 1217, "w": 73, "h": 68, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 3, "sy": 1319, "w": 72, "h": 67, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 80, "sy": 1319, "w": 71, "h": 66, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 155, "sy": 1319, "w": 69, "h": 66, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 229, "sy": 1319, "w": 68, "h": 65, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 301, "sy": 1319, "w": 66, "h": 65, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 372, "sy": 1319, "w": 65, "h": 64, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 441, "sy": 1319, "w": 63, "h": 64, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 509, "sy": 1319, "w": 62, "h": 63, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 575, "sy": 1319, "w": 60, "h": 63, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 639, "sy": 1319, "w": 58, "h": 62, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 701, "sy": 1319, "w": 56, "h": 62, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 762, "sy": 1319, "w": 54, "h": 61, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 821, "sy": 1319, "w": 52, "h": 61, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 878, "sy": 1319, "w": 50, "h": 60, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 933, "sy": 1319, "w": 48, "h": 60, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 986, "sy": 1319, "w": 46, "h": 60, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1037, "sy": 1319, "w": 44, "h": 59, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1086, "sy": 1319, "w": 42, "h": 59, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1132, "sy": 1319, "w": 40, "h": 59, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1176, "sy": 1319, "w": 38, "h": 58, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1218, "sy": 1319, "w": 35, "h": 58, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1258, "sy": 1319, "w": 33, "h": 58, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1296, "sy": 1319, "w": 31, "h": 58, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1332, "sy": 1319, "w": 28, "h": 57, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1366, "sy": 1319, "w": 26, "h": 57, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1398, "sy": 1319, "w": 24, "h": 57, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1428, "sy": 1319, "w": 22, "h": 57, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1456, "sy": 1319, "w": 20, "h": 57, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1482, "sy": 1319, "w": 18, "h": 57, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1506, "sy": 1319, "w": 17, "h": 56, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"},
+          {"sx": 1528, "sy": 1319, "w": 15, "h": 56, "offsetX": -6, "offsetY": -78, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/7cef74c6d8b4de999135_root_0.png"}
+        ]
+      },
+      "yingfenshenjiansu": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png",
+        "fps": 24,
+        "frames": [
+          {"sx": 6, "sy": 4, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 140, "sy": 4, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 273, "sy": 8, "w": 120, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 400, "sy": 7, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 534, "sy": 7, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 667, "sy": 5, "w": 120, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 794, "sy": 5, "w": 120, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 9, "sy": 143, "w": 124, "h": 125, "offsetX": -62, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 147, "sy": 139, "w": 123, "h": 122, "offsetX": -62, "offsetY": -61, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 285, "sy": 139, "w": 123, "h": 122, "offsetX": -62, "offsetY": -61, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 420, "sy": 140, "w": 119, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 544, "sy": 140, "w": 120, "h": 124, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 678, "sy": 139, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 812, "sy": 139, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 5, "sy": 284, "w": 120, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 132, "sy": 283, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 266, "sy": 283, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 399, "sy": 281, "w": 120, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 526, "sy": 281, "w": 120, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 657, "sy": 284, "w": 124, "h": 125, "offsetX": -62, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 795, "sy": 280, "w": 123, "h": 122, "offsetX": -62, "offsetY": -61, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 8, "sy": 421, "w": 123, "h": 122, "offsetX": -62, "offsetY": -61, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 143, "sy": 422, "w": 119, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 267, "sy": 422, "w": 120, "h": 124, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 401, "sy": 421, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 535, "sy": 421, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 668, "sy": 425, "w": 120, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 795, "sy": 424, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 6, "sy": 562, "w": 121, "h": 123, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 139, "sy": 560, "w": 120, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 266, "sy": 560, "w": 120, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 397, "sy": 563, "w": 124, "h": 125, "offsetX": -62, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 535, "sy": 559, "w": 123, "h": 122, "offsetX": -62, "offsetY": -61, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 673, "sy": 559, "w": 123, "h": 122, "offsetX": -62, "offsetY": -61, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 808, "sy": 560, "w": 119, "h": 127, "offsetX": -60, "offsetY": -64, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"},
+          {"sx": 3, "sy": 701, "w": 120, "h": 124, "offsetX": -60, "offsetY": -62, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/3250f64167f43cf695ca_root_0.png"}
+        ]
+      },
+      "buff_xuanwo_r01": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png",
+        "fps": 24,
+        "frames": [
+          {"sx": 5, "sy": 3, "w": 121, "h": 176, "offsetX": -60, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 133, "sy": 3, "w": 121, "h": 176, "offsetX": -60, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 263, "sy": 5, "w": 104, "h": 446, "offsetX": -52, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 381, "sy": 5, "w": 104, "h": 446, "offsetX": -52, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 501, "sy": 9, "w": 136, "h": 384, "offsetX": -68, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 656, "sy": 9, "w": 136, "h": 384, "offsetX": -68, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 810, "sy": 8, "w": 140, "h": 333, "offsetX": -70, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 8, "sy": 490, "w": 140, "h": 333, "offsetX": -70, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 166, "sy": 491, "w": 140, "h": 325, "offsetX": -70, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 323, "sy": 491, "w": 140, "h": 325, "offsetX": -70, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 481, "sy": 491, "w": 138, "h": 326, "offsetX": -69, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 638, "sy": 491, "w": 138, "h": 326, "offsetX": -69, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 793, "sy": 489, "w": 139, "h": 318, "offsetX": -70, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 8, "sy": 853, "w": 139, "h": 318, "offsetX": -70, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 158, "sy": 855, "w": 78, "h": 160, "offsetX": -39, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"},
+          {"sx": 241, "sy": 855, "w": 78, "h": 160, "offsetX": -39, "offsetY": -72, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m6/6615ddc7ceed85acc836_root_0.png"}
+        ]
+      },
+      "buff_speed": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+        "fps": 24,
+        "frames": [
+          {"sx": 1, "sy": 1, "w": 74, "h": 39, "offsetX": -41, "offsetY": 20, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 77, "sy": 1, "w": 74, "h": 39, "offsetX": -41, "offsetY": 20, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 153, "sy": 1, "w": 81, "h": 57, "offsetX": -41, "offsetY": 7, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 1, "sy": 60, "w": 81, "h": 57, "offsetX": -41, "offsetY": 7, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 84, "sy": 60, "w": 80, "h": 51, "offsetX": -40, "offsetY": 18, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 166, "sy": 60, "w": 80, "h": 51, "offsetX": -40, "offsetY": 18, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 1, "sy": 119, "w": 73, "h": 29, "offsetX": -33, "offsetY": 28, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 76, "sy": 119, "w": 73, "h": 29, "offsetX": -33, "offsetY": 28, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 151, "sy": 119, "w": 80, "h": 62, "offsetX": -40, "offsetY": 1, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 1, "sy": 183, "w": 80, "h": 62, "offsetX": -40, "offsetY": 1, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 83, "sy": 183, "w": 80, "h": 59, "offsetX": -41, "offsetY": 10, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"},
+          {"sx": 165, "sy": 183, "w": 80, "h": 59, "offsetX": -41, "offsetY": 10, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png"}
+        ]
+      },
+      "slow01": {
+        "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+        "fps": 24,
+        "frames": [
+          {"sx": 1, "sy": 1, "w": 160, "h": 144, "offsetX": -77, "offsetY": -77, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 163, "sy": 1, "w": 160, "h": 144, "offsetX": -77, "offsetY": -77, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 325, "sy": 1, "w": 160, "h": 144, "offsetX": -77, "offsetY": -77, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 487, "sy": 1, "w": 161, "h": 164, "offsetX": -80, "offsetY": -79, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 650, "sy": 1, "w": 161, "h": 164, "offsetX": -80, "offsetY": -79, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 813, "sy": 1, "w": 161, "h": 164, "offsetX": -80, "offsetY": -79, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 1, "sy": 167, "w": 166, "h": 165, "offsetX": -79, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 169, "sy": 167, "w": 166, "h": 165, "offsetX": -79, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 337, "sy": 167, "w": 166, "h": 165, "offsetX": -79, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 505, "sy": 167, "w": 166, "h": 166, "offsetX": -79, "offsetY": -84, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 673, "sy": 167, "w": 166, "h": 166, "offsetX": -79, "offsetY": -84, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 841, "sy": 167, "w": 166, "h": 166, "offsetX": -79, "offsetY": -84, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 1, "sy": 335, "w": 167, "h": 158, "offsetX": -80, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 170, "sy": 335, "w": 167, "h": 158, "offsetX": -80, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 339, "sy": 335, "w": 167, "h": 158, "offsetX": -80, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 508, "sy": 335, "w": 171, "h": 157, "offsetX": -86, "offsetY": -81, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 681, "sy": 335, "w": 171, "h": 157, "offsetX": -86, "offsetY": -81, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 1, "sy": 495, "w": 171, "h": 157, "offsetX": -86, "offsetY": -81, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 174, "sy": 495, "w": 171, "h": 158, "offsetX": -91, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 347, "sy": 495, "w": 171, "h": 158, "offsetX": -91, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 520, "sy": 495, "w": 171, "h": 158, "offsetX": -91, "offsetY": -82, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 693, "sy": 495, "w": 177, "h": 155, "offsetX": -90, "offsetY": -83, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 1, "sy": 655, "w": 177, "h": 155, "offsetX": -90, "offsetY": -83, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 180, "sy": 655, "w": 177, "h": 155, "offsetX": -90, "offsetY": -83, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 359, "sy": 655, "w": 175, "h": 151, "offsetX": -87, "offsetY": -81, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 536, "sy": 655, "w": 175, "h": 151, "offsetX": -87, "offsetY": -81, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 713, "sy": 655, "w": 175, "h": 151, "offsetX": -87, "offsetY": -81, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 1, "sy": 812, "w": 176, "h": 150, "offsetX": -88, "offsetY": -80, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 179, "sy": 812, "w": 176, "h": 150, "offsetX": -88, "offsetY": -80, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 357, "sy": 812, "w": 176, "h": 150, "offsetX": -88, "offsetY": -80, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 535, "sy": 812, "w": 169, "h": 148, "offsetX": -83, "offsetY": -79, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 706, "sy": 812, "w": 169, "h": 148, "offsetX": -83, "offsetY": -79, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 1, "sy": 964, "w": 169, "h": 148, "offsetX": -83, "offsetY": -79, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 172, "sy": 964, "w": 167, "h": 145, "offsetX": -81, "offsetY": -77, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 341, "sy": 964, "w": 167, "h": 145, "offsetX": -81, "offsetY": -77, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"},
+          {"sx": 510, "sy": 964, "w": 167, "h": 145, "offsetX": -81, "offsetY": -77, "empty": false, "atlasUrl": "/tanks/10000044_Naruto/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"}
+        ]
+      }
+    }
+  },
+  "10000055": {
+    "tankId": "10000055",
+    "name": "Kakashi",
+    "nativeModule": "kakashi_actions",
+    "avatarUrl": "/tanks/10000055_Kakashi/assets/source/zh_CN/avatar/micro/kakaxi_small.png",
+    "bodyFrames": [],
+    "framesPerDirection": 1,
+    "ticksPerFrame": 1,
+    "nominalTickMs": 50,
+    "cannonFrames": [],
+    "cannonSize": 88,
+    "basicBullet": {
+      "url": "/tanks/10000055_Kakashi/assets/source/zh_CN/tank/bullet/kakaxi.png",
+      "frameWidth": 70,
+      "frameHeight": 70,
+      "frameCount": 9,
+      "fps": 24,
+      "renderWidth": 46,
+      "renderHeight": 46
+    },
+    "sounds": {
+      "basic": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/bullet/xuanwo1.mp3",
+      "basicImpact": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/bullet/routibaozha2.mp3",
+      "death": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/death/deadtank2.mp3",
+      "q": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/bullet/xuanwo1.mp3",
+      "e": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "eBuff": null,
+      "r": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/bullet/kakaxi2.mp3",
+      "rProjectile": "/tanks/10000055_Kakashi/assets/source/zh_CN/sound/bullet/kakaxi4.mp3"
+    },
+    "skillBullets": {
+      "q": {
+        "url": "/tanks/10000055_Kakashi/assets/source/zh_CN/tank/bullet/kakaxi.png",
+        "frameWidth": 70,
+        "frameHeight": 70,
+        "frameCount": 9,
+        "fps": 28,
+        "renderWidth": 58,
+        "renderHeight": 58
+      },
+      "e": null,
+      "r": null,
+      "reflect": null
+    },
+    "animations": {
+      "buff_leiqie": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+        "fps": 20,
+        "frames": [
+          {
+            "sx": 1,
+            "sy": 1,
+            "w": 190,
+            "h": 182,
+            "offsetX": -95,
+            "offsetY": -91,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          },
+          {
+            "sx": 193,
+            "sy": 1,
+            "w": 180,
+            "h": 182,
+            "offsetX": -90,
+            "offsetY": -91,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 185,
+            "w": 200,
+            "h": 198,
+            "offsetX": -100,
+            "offsetY": -99,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          },
+          {
+            "sx": 203,
+            "sy": 185,
+            "w": 195,
+            "h": 213,
+            "offsetX": -97,
+            "offsetY": -106,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 400,
+            "w": 201,
+            "h": 168,
+            "offsetX": -100,
+            "offsetY": -84,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          },
+          {
+            "sx": 204,
+            "sy": 400,
+            "w": 164,
+            "h": 188,
+            "offsetX": -82,
+            "offsetY": -94,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 590,
+            "w": 202,
+            "h": 204,
+            "offsetX": -101,
+            "offsetY": -102,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png"
+          }
+        ]
+      },
+      "buff_tishenshu": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 4,
+            "sy": 6,
+            "w": 123,
+            "h": 116,
+            "offsetX": -61,
+            "offsetY": -58,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 136,
+            "sy": 6,
+            "w": 123,
+            "h": 116,
+            "offsetX": -61,
+            "offsetY": -58,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 267,
+            "sy": 3,
+            "w": 121,
+            "h": 124,
+            "offsetX": -60,
+            "offsetY": -62,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 3,
+            "sy": 133,
+            "w": 121,
+            "h": 124,
+            "offsetX": -60,
+            "offsetY": -62,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 131,
+            "sy": 135,
+            "w": 119,
+            "h": 113,
+            "offsetX": -59,
+            "offsetY": -56,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 256,
+            "sy": 135,
+            "w": 119,
+            "h": 113,
+            "offsetX": -59,
+            "offsetY": -56,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 381,
+            "sy": 131,
+            "w": 122,
+            "h": 124,
+            "offsetX": -61,
+            "offsetY": -62,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 3,
+            "sy": 261,
+            "w": 122,
+            "h": 124,
+            "offsetX": -61,
+            "offsetY": -62,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 132,
+            "sy": 265,
+            "w": 112,
+            "h": 113,
+            "offsetX": -56,
+            "offsetY": -56,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 253,
+            "sy": 265,
+            "w": 112,
+            "h": 113,
+            "offsetX": -56,
+            "offsetY": -56,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 373,
+            "sy": 263,
+            "w": 122,
+            "h": 121,
+            "offsetX": -61,
+            "offsetY": -60,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 3,
+            "sy": 393,
+            "w": 122,
+            "h": 121,
+            "offsetX": -61,
+            "offsetY": -60,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 132,
+            "sy": 395,
+            "w": 117,
+            "h": 114,
+            "offsetX": -58,
+            "offsetY": -57,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 256,
+            "sy": 395,
+            "w": 117,
+            "h": 114,
+            "offsetX": -58,
+            "offsetY": -57,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          },
+          {
+            "sx": 379,
+            "sy": 391,
+            "w": 122,
+            "h": 123,
+            "offsetX": -61,
+            "offsetY": -61,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png"
+          }
+        ]
+      },
+      "buff_xielunyan": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+        "fps": 16,
+        "frames": [
+          {
+            "sx": 1,
+            "sy": 1,
+            "w": 53,
+            "h": 53,
+            "offsetX": -26,
+            "offsetY": -26,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/601eddaab124c69e0a68_root_0.png"
+          },
+          {
+            "sx": 56,
+            "sy": 1,
+            "w": 53,
+            "h": 53,
+            "offsetX": -26,
+            "offsetY": -26,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/601eddaab124c69e0a68_root_0.png"
+          },
+          {
+            "sx": 111,
+            "sy": 1,
+            "w": 53,
+            "h": 53,
+            "offsetX": -26,
+            "offsetY": -26,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/601eddaab124c69e0a68_root_0.png"
+          },
+          {
+            "sx": 166,
+            "sy": 1,
+            "w": 53,
+            "h": 53,
+            "offsetX": -26,
+            "offsetY": -26,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/601eddaab124c69e0a68_root_0.png"
+          }
+        ]
+      },
+      "protect_time": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 1,
+            "sy": 1,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 99,
+            "sy": 1,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 197,
+            "sy": 1,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 295,
+            "sy": 1,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 393,
+            "sy": 1,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 100,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 99,
+            "sy": 101,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 197,
+            "sy": 101,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 295,
+            "sy": 101,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 393,
+            "sy": 101,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 199,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 99,
+            "sy": 199,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 197,
+            "sy": 200,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 295,
+            "sy": 200,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 393,
+            "sy": 200,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 299,
+            "w": 96,
+            "h": 96,
+            "offsetX": -48,
+            "offsetY": -48,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png"
+          }
+        ]
+      },
+      "si_fuzhirenzhe_k01": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png",
+        "fps": 22,
+        "frames": [
+          {
+            "sx": 53,
+            "sy": 3,
+            "w": 275,
+            "h": 184,
+            "offsetX": -137,
+            "offsetY": -92,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 397,
+            "sy": 5,
+            "w": 379,
+            "h": 321,
+            "offsetX": -189,
+            "offsetY": -160,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 809,
+            "sy": 18,
+            "w": 332,
+            "h": 336,
+            "offsetX": -166,
+            "offsetY": -168,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 1168,
+            "sy": 18,
+            "w": 332,
+            "h": 336,
+            "offsetX": -166,
+            "offsetY": -168,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 1518,
+            "sy": 9,
+            "w": 348,
+            "h": 353,
+            "offsetX": -174,
+            "offsetY": -176,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 6,
+            "sy": 381,
+            "w": 348,
+            "h": 353,
+            "offsetX": -174,
+            "offsetY": -176,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 366,
+            "sy": 377,
+            "w": 359,
+            "h": 361,
+            "offsetX": -179,
+            "offsetY": -180,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 735,
+            "sy": 377,
+            "w": 359,
+            "h": 361,
+            "offsetX": -179,
+            "offsetY": -180,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 1101,
+            "sy": 376,
+            "w": 367,
+            "h": 362,
+            "offsetX": -183,
+            "offsetY": -181,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 1475,
+            "sy": 376,
+            "w": 367,
+            "h": 362,
+            "offsetX": -183,
+            "offsetY": -181,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 8,
+            "sy": 748,
+            "w": 360,
+            "h": 363,
+            "offsetX": -180,
+            "offsetY": -181,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 379,
+            "sy": 748,
+            "w": 360,
+            "h": 363,
+            "offsetX": -180,
+            "offsetY": -181,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 748,
+            "sy": 745,
+            "w": 365,
+            "h": 365,
+            "offsetX": -182,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          },
+          {
+            "sx": 1124,
+            "sy": 745,
+            "w": 365,
+            "h": 365,
+            "offsetX": -182,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png"
+          }
+        ]
+      },
+      "si_fuzhirenzhe_k02": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+        "fps": 20,
+        "frames": [
+          {
+            "sx": 20,
+            "sy": 4,
+            "w": 373,
+            "h": 369,
+            "offsetX": -186,
+            "offsetY": -184,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 426,
+            "sy": 4,
+            "w": 373,
+            "h": 369,
+            "offsetX": -186,
+            "offsetY": -184,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 817,
+            "sy": 3,
+            "w": 368,
+            "h": 367,
+            "offsetX": -184,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1211,
+            "sy": 3,
+            "w": 368,
+            "h": 367,
+            "offsetX": -184,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1625,
+            "sy": 25,
+            "w": 372,
+            "h": 391,
+            "offsetX": -186,
+            "offsetY": -195,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 25,
+            "sy": 466,
+            "w": 372,
+            "h": 391,
+            "offsetX": -186,
+            "offsetY": -195,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 432,
+            "sy": 443,
+            "w": 363,
+            "h": 366,
+            "offsetX": -181,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 805,
+            "sy": 443,
+            "w": 363,
+            "h": 366,
+            "offsetX": -181,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1177,
+            "sy": 443,
+            "w": 363,
+            "h": 366,
+            "offsetX": -181,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1549,
+            "sy": 443,
+            "w": 363,
+            "h": 366,
+            "offsetX": -181,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 16,
+            "sy": 887,
+            "w": 368,
+            "h": 364,
+            "offsetX": -184,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 415,
+            "sy": 887,
+            "w": 368,
+            "h": 364,
+            "offsetX": -184,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 820,
+            "sy": 887,
+            "w": 372,
+            "h": 364,
+            "offsetX": -186,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1226,
+            "sy": 887,
+            "w": 372,
+            "h": 364,
+            "offsetX": -186,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1614,
+            "sy": 887,
+            "w": 374,
+            "h": 365,
+            "offsetX": -187,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 4,
+            "sy": 1265,
+            "w": 374,
+            "h": 365,
+            "offsetX": -187,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 410,
+            "sy": 1278,
+            "w": 372,
+            "h": 391,
+            "offsetX": -186,
+            "offsetY": -195,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 816,
+            "sy": 1278,
+            "w": 372,
+            "h": 391,
+            "offsetX": -186,
+            "offsetY": -195,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1214,
+            "sy": 1267,
+            "w": 362,
+            "h": 370,
+            "offsetX": -181,
+            "offsetY": -185,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1590,
+            "sy": 1267,
+            "w": 362,
+            "h": 370,
+            "offsetX": -181,
+            "offsetY": -185,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 8,
+            "sy": 1688,
+            "w": 365,
+            "h": 372,
+            "offsetX": -182,
+            "offsetY": -186,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 383,
+            "sy": 1688,
+            "w": 365,
+            "h": 372,
+            "offsetX": -182,
+            "offsetY": -186,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 767,
+            "sy": 1687,
+            "w": 367,
+            "h": 376,
+            "offsetX": -183,
+            "offsetY": -188,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          },
+          {
+            "sx": 1166,
+            "sy": 1687,
+            "w": 367,
+            "h": 376,
+            "offsetX": -183,
+            "offsetY": -188,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png"
+          }
+        ]
+      },
+      "si_fuzhirenzhe_k03": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 7,
+            "sy": 5,
+            "w": 360,
+            "h": 365,
+            "offsetX": -180,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 377,
+            "sy": 5,
+            "w": 360,
+            "h": 365,
+            "offsetX": -180,
+            "offsetY": -182,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 743,
+            "sy": 4,
+            "w": 358,
+            "h": 366,
+            "offsetX": -179,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 1107,
+            "sy": 4,
+            "w": 358,
+            "h": 366,
+            "offsetX": -179,
+            "offsetY": -183,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 1477,
+            "sy": 4,
+            "w": 361,
+            "h": 363,
+            "offsetX": -180,
+            "offsetY": -181,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 9,
+            "sy": 380,
+            "w": 361,
+            "h": 363,
+            "offsetX": -180,
+            "offsetY": -181,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 385,
+            "sy": 383,
+            "w": 360,
+            "h": 358,
+            "offsetX": -180,
+            "offsetY": -179,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 761,
+            "sy": 383,
+            "w": 360,
+            "h": 358,
+            "offsetX": -180,
+            "offsetY": -179,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 1134,
+            "sy": 384,
+            "w": 348,
+            "h": 349,
+            "offsetX": -174,
+            "offsetY": -174,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 1498,
+            "sy": 384,
+            "w": 348,
+            "h": 349,
+            "offsetX": -174,
+            "offsetY": -174,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 4,
+            "sy": 751,
+            "w": 150,
+            "h": 146,
+            "offsetX": -75,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 354,
+            "sy": 751,
+            "w": 150,
+            "h": 146,
+            "offsetX": -75,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 183,
+            "sy": 1030,
+            "w": 128,
+            "h": 68,
+            "offsetX": -64,
+            "offsetY": -34,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          },
+          {
+            "sx": 533,
+            "sy": 1030,
+            "w": 128,
+            "h": 68,
+            "offsetX": -64,
+            "offsetY": -34,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png"
+          }
+        ]
+      },
+      "si_fuzhirenzhe_r01": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+        "fps": 22,
+        "frames": [
+          {
+            "sx": 16,
+            "sy": 12,
+            "w": 381,
+            "h": 208,
+            "offsetX": -190,
+            "offsetY": -104,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 434,
+            "sy": 6,
+            "w": 313,
+            "h": 294,
+            "offsetX": -156,
+            "offsetY": -147,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 790,
+            "sy": 6,
+            "w": 313,
+            "h": 294,
+            "offsetX": -156,
+            "offsetY": -147,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 1161,
+            "sy": 9,
+            "w": 182,
+            "h": 343,
+            "offsetX": -91,
+            "offsetY": -252,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 1414,
+            "sy": 9,
+            "w": 182,
+            "h": 343,
+            "offsetX": -91,
+            "offsetY": -252,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 1654,
+            "sy": 9,
+            "w": 187,
+            "h": 392,
+            "offsetX": -93,
+            "offsetY": -299,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 22,
+            "sy": 445,
+            "w": 187,
+            "h": 392,
+            "offsetX": -93,
+            "offsetY": -299,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 252,
+            "sy": 441,
+            "w": 189,
+            "h": 356,
+            "offsetX": -94,
+            "offsetY": -262,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 500,
+            "sy": 441,
+            "w": 189,
+            "h": 356,
+            "offsetX": -94,
+            "offsetY": -262,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 826,
+            "sy": 437,
+            "w": 88,
+            "h": 341,
+            "offsetX": -44,
+            "offsetY": -297,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          },
+          {
+            "sx": 1076,
+            "sy": 437,
+            "w": 88,
+            "h": 341,
+            "offsetX": -44,
+            "offsetY": -297,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png"
+          }
+        ]
+      },
+      "si_fuzhirenzhe_r02": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 3,
+            "sy": 7,
+            "w": 93,
+            "h": 273,
+            "offsetX": -46,
+            "offsetY": -227,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 102,
+            "sy": 7,
+            "w": 93,
+            "h": 273,
+            "offsetX": -46,
+            "offsetY": -227,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 210,
+            "sy": 6,
+            "w": 175,
+            "h": 301,
+            "offsetX": -87,
+            "offsetY": -214,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 402,
+            "sy": 6,
+            "w": 175,
+            "h": 301,
+            "offsetX": -87,
+            "offsetY": -214,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 588,
+            "sy": 7,
+            "w": 221,
+            "h": 328,
+            "offsetX": -110,
+            "offsetY": -218,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 822,
+            "sy": 7,
+            "w": 221,
+            "h": 328,
+            "offsetX": -110,
+            "offsetY": -218,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1059,
+            "sy": 4,
+            "w": 238,
+            "h": 292,
+            "offsetX": -119,
+            "offsetY": -173,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1315,
+            "sy": 4,
+            "w": 238,
+            "h": 292,
+            "offsetX": -119,
+            "offsetY": -173,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1582,
+            "sy": 9,
+            "w": 183,
+            "h": 210,
+            "offsetX": -91,
+            "offsetY": -119,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1797,
+            "sy": 9,
+            "w": 183,
+            "h": 210,
+            "offsetX": -91,
+            "offsetY": -119,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 18,
+            "sy": 350,
+            "w": 184,
+            "h": 216,
+            "offsetX": -92,
+            "offsetY": -124,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 233,
+            "sy": 350,
+            "w": 184,
+            "h": 216,
+            "offsetX": -92,
+            "offsetY": -124,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 448,
+            "sy": 349,
+            "w": 183,
+            "h": 210,
+            "offsetX": -91,
+            "offsetY": -119,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 662,
+            "sy": 349,
+            "w": 183,
+            "h": 210,
+            "offsetX": -91,
+            "offsetY": -119,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 883,
+            "sy": 348,
+            "w": 168,
+            "h": 208,
+            "offsetX": -84,
+            "offsetY": -124,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1087,
+            "sy": 348,
+            "w": 168,
+            "h": 208,
+            "offsetX": -84,
+            "offsetY": -124,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1293,
+            "sy": 349,
+            "w": 162,
+            "h": 202,
+            "offsetX": -81,
+            "offsetY": -121,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1497,
+            "sy": 349,
+            "w": 162,
+            "h": 202,
+            "offsetX": -81,
+            "offsetY": -121,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 1701,
+            "sy": 367,
+            "w": 162,
+            "h": 184,
+            "offsetX": -81,
+            "offsetY": -103,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 27,
+            "sy": 601,
+            "w": 162,
+            "h": 184,
+            "offsetX": -81,
+            "offsetY": -103,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 229,
+            "sy": 619,
+            "w": 164,
+            "h": 166,
+            "offsetX": -82,
+            "offsetY": -84,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 433,
+            "sy": 619,
+            "w": 164,
+            "h": 166,
+            "offsetX": -82,
+            "offsetY": -84,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 641,
+            "sy": 621,
+            "w": 154,
+            "h": 155,
+            "offsetX": -77,
+            "offsetY": -78,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          },
+          {
+            "sx": 845,
+            "sy": 621,
+            "w": 154,
+            "h": 155,
+            "offsetX": -77,
+            "offsetY": -78,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png"
+          }
+        ]
+      },
+      "fxstart_tishenshu": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 1,
+            "sy": 1,
+            "w": 128,
+            "h": 162,
+            "offsetX": -64,
+            "offsetY": -81,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 131,
+            "sy": 1,
+            "w": 154,
+            "h": 195,
+            "offsetX": -77,
+            "offsetY": -97,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 287,
+            "sy": 1,
+            "w": 176,
+            "h": 208,
+            "offsetX": -88,
+            "offsetY": -104,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 465,
+            "sy": 1,
+            "w": 202,
+            "h": 226,
+            "offsetX": -101,
+            "offsetY": -113,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 669,
+            "sy": 1,
+            "w": 214,
+            "h": 237,
+            "offsetX": -107,
+            "offsetY": -118,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 240,
+            "w": 226,
+            "h": 237,
+            "offsetX": -113,
+            "offsetY": -118,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 229,
+            "sy": 240,
+            "w": 229,
+            "h": 232,
+            "offsetX": -114,
+            "offsetY": -116,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 460,
+            "sy": 240,
+            "w": 212,
+            "h": 237,
+            "offsetX": -106,
+            "offsetY": -118,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 674,
+            "sy": 240,
+            "w": 215,
+            "h": 231,
+            "offsetX": -107,
+            "offsetY": -115,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 479,
+            "w": 218,
+            "h": 224,
+            "offsetX": -109,
+            "offsetY": -112,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 221,
+            "sy": 479,
+            "w": 220,
+            "h": 217,
+            "offsetX": -110,
+            "offsetY": -108,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 474,
+            "sy": 479,
+            "w": 81,
+            "h": 166,
+            "offsetX": -40,
+            "offsetY": -83,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          },
+          {
+            "sx": 560,
+            "sy": 498,
+            "w": 70,
+            "h": 133,
+            "offsetX": -35,
+            "offsetY": -66,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png"
+          }
+        ]
+      },
+      "fxstart_xielunyan": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+        "fps": 22,
+        "frames": [
+          {
+            "sx": 1,
+            "sy": 1,
+            "w": 212,
+            "h": 212,
+            "offsetX": -106,
+            "offsetY": -106,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 215,
+            "sy": 1,
+            "w": 189,
+            "h": 189,
+            "offsetX": -94,
+            "offsetY": -94,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 215,
+            "w": 166,
+            "h": 166,
+            "offsetX": -83,
+            "offsetY": -83,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 169,
+            "sy": 215,
+            "w": 144,
+            "h": 144,
+            "offsetX": -72,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 315,
+            "sy": 215,
+            "w": 121,
+            "h": 121,
+            "offsetX": -60,
+            "offsetY": -60,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 383,
+            "w": 98,
+            "h": 98,
+            "offsetX": -49,
+            "offsetY": -49,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 101,
+            "sy": 383,
+            "w": 76,
+            "h": 76,
+            "offsetX": -38,
+            "offsetY": -38,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          },
+          {
+            "sx": 179,
+            "sy": 383,
+            "w": 53,
+            "h": 53,
+            "offsetX": -26,
+            "offsetY": -26,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png"
+          }
+        ]
+      },
+      "leiqie": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 4,
+            "sy": 1,
+            "w": 226,
+            "h": 221,
+            "offsetX": -113,
+            "offsetY": -110,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 232,
+            "sy": 1,
+            "w": 229,
+            "h": 226,
+            "offsetX": -114,
+            "offsetY": -113,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 463,
+            "sy": 1,
+            "w": 241,
+            "h": 243,
+            "offsetX": -120,
+            "offsetY": -121,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 706,
+            "sy": 1,
+            "w": 249,
+            "h": 263,
+            "offsetX": -124,
+            "offsetY": -131,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 266,
+            "w": 245,
+            "h": 245,
+            "offsetX": -122,
+            "offsetY": -122,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 248,
+            "sy": 266,
+            "w": 249,
+            "h": 259,
+            "offsetX": -124,
+            "offsetY": -129,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 499,
+            "sy": 266,
+            "w": 253,
+            "h": 261,
+            "offsetX": -126,
+            "offsetY": -130,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 754,
+            "sy": 266,
+            "w": 257,
+            "h": 258,
+            "offsetX": -128,
+            "offsetY": -129,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 529,
+            "w": 261,
+            "h": 263,
+            "offsetX": -130,
+            "offsetY": -131,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 264,
+            "sy": 529,
+            "w": 263,
+            "h": 266,
+            "offsetX": -131,
+            "offsetY": -133,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 529,
+            "sy": 529,
+            "w": 266,
+            "h": 270,
+            "offsetX": -133,
+            "offsetY": -135,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 801,
+            "w": 269,
+            "h": 271,
+            "offsetX": -134,
+            "offsetY": -135,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 272,
+            "sy": 801,
+            "w": 271,
+            "h": 272,
+            "offsetX": -135,
+            "offsetY": -136,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          },
+          {
+            "sx": 545,
+            "sy": 801,
+            "w": 272,
+            "h": 273,
+            "offsetX": -136,
+            "offsetY": -136,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png"
+          }
+        ]
+      },
+      "normal_bullet_blow02": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 1,
+            "sy": 1,
+            "w": 99,
+            "h": 99,
+            "offsetX": -49,
+            "offsetY": -49,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 102,
+            "sy": 1,
+            "w": 99,
+            "h": 99,
+            "offsetX": -49,
+            "offsetY": -49,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 203,
+            "sy": 1,
+            "w": 100,
+            "h": 100,
+            "offsetX": -50,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 305,
+            "sy": 1,
+            "w": 100,
+            "h": 100,
+            "offsetX": -50,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 407,
+            "sy": 1,
+            "w": 100,
+            "h": 100,
+            "offsetX": -50,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 103,
+            "w": 100,
+            "h": 100,
+            "offsetX": -50,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 103,
+            "sy": 103,
+            "w": 100,
+            "h": 100,
+            "offsetX": -50,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 205,
+            "sy": 103,
+            "w": 100,
+            "h": 100,
+            "offsetX": -50,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 307,
+            "sy": 103,
+            "w": 99,
+            "h": 100,
+            "offsetX": -49,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 408,
+            "sy": 103,
+            "w": 99,
+            "h": 100,
+            "offsetX": -49,
+            "offsetY": -50,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 205,
+            "w": 91,
+            "h": 90,
+            "offsetX": -45,
+            "offsetY": -45,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 94,
+            "sy": 205,
+            "w": 91,
+            "h": 90,
+            "offsetX": -45,
+            "offsetY": -45,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 187,
+            "sy": 205,
+            "w": 78,
+            "h": 78,
+            "offsetX": -39,
+            "offsetY": -39,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 267,
+            "sy": 205,
+            "w": 78,
+            "h": 78,
+            "offsetX": -39,
+            "offsetY": -39,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 347,
+            "sy": 205,
+            "w": 79,
+            "h": 79,
+            "offsetX": -39,
+            "offsetY": -39,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 428,
+            "sy": 205,
+            "w": 79,
+            "h": 79,
+            "offsetX": -39,
+            "offsetY": -39,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 297,
+            "w": 88,
+            "h": 88,
+            "offsetX": -44,
+            "offsetY": -44,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          },
+          {
+            "sx": 91,
+            "sy": 297,
+            "w": 88,
+            "h": 88,
+            "offsetX": -44,
+            "offsetY": -44,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png"
+          }
+        ]
+      },
+      "slow01": {
+        "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+        "fps": 24,
+        "frames": [
+          {
+            "sx": 10,
+            "sy": 10,
+            "w": 140,
+            "h": 133,
+            "offsetX": -70,
+            "offsetY": -66,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 172,
+            "sy": 10,
+            "w": 140,
+            "h": 133,
+            "offsetX": -70,
+            "offsetY": -66,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 334,
+            "sy": 10,
+            "w": 140,
+            "h": 133,
+            "offsetX": -70,
+            "offsetY": -66,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 493,
+            "sy": 9,
+            "w": 148,
+            "h": 145,
+            "offsetX": -74,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 656,
+            "sy": 9,
+            "w": 148,
+            "h": 145,
+            "offsetX": -74,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 819,
+            "sy": 9,
+            "w": 148,
+            "h": 145,
+            "offsetX": -74,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 9,
+            "sy": 173,
+            "w": 143,
+            "h": 149,
+            "offsetX": -71,
+            "offsetY": -74,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 177,
+            "sy": 173,
+            "w": 143,
+            "h": 149,
+            "offsetX": -71,
+            "offsetY": -74,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 345,
+            "sy": 173,
+            "w": 143,
+            "h": 149,
+            "offsetX": -71,
+            "offsetY": -74,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 516,
+            "sy": 176,
+            "w": 136,
+            "h": 144,
+            "offsetX": -68,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 684,
+            "sy": 176,
+            "w": 136,
+            "h": 144,
+            "offsetX": -68,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 852,
+            "sy": 176,
+            "w": 136,
+            "h": 144,
+            "offsetX": -68,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 13,
+            "sy": 340,
+            "w": 136,
+            "h": 146,
+            "offsetX": -68,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 182,
+            "sy": 340,
+            "w": 136,
+            "h": 146,
+            "offsetX": -68,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 351,
+            "sy": 340,
+            "w": 136,
+            "h": 146,
+            "offsetX": -68,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 527,
+            "sy": 340,
+            "w": 137,
+            "h": 146,
+            "offsetX": -68,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 700,
+            "sy": 340,
+            "w": 137,
+            "h": 146,
+            "offsetX": -68,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 20,
+            "sy": 500,
+            "w": 137,
+            "h": 146,
+            "offsetX": -68,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 198,
+            "sy": 502,
+            "w": 134,
+            "h": 145,
+            "offsetX": -67,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 371,
+            "sy": 502,
+            "w": 134,
+            "h": 145,
+            "offsetX": -67,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 544,
+            "sy": 502,
+            "w": 134,
+            "h": 145,
+            "offsetX": -67,
+            "offsetY": -72,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 713,
+            "sy": 501,
+            "w": 139,
+            "h": 146,
+            "offsetX": -69,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 21,
+            "sy": 661,
+            "w": 139,
+            "h": 146,
+            "offsetX": -69,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 200,
+            "sy": 661,
+            "w": 139,
+            "h": 146,
+            "offsetX": -69,
+            "offsetY": -73,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 376,
+            "sy": 662,
+            "w": 139,
+            "h": 142,
+            "offsetX": -69,
+            "offsetY": -71,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 553,
+            "sy": 662,
+            "w": 139,
+            "h": 142,
+            "offsetX": -69,
+            "offsetY": -71,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 730,
+            "sy": 662,
+            "w": 139,
+            "h": 142,
+            "offsetX": -69,
+            "offsetY": -71,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 19,
+            "sy": 821,
+            "w": 140,
+            "h": 138,
+            "offsetX": -70,
+            "offsetY": -69,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 197,
+            "sy": 821,
+            "w": 140,
+            "h": 138,
+            "offsetX": -70,
+            "offsetY": -69,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 375,
+            "sy": 821,
+            "w": 140,
+            "h": 138,
+            "offsetX": -70,
+            "offsetY": -69,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 551,
+            "sy": 819,
+            "w": 135,
+            "h": 138,
+            "offsetX": -67,
+            "offsetY": -69,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 722,
+            "sy": 819,
+            "w": 135,
+            "h": 138,
+            "offsetX": -67,
+            "offsetY": -69,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 17,
+            "sy": 971,
+            "w": 135,
+            "h": 138,
+            "offsetX": -67,
+            "offsetY": -69,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 184,
+            "sy": 970,
+            "w": 141,
+            "h": 136,
+            "offsetX": -70,
+            "offsetY": -68,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 353,
+            "sy": 970,
+            "w": 141,
+            "h": 136,
+            "offsetX": -70,
+            "offsetY": -68,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          },
+          {
+            "sx": 522,
+            "sy": 970,
+            "w": 141,
+            "h": 136,
+            "offsetX": -70,
+            "offsetY": -68,
+            "empty": false,
+            "atlasUrl": "/tanks/10000055_Kakashi/assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png"
+          }
+        ]
+      }
+    }
   }
 } as const;

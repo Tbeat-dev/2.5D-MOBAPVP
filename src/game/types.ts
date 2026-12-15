@@ -102,12 +102,14 @@ export interface SpriteEffect {
   attachOwner?: 'player' | 'bot';
   attachTag?: string;
   attachProjectileId?: number;
+  attachZoneId?: number;
+  maxDuration?: number;
   isSpherical?: boolean;
 }
 
 export interface ZoneEffect {
   id: number;
-  kind: 'thorField' | 'thorStrikeCue' | 'chopperAura';
+  kind: 'thorField' | 'thorStrikeCue' | 'chopperAura' | 'narutoVortex' | 'kakashiKamui';
   owner?: 'player' | 'bot';
   x: number;
   y: number;
@@ -126,7 +128,7 @@ export interface DelayedEvent {
   id: number;
   remaining: number;
   owner?: 'player' | 'bot';
-  kind: 'apocBurstShot';
+  kind: 'apocBurstShot' | 'kakashiThunder';
   dirX: number;
   dirY: number;
   power: number;
@@ -136,7 +138,7 @@ export interface ForcedMotion {
   vx: number;
   vy: number;
   remaining: number;
-  kind: 'pandaRoll';
+  kind: 'pandaRoll' | 'narutoDash' | 'narutoRetreat' | 'kakashiDash';
   power: number;
   hitIds: Set<number>;
 }
@@ -181,6 +183,11 @@ export interface Projectile {
   isApocMissile?: boolean;
   isPandaBasic?: boolean;
   isZoroBasic?: boolean;
+  isNarutoBasic?: boolean;
+  isNarutoEnhanced?: boolean;
+  isNarutoShuriken?: boolean;
+  isKakashiQShot?: boolean;
+  isKakashiThirdQShot?: boolean;
   zoroSkin?: ZoroSkinId;
   tankId?: TankId;
   bulletUrl?: string;
@@ -328,6 +335,25 @@ export interface Player {
   chopperAura: { remaining: number; tickTimer: number; power: number } | null;
   pandaAura: { remaining: number; tickTimer: number; power: number } | null;
 
+  // Naruto
+  narutoShots: number;
+  narutoQBuffTimer: number;
+  narutoNineTailsTimer: number;
+  narutoEnergyTimer: number;
+  narutoEMarkTimer: number;
+  narutoCloneStacks: number;
+  narutoCloneMarkTimer: number;
+
+  // Kakashi
+  kakashiQShots: number;
+  kakashiQBuffTimer: number;
+  kakashiEmpowerTimer: number;
+  kakashiPassiveStacks: number;
+  kakashiPassiveTimer: number;
+  kakashiSubCd: number;
+  kakashiStealthTimer: number;
+  kakashiEnergyTimer: number;
+
   // PvP debuffs & marks
   stunTimer: number;
   slowTimer: number;
@@ -372,6 +398,9 @@ export interface Enemy {
   thorMarkStacks: number;
   thorMarkTimer: number;
   thorMarkImmunityTimer: number;
+  narutoEMarkTimer: number;
+  narutoCloneStacks: number;
+  narutoCloneMarkTimer: number;
 }
 
 export interface BotHudSnapshot {
@@ -437,6 +466,12 @@ export interface HUDState {
   apocBurstReady: boolean;
   apocCastBurstCount: number;
   auraActive: boolean;
+  narutoShots: number;
+  narutoNineTailsActive: boolean;
+  kakashiQShots: number;
+  kakashiEmpowerActive: boolean;
+  kakashiStacks: number;
+  kakashiKamuiActive: boolean;
 }
 
 export interface WorldData {

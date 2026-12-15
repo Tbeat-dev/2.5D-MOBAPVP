@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getTankCatalog, resolveTankAnim } from '../catalog/tanks/catalog';
+import { getTankCatalog, resolveTankAnim, TANK_CATALOG } from '../catalog/tanks/catalog';
+import { HERO_REGISTRY, PLAYABLE_HERO_ORDER } from '../catalog/tanks/registry';
 import {
   getAllZoroSpriteUrls,
   getZoroSpriteFrameSpec,
@@ -25,13 +26,17 @@ import {
   sanitizeKeyBindings,
 } from './keybindings';
 import {
+  advanceSpriteEffectLifetime,
   applyChestReward,
+  applyNarutoBasicHitPassive,
+  applyNarutoCloneStack,
   applyPlayerDamageWithShield,
   applyThorMarkToEnemy,
   buildWorldData,
   computeApocMissileDamage,
   computeBlinkDestination,
   computeMeleeDamage,
+  computeNarutoEnhancedShotDamage,
   computeObstacleSafeDestination,
   createInitialChests,
   createInitialPlayer,
@@ -40,10 +45,18 @@ import {
   DEFAULT_ATTACK_SPEED_MULT,
   getComboStepStats,
   getHeroBasicAttackCooldown,
+  getKakashiBasicComboSpec,
+  getKakashiSkillMultiplier,
+  getNarutoBasicComboSpec,
+  getRpgSkillCost,
+  grantKakashiMasteryStack,
+  isMeleeDuelistHero,
   isPointInCone,
   isPointInsideObstacle,
   isPointInStrip,
   isTargetInMeleeArc,
+  KAKASHI_BASIC_COMBO_SPECS,
+  NARUTO_BASIC_COMBO_SPECS,
   PVP_HP_MULTIPLIER,
   resolveCircleObstacles,
   resolveMovementFacingAngle,
@@ -55,7 +68,7 @@ import {
 
 test('player starts on open temple ground clear of obstacles for all heroes', () => {
   const world = buildWorldData();
-  for (const heroId of ['zoro', 'apocalypse', 'chopper', 'panda', 'thor', 'kaelen'] as const) {
+  for (const heroId of ['zoro', 'apocalypse', 'chopper', 'panda', 'thor', 'naruto', 'kakashi'] as const) {
     const player = createInitialPlayer(heroId);
     assert.equal(isPointInsideObstacle(player.x, player.y, world.obstacles, player.radius), false);
     const pvpPlayer = createInitialPlayer(heroId, '593', 'pvp');
@@ -90,6 +103,28 @@ test('5 tanks initialize authentic charges, tankIds, and Chopper passive shield'
 
   const panda = createInitialPlayer('panda');
   assert.equal(panda.tankId, '10000003');
+
+  const naruto = createInitialPlayer('naruto');
+  assert.equal(naruto.tankId, '10000044');
+  assert.equal(naruto.maxHp, 115);
+  assert.equal(naruto.maxMana, 100);
+  assert.equal(naruto.baseDamage, 25);
+  assert.equal(naruto.qMaxCd, 5);
+  assert.equal(naruto.eMaxCd, 25);
+  assert.equal(naruto.rMaxCd, 8);
+  assert.equal(naruto.narutoEnergyTimer, 3.0);
+  assert.equal(PLAYABLE_HERO_ORDER[5], 'naruto');
+
+  const kakashi = createInitialPlayer('kakashi');
+  assert.equal(kakashi.tankId, '10000055');
+  assert.equal(kakashi.maxHp, 100);
+  assert.equal(kakashi.maxMana, 150);
+  assert.equal(kakashi.baseDamage, 24);
+  assert.equal(kakashi.qMaxCd, 6);
+  assert.equal(kakashi.eMaxCd, 25);
+  assert.equal(kakashi.rMaxCd, 8);
+  assert.equal(kakashi.kakashiEnergyTimer, 1.0);
+  assert.equal(PLAYABLE_HERO_ORDER[6], 'kakashi');
 });
 
 test('circle-vs-AABB collision pushes player cleanly outside obstacle', () => {
@@ -144,7 +179,7 @@ test('chest rewards heal or upgrade sword only once', () => {
 });
 
 test('enemy AI transitions patrol -> chase -> windup -> attack and respects stun/slow', () => {
-  const player = createInitialPlayer('kaelen');
+  const player = createInitialPlayer('naruto');
   const slime = spawnEnemy(1, 'slime', player.x + 80, player.y, 1);
   const acolyte = spawnEnemy(2, 'acolyte', player.x + 220, player.y, 2);
 
@@ -240,7 +275,7 @@ test('humanoid hero accent tints match all 6 heroes and Zoro skins', () => {
   const zoro10642 = createInitialPlayer('zoro', '10642');
   assert.notEqual(getHeroAccentTint(zoro593), getHeroAccentTint(zoro10642));
 
-  for (const heroId of ['zoro', 'chopper', 'thor', 'panda', 'apocalypse', 'kaelen'] as const) {
+  for (const heroId of ['zoro', 'chopper', 'thor', 'panda', 'apocalypse', 'naruto'] as const) {
     const tint = getHeroAccentTint(createInitialPlayer(heroId));
     assert.ok(tint.startsWith('#') && tint.length >= 4);
   }
@@ -410,7 +445,7 @@ test('Zoro and Chopper voice catalog resolves all events and staged MP3 files ex
   }
 
   const allVoiceUrls = getAllHeroVoiceUrls();
-  assert.equal(allVoiceUrls.length, 23);
+  assert.equal(allVoiceUrls.length, 22);
   for (const url of allVoiceUrls) {
     const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
     assert.ok(fs.existsSync(filePath), `Missing staged voice file: ${filePath}`);
@@ -442,14 +477,14 @@ test('Summoner spells (Heal 60s CD & Flash 120s CD) and customizable keybindings
   assert.equal(player.flashMaxCd, FLASH_SPELL_COOLDOWN);
   assert.equal(player.flashMaxCd, 120);
 
-  assert.equal(DEFAULT_KEY_BINDINGS.spellHeal, 'KeyD');
+  assert.equal(DEFAULT_KEY_BINDINGS.spellHeal, 'Digit1');
   assert.equal(DEFAULT_KEY_BINDINGS.spellFlash, 'KeyF');
-  assert.equal(formatKeyCodeLabel(DEFAULT_KEY_BINDINGS.spellHeal), 'D');
+  assert.equal(formatKeyCodeLabel(DEFAULT_KEY_BINDINGS.spellHeal), '1');
   assert.equal(formatKeyCodeLabel(DEFAULT_KEY_BINDINGS.spellFlash), 'F');
 
   const swapped = rebindKeyAction(DEFAULT_KEY_BINDINGS, 'spellHeal', 'KeyF');
   assert.equal(swapped.spellHeal, 'KeyF');
-  assert.equal(swapped.spellFlash, 'KeyD');
+  assert.equal(swapped.spellFlash, 'Digit1');
 
   const sanitized = sanitizeKeyBindings({ spellHeal: 'KeyQ', spellFlash: 'KeyQ' });
   assert.notEqual(sanitized.spellHeal, sanitized.spellFlash);
@@ -460,3 +495,272 @@ test('Summoner spells (Heal 60s CD & Flash 120s CD) and customizable keybindings
     sfx.playSummonerFlash();
   });
 });
+
+test('Naruto costs, cooldowns, passive energy steal, clone stacks, and Q shot scaling match spec', () => {
+  assert.equal(getRpgSkillCost('naruto', 'q'), 25);
+  assert.equal(getRpgSkillCost('naruto', 'e'), 50);
+  assert.equal(getRpgSkillCost('naruto', 'r'), 25);
+
+  assert.equal(getHeroBasicAttackCooldown('naruto', false), 0.7);
+  assert.equal(getHeroBasicAttackCooldown('naruto', true), 0.567);
+
+  assert.equal(computeNarutoEnhancedShotDamage(100, 0, false, false), 75);
+  assert.equal(computeNarutoEnhancedShotDamage(100, 480, false, false), 175);
+  assert.equal(computeNarutoEnhancedShotDamage(100, 900, false, false), 175);
+  assert.equal(computeNarutoEnhancedShotDamage(100, 480, true, false), 263);
+  assert.equal(computeNarutoEnhancedShotDamage(100, 480, false, true), 263);
+  assert.equal(computeNarutoEnhancedShotDamage(100, 480, true, true), 394);
+
+  const naruto = createInitialPlayer('naruto');
+  naruto.mana = 50;
+  naruto.qCd = 4.0;
+  naruto.eCd = 20.0;
+  naruto.rCd = 6.0;
+  const target = { mana: 12 };
+  const stolen = applyNarutoBasicHitPassive(naruto, target);
+  assert.equal(stolen, 5);
+  assert.equal(target.mana, 7);
+  assert.equal(naruto.mana, 55);
+  assert.equal(naruto.qCd, 3.75);
+  assert.equal(naruto.eCd, 18.75);
+  assert.equal(naruto.rCd, 5.6);
+
+  const slime = spawnEnemy(7, 'slime', 900, 600, 1);
+  slime.maxHp = 200;
+  assert.equal(applyNarutoCloneStack(slime).triggered, false);
+  assert.equal(applyNarutoCloneStack(slime).triggered, false);
+  assert.equal(applyNarutoCloneStack(slime).triggered, false);
+  const proc = applyNarutoCloneStack(slime);
+  assert.equal(proc.triggered, true);
+  assert.equal(proc.stacks, 0);
+  assert.equal(proc.trueDamage, 20);
+  assert.ok(slime.slowTimer >= 1.5);
+  assert.ok(slime.slowPct >= 0.5);
+});
+
+test('Naruto PvP Bot is melee on basic attacks, uses Q/E/R + 3-hit melee combo cleanly, and staged Naruto assets exist on disk', () => {
+  assert.equal(isMeleeDuelistHero('naruto'), true);
+  assert.equal(NARUTO_BASIC_COMBO_SPECS.length, 3);
+  const animNames = NARUTO_BASIC_COMBO_SPECS.map((s) => s.animation);
+  assert.equal(new Set(animNames).size, 3);
+  assert.ok(getNarutoBasicComboSpec(3).damageMultiplier > getNarutoBasicComboSpec(2).damageMultiplier);
+  assert.ok(getNarutoBasicComboSpec(2).damageMultiplier > getNarutoBasicComboSpec(1).damageMultiplier);
+
+  const world = buildWorldData();
+  const opponent = createInitialPlayer('zoro', '593', 'pvp');
+  const narutoBot = createPvpBot('naruto');
+  narutoBot.x = opponent.x + 320;
+  narutoBot.y = opponent.y;
+
+  const brain = { strafeSign: 1, strafeSwitchTimer: 1.0, skillThinkTimer: 0 };
+  const rDec = stepPvpBotDecision(narutoBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(rDec.wantsBasic, false);
+  assert.equal(rDec.wantsR, true);
+
+  // When Q enhanced shots are active, bot can fire from ranged distance
+  narutoBot.narutoShots = 4;
+  narutoBot.narutoQBuffTimer = 6.0;
+  const qShotDec = stepPvpBotDecision(narutoBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(qShotDec.wantsBasic, true);
+  narutoBot.narutoShots = 0;
+  narutoBot.narutoQBuffTimer = 0;
+
+  // In close melee range without Q, basic melee combo triggers
+  narutoBot.x = opponent.x + 90;
+  const meleeDec = stepPvpBotDecision(narutoBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(meleeDec.wantsBasic, true);
+  narutoBot.x = opponent.x + 320;
+
+  narutoBot.rCd = 5;
+  brain.skillThinkTimer = 0;
+  const eDec = stepPvpBotDecision(narutoBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(eDec.wantsE, true);
+
+  narutoBot.eCd = 15;
+  brain.skillThinkTimer = 0;
+  const qDec = stepPvpBotDecision(narutoBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(qDec.wantsQ, true);
+
+  const entry = TANK_CATALOG['10000044'];
+  for (const combo of NARUTO_BASIC_COMBO_SPECS) {
+    assert.ok(
+      entry.animations[combo.animation]?.frames.length > 0,
+      `Missing Naruto melee combo animation: ${combo.animation}`
+    );
+  }
+  assert.ok(entry.sounds.basic?.endsWith('/xuanwo1.mp3'));
+  assert.ok(entry.sounds.q?.endsWith('/minrenliandan.mp3'));
+  assert.ok(entry.sounds.e?.endsWith('/shoulijian.mp3'));
+  assert.ok(entry.sounds.r?.endsWith('/xuanwo1.mp3'));
+  const spec = HERO_REGISTRY.naruto;
+  for (const animKey of [
+    'normal_bullet_blow',
+    'si_xuanwo_k01',
+    'buff_xuanwo_b01',
+    'skill_xuanwo_k01',
+    'skill_xuanwo_r01',
+    'xuanwo_buff',
+    'yingfenshenjiansu',
+    'buff_xuanwo_r01',
+    'buff_speed',
+    'slow01',
+  ] as const) {
+    const anim = entry.animations[animKey];
+    assert.ok(anim && anim.frames.length > 0, `Missing Naruto animation: ${animKey}`);
+  }
+  const urlsToCheck = new Set<string>([
+    entry.avatarUrl,
+    entry.basicBullet.url,
+    ...Object.values(entry.skillBullets).filter((b): b is NonNullable<typeof b> => Boolean(b)).map((b) => b.url),
+    ...Object.values(entry.sounds).filter((s): s is string => Boolean(s)),
+    ...Object.values(entry.animations).flatMap((a) => [a.atlasUrl, ...a.frames.map((f) => f.atlasUrl)]),
+    spec.skills.q.iconUrl!,
+    spec.skills.e.iconUrl!,
+    spec.skills.r.iconUrl!,
+  ]);
+  assert.ok(urlsToCheck.size >= 14);
+  for (const url of urlsToCheck) {
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged Naruto asset: ${filePath}`);
+  }
+});
+
+test('Naruto Phong Kiem vortex sprite (si_xuanwo_k01) loops past single-cycle duration and expires cleanly at 4.0s', () => {
+  const anim = TANK_CATALOG['10000044'].animations.si_xuanwo_k01;
+  const singleCycleDuration = anim.frames.length / anim.fps; // ~0.667s
+  const fx = {
+    anim: 'si_xuanwo_k01',
+    elapsed: 0,
+    playbackRate: 1,
+    loop: true,
+    maxDuration: 4.0,
+  };
+
+  // Step 3.9s in 0.1s increments (well past single-cycle 0.667s)
+  for (let i = 0; i < 39; i++) {
+    assert.equal(
+      advanceSpriteEffectLifetime(fx, 0.1, singleCycleDuration),
+      true,
+      `Expected si_xuanwo_k01 to remain alive at step ${i + 1}`
+    );
+  }
+  assert.ok(fx.elapsed > singleCycleDuration && fx.elapsed < 4.0);
+
+  // At 4.0s it must expire rather than persisting forever
+  assert.equal(advanceSpriteEffectLifetime(fx, 0.1, singleCycleDuration), false);
+});
+
+test('Kakashi kit: 3-hit melee combo, mastery stacks, PvP bot AI, Kamui expiry, and staged assets', () => {
+  const world = buildWorldData();
+  const kakashi = createInitialPlayer('kakashi');
+
+  assert.equal(getRpgSkillCost('kakashi', 'q'), 25);
+  assert.equal(getRpgSkillCost('kakashi', 'e'), 75);
+  assert.equal(getRpgSkillCost('kakashi', 'r'), 25);
+  assert.equal(isMeleeDuelistHero('kakashi'), true);
+  assert.equal(getHeroAccentTint(kakashi), '#38bdf8');
+
+  assert.equal(getKakashiSkillMultiplier(0), 1);
+  for (let i = 0; i < 7; i++) {
+    grantKakashiMasteryStack(kakashi);
+  }
+  assert.equal(kakashi.kakashiPassiveStacks, 5);
+  assert.ok(Math.abs(getKakashiSkillMultiplier(kakashi.kakashiPassiveStacks) - 1.5) < 1e-6);
+
+  assert.equal(KAKASHI_BASIC_COMBO_SPECS.length, 3);
+  assert.equal(getKakashiBasicComboSpec(1).animation, 'buff_leiqie');
+  assert.equal(getKakashiBasicComboSpec(2).animation, 'normal_bullet_blow02');
+  assert.equal(getKakashiBasicComboSpec(3).animation, 'leiqie');
+  assert.ok(getKakashiBasicComboSpec(3).damageMultiplier > getKakashiBasicComboSpec(1).damageMultiplier);
+
+  const kakashiBot = createPvpBot('kakashi');
+  const opponent = createInitialPlayer('zoro', '593', 'pvp');
+  kakashiBot.x = opponent.x + 320;
+  kakashiBot.y = opponent.y;
+  const brain = { strafeSign: 1, strafeSwitchTimer: 1.0, skillThinkTimer: 0 };
+
+  // R dash cast from gap distance
+  const rDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(rDec.wantsR, true);
+  assert.equal(rDec.wantsBasic, false);
+
+  // Q shurikens allow ranged basic shots
+  kakashiBot.kakashiQShots = 3;
+  kakashiBot.kakashiQBuffTimer = 6.0;
+  const qShotDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(qShotDec.wantsBasic, true);
+  kakashiBot.kakashiQShots = 0;
+  kakashiBot.kakashiQBuffTimer = 0;
+
+  // Melee distance uses 3-hit melee combo
+  kakashiBot.x = opponent.x + 90;
+  const meleeDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(meleeDec.wantsBasic, true);
+  kakashiBot.x = opponent.x + 320;
+
+  kakashiBot.rCd = 5;
+  brain.skillThinkTimer = 0;
+  const eDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(eDec.wantsE, true);
+
+  kakashiBot.eCd = 10;
+  brain.skillThinkTimer = 0;
+  const qDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(qDec.wantsQ, true);
+
+  // Kamui loop sprite expires cleanly at 3.0s
+  const entry = TANK_CATALOG['10000055'];
+  const kamuiAnim = entry.animations.si_fuzhirenzhe_k02;
+  const kamuiCycle = kamuiAnim.frames.length / kamuiAnim.fps;
+  const kamuiFx = {
+    anim: 'si_fuzhirenzhe_k02',
+    elapsed: 0,
+    playbackRate: 1,
+    loop: true,
+    maxDuration: 3.0,
+  };
+  for (let i = 0; i < 29; i++) {
+    assert.equal(advanceSpriteEffectLifetime(kamuiFx, 0.1, kamuiCycle), true);
+  }
+  assert.equal(advanceSpriteEffectLifetime(kamuiFx, 0.1, kamuiCycle), false);
+
+  const spec = HERO_REGISTRY.kakashi;
+  for (const combo of KAKASHI_BASIC_COMBO_SPECS) {
+    assert.ok(entry.animations[combo.animation]?.frames.length > 0, `Missing Kakashi combo anim: ${combo.animation}`);
+  }
+  for (const animKey of [
+    'buff_leiqie',
+    'buff_tishenshu',
+    'buff_xielunyan',
+    'protect_time',
+    'si_fuzhirenzhe_k01',
+    'si_fuzhirenzhe_k02',
+    'si_fuzhirenzhe_k03',
+    'si_fuzhirenzhe_r01',
+    'si_fuzhirenzhe_r02',
+    'fxstart_tishenshu',
+    'fxstart_xielunyan',
+    'leiqie',
+    'normal_bullet_blow02',
+    'slow01',
+  ] as const) {
+    const anim = entry.animations[animKey];
+    assert.ok(anim && anim.frames.length > 0, `Missing Kakashi animation: ${animKey}`);
+  }
+  const urlsToCheck = new Set<string>([
+    entry.avatarUrl,
+    entry.basicBullet.url,
+    ...Object.values(entry.skillBullets).filter((b): b is NonNullable<typeof b> => Boolean(b)).map((b) => b.url),
+    ...Object.values(entry.sounds).filter((s): s is string => Boolean(s)),
+    ...Object.values(entry.animations).flatMap((a) => [a.atlasUrl, ...a.frames.map((f) => f.atlasUrl)]),
+    spec.skills.q.iconUrl!,
+    spec.skills.e.iconUrl!,
+    spec.skills.r.iconUrl!,
+  ]);
+  assert.ok(urlsToCheck.size >= 16);
+  for (const url of urlsToCheck) {
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged Kakashi asset: ${filePath}`);
+  }
+});
+

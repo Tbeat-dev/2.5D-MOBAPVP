@@ -76,9 +76,11 @@ export function getRpgSkillCost(heroId: HeroId, slot: 'q' | 'e' | 'r'): number {
       return slot === 'q' ? 25 : slot === 'e' ? 35 : 40;
     case 'thor':
       return slot === 'q' ? 20 : slot === 'e' ? 35 : 45;
-    case 'kaelen':
+    case 'kakashi':
+      return slot === 'q' ? 25 : slot === 'e' ? 75 : 25;
+    case 'naruto':
     default:
-      return slot === 'q' ? 25 : slot === 'e' ? 25 : 55;
+      return slot === 'q' ? 25 : slot === 'e' ? 50 : 25;
   }
 }
 
@@ -93,18 +95,28 @@ export function createInitialPlayer(
       ? 135
       : heroId === 'zoro' || heroId === 'chopper'
         ? 120
-        : heroId === 'apocalypse' || heroId === 'thor'
-          ? 110
-          : 100;
+        : heroId === 'naruto'
+          ? 115
+          : heroId === 'apocalypse' || heroId === 'thor'
+            ? 110
+            : 100;
   const maxHp = mode === 'pvp' ? baseMaxHp * PVP_HP_MULTIPLIER : baseMaxHp;
   const maxMana =
-    heroId === 'thor' ? 150 : heroId === 'chopper' ? 140 : heroId === 'kaelen' ? 100 : 120;
+    heroId === 'thor' || heroId === 'kakashi'
+      ? 150
+      : heroId === 'chopper'
+        ? 140
+        : heroId === 'naruto'
+          ? 100
+          : 120;
   const baseDamage =
-    heroId === 'zoro' || heroId === 'panda' || heroId === 'kaelen'
-      ? 24
-      : heroId === 'thor'
-        ? 23
-        : 22;
+    heroId === 'naruto'
+      ? 25
+      : heroId === 'zoro' || heroId === 'panda' || heroId === 'kakashi'
+        ? 24
+        : heroId === 'thor'
+          ? 23
+          : 22;
 
   const chopperShield = heroId === 'chopper' ? Math.round(maxHp * 0.25) : 0;
 
@@ -144,10 +156,14 @@ export function createInitialPlayer(
     qRechargeInterval = 6;
     eMaxCd = 25;
     rMaxCd = 8;
+  } else if (heroId === 'kakashi') {
+    qMaxCd = 6;
+    eMaxCd = 25;
+    rMaxCd = 8;
   } else {
-    qMaxCd = 4.5;
-    eMaxCd = 7.5;
-    rMaxCd = 18;
+    qMaxCd = 5;
+    eMaxCd = 25;
+    rMaxCd = 8;
   }
 
   const spawnX = mode === 'pvp' ? PVP_PLAYER_SPAWN.x : 900;
@@ -261,6 +277,23 @@ export function createInitialPlayer(
     thorMarkStacks: 0,
     thorMarkTimer: 0,
     thorMarkImmunityTimer: 0,
+
+    narutoShots: 0,
+    narutoQBuffTimer: 0,
+    narutoNineTailsTimer: 0,
+    narutoEnergyTimer: heroId === 'naruto' ? 3.0 : 0,
+    narutoEMarkTimer: 0,
+    narutoCloneStacks: 0,
+    narutoCloneMarkTimer: 0,
+
+    kakashiQShots: 0,
+    kakashiQBuffTimer: 0,
+    kakashiEmpowerTimer: 0,
+    kakashiPassiveStacks: 0,
+    kakashiPassiveTimer: 0,
+    kakashiSubCd: 0,
+    kakashiStealthTimer: 0,
+    kakashiEnergyTimer: heroId === 'kakashi' ? 1.0 : 0,
   };
 }
 
@@ -721,6 +754,195 @@ export function triggerZoroOniMarkHit(player: Player): number {
   return heal;
 }
 
+export interface NarutoMeleeComboSpec {
+  step: 1 | 2 | 3;
+  animation: 'yingfenshenjiansu' | 'buff_xuanwo_r01' | 'skill_xuanwo_r01';
+  scale: number;
+  forwardOffset: number;
+  playbackRate: number;
+  isSpherical: boolean;
+  reach: number;
+  arc: number;
+  damageMultiplier: number;
+  knockback: number;
+  lunge: number;
+}
+
+export const NARUTO_BASIC_COMBO_SPECS: readonly NarutoMeleeComboSpec[] = [
+  {
+    step: 1,
+    animation: 'yingfenshenjiansu',
+    scale: 0.92,
+    forwardOffset: 40,
+    playbackRate: 1.5,
+    isSpherical: false,
+    reach: 94,
+    arc: Math.PI * 0.96,
+    damageMultiplier: 1.0,
+    knockback: 95,
+    lunge: 135,
+  },
+  {
+    step: 2,
+    animation: 'buff_xuanwo_r01',
+    scale: 0.48,
+    forwardOffset: 22,
+    playbackRate: 1.65,
+    isSpherical: true,
+    reach: 104,
+    arc: Math.PI * 0.88,
+    damageMultiplier: 1.18,
+    knockback: 125,
+    lunge: 155,
+  },
+  {
+    step: 3,
+    animation: 'skill_xuanwo_r01',
+    scale: 0.62,
+    forwardOffset: 46,
+    playbackRate: 1.45,
+    isSpherical: true,
+    reach: 114,
+    arc: Math.PI * 1.14,
+    damageMultiplier: 1.42,
+    knockback: 185,
+    lunge: 180,
+  },
+];
+
+export function getNarutoBasicComboSpec(comboStep: number): NarutoMeleeComboSpec {
+  return NARUTO_BASIC_COMBO_SPECS[comboStep - 1] ?? NARUTO_BASIC_COMBO_SPECS[0];
+}
+
+export interface KakashiMeleeComboSpec {
+  step: 1 | 2 | 3;
+  animation: 'buff_leiqie' | 'normal_bullet_blow02' | 'leiqie';
+  scale: number;
+  forwardOffset: number;
+  playbackRate: number;
+  isSpherical: boolean;
+  reach: number;
+  arc: number;
+  damageMultiplier: number;
+  knockback: number;
+  lunge: number;
+}
+
+export const KAKASHI_BASIC_COMBO_SPECS: readonly KakashiMeleeComboSpec[] = [
+  {
+    step: 1,
+    animation: 'buff_leiqie',
+    scale: 0.72,
+    forwardOffset: 38,
+    playbackRate: 1.5,
+    isSpherical: false,
+    reach: 94,
+    arc: Math.PI * 0.96,
+    damageMultiplier: 1.0,
+    knockback: 95,
+    lunge: 135,
+  },
+  {
+    step: 2,
+    animation: 'normal_bullet_blow02',
+    scale: 0.88,
+    forwardOffset: 42,
+    playbackRate: 1.55,
+    isSpherical: true,
+    reach: 104,
+    arc: Math.PI * 0.9,
+    damageMultiplier: 1.18,
+    knockback: 125,
+    lunge: 155,
+  },
+  {
+    step: 3,
+    animation: 'leiqie',
+    scale: 0.68,
+    forwardOffset: 46,
+    playbackRate: 1.45,
+    isSpherical: true,
+    reach: 114,
+    arc: Math.PI * 1.14,
+    damageMultiplier: 1.42,
+    knockback: 185,
+    lunge: 180,
+  },
+];
+
+export function getKakashiBasicComboSpec(comboStep: number): KakashiMeleeComboSpec {
+  return KAKASHI_BASIC_COMBO_SPECS[comboStep - 1] ?? KAKASHI_BASIC_COMBO_SPECS[0];
+}
+
+export function getKakashiSkillMultiplier(stacks: number): number {
+  return 1 + 0.1 * clamp(stacks, 0, 5);
+}
+
+export function grantKakashiMasteryStack(attacker: Player): number {
+  attacker.kakashiPassiveStacks = Math.min(5, attacker.kakashiPassiveStacks + 1);
+  attacker.kakashiPassiveTimer = 10.0;
+  attacker.mana = Math.min(attacker.maxMana, attacker.mana + 10);
+  return attacker.kakashiPassiveStacks;
+}
+
+export function computeNarutoEnhancedShotDamage(
+  power: number,
+  dist: number,
+  nineTailsActive: boolean,
+  vortexMarked: boolean
+): number {
+  const distScale = 0.75 + clamp(dist / 480, 0, 1);
+  const nineTailsMult = nineTailsActive ? 1.5 : 1;
+  const markMult = vortexMarked ? 1.5 : 1;
+  return Math.max(1, Math.round(power * distScale * nineTailsMult * markMult));
+}
+
+export function applyNarutoBasicHitPassive(
+  attacker: Player,
+  target?: { mana: number }
+): number {
+  const stolen = target ? Math.min(target.mana, 5) : 0;
+  if (target) {
+    target.mana = Math.max(0, target.mana - 5);
+  }
+  attacker.mana = Math.min(attacker.maxMana, attacker.mana + 5);
+  attacker.qCd = Math.max(0, attacker.qCd - attacker.qMaxCd * 0.05);
+  attacker.eCd = Math.max(0, attacker.eCd - attacker.eMaxCd * 0.05);
+  attacker.rCd = Math.max(0, attacker.rCd - attacker.rMaxCd * 0.05);
+  return stolen;
+}
+
+export interface NarutoMarkableTarget {
+  maxHp: number;
+  narutoCloneStacks: number;
+  narutoCloneMarkTimer: number;
+  slowTimer: number;
+  slowPct: number;
+}
+
+export function applyNarutoCloneStack(
+  target: NarutoMarkableTarget
+): { triggered: boolean; stacks: number; trueDamage: number } {
+  target.narutoCloneStacks += 1;
+  target.narutoCloneMarkTimer = 1.5;
+  if (target.narutoCloneStacks >= 4) {
+    target.narutoCloneStacks = 0;
+    target.narutoCloneMarkTimer = 0;
+    target.slowTimer = Math.max(target.slowTimer, 1.5);
+    target.slowPct = Math.max(target.slowPct, 0.5);
+    return {
+      triggered: true,
+      stacks: 0,
+      trueDamage: Math.max(2, Math.round(target.maxHp * 0.1)),
+    };
+  }
+  return {
+    triggered: false,
+    stacks: target.narutoCloneStacks,
+    trueDamage: 0,
+  };
+}
+
 export const DEFAULT_ATTACK_SPEED_MULT = 0.6;
 
 export function scaleAttackCooldown(baseCooldown: number): number {
@@ -739,9 +961,11 @@ export function getHeroBasicAttackCooldown(heroId: HeroId, apocBoosted = false):
       return scaleAttackCooldown(0.45);
     case 'thor':
       return scaleAttackCooldown(0.48);
-    case 'kaelen':
+    case 'kakashi':
+      return scaleAttackCooldown(apocBoosted ? 0.36 : 0.45);
+    case 'naruto':
     default:
-      return scaleAttackCooldown(0.25);
+      return scaleAttackCooldown(apocBoosted ? 0.34 : 0.42);
   }
 }
 
@@ -863,6 +1087,9 @@ export function spawnEnemy(
     thorMarkStacks: 0,
     thorMarkTimer: 0,
     thorMarkImmunityTimer: 0,
+    narutoEMarkTimer: 0,
+    narutoCloneStacks: 0,
+    narutoCloneMarkTimer: 0,
   };
 
   if (kind === 'slime') {
@@ -1006,6 +1233,11 @@ export function stepEnemyAI(
   let meleeHitPlayer = false;
 
   if (enemy.oniMarkTimer > 0) enemy.oniMarkTimer = Math.max(0, enemy.oniMarkTimer - dt);
+  if (enemy.narutoEMarkTimer > 0) enemy.narutoEMarkTimer = Math.max(0, enemy.narutoEMarkTimer - dt);
+  if (enemy.narutoCloneMarkTimer > 0) {
+    enemy.narutoCloneMarkTimer = Math.max(0, enemy.narutoCloneMarkTimer - dt);
+    if (enemy.narutoCloneMarkTimer === 0) enemy.narutoCloneStacks = 0;
+  }
   if (enemy.thorMarkTimer > 0) {
     enemy.thorMarkTimer = Math.max(0, enemy.thorMarkTimer - dt);
     if (enemy.thorMarkTimer === 0) enemy.thorMarkStacks = 0;
@@ -1202,7 +1434,7 @@ export interface PvpBotDecision {
 }
 
 export function isMeleeDuelistHero(heroId: HeroId): boolean {
-  return heroId === 'zoro' || heroId === 'panda' || heroId === 'kaelen';
+  return heroId === 'zoro' || heroId === 'panda' || heroId === 'naruto' || heroId === 'kakashi';
 }
 
 export function stepPvpBotDecision(
@@ -1234,7 +1466,9 @@ export function stepPvpBotDecision(
   const aimX = opponent.x + opponent.vx * leadTime;
   const aimY = opponent.y + opponent.vy * leadTime;
 
-  const isMelee = isMeleeDuelistHero(bot.heroId);
+  const narutoHasQShots = bot.heroId === 'naruto' && bot.narutoShots > 0 && bot.narutoQBuffTimer > 0;
+  const kakashiHasQShots = bot.heroId === 'kakashi' && bot.kakashiQShots > 0 && bot.kakashiQBuffTimer > 0;
+  const isMelee = isMeleeDuelistHero(bot.heroId) && !narutoHasQShots && !kakashiHasQShots;
   const hasLineOfSight = !segmentIntersectsObstacle(bot.x, bot.y, opponent.x, opponent.y, obstacles, 6);
 
   let rawMoveX = 0;
@@ -1334,9 +1568,15 @@ export function stepPvpBotDecision(
         : 92
       : bot.heroId === 'panda'
         ? 98
-        : bot.heroId === 'kaelen'
-          ? 74
-          : bot.heroId === 'apocalypse'
+        : bot.heroId === 'naruto'
+          ? narutoHasQShots
+            ? 460
+            : 98
+          : bot.heroId === 'kakashi'
+            ? kakashiHasQShots
+              ? 460
+              : 98
+            : bot.heroId === 'apocalypse'
             ? 540
             : 450;
 
@@ -1407,13 +1647,21 @@ export function stepPvpBotDecision(
       } else if (canQ && dist <= 580) {
         wantsQ = true;
       }
-    } else {
-      // Kaelen
-      if (canR && dist <= 540 && hasLineOfSight) {
+    } else if (bot.heroId === 'kakashi') {
+      if (canR && dist <= 470 && dist >= 70 && hasLineOfSight) {
         wantsR = true;
-      } else if (canE && dist <= 520 && hasLineOfSight) {
+      } else if (canE && dist <= 420) {
         wantsE = true;
-      } else if (canQ && dist <= 520 && hasLineOfSight) {
+      } else if (canQ && bot.kakashiQShots <= 0 && dist <= 500) {
+        wantsQ = true;
+      }
+    } else {
+      // Naruto
+      if (canR && dist <= 470 && dist >= 70 && hasLineOfSight) {
+        wantsR = true;
+      } else if (canE && dist <= 540) {
+        wantsE = true;
+      } else if (canQ && bot.narutoShots <= 0 && dist <= 520) {
         wantsQ = true;
       }
     }
@@ -1438,4 +1686,40 @@ export function stepPvpBotDecision(
     wantsE,
     wantsR,
   };
+}
+
+/**
+ * Advances a SpriteEffect's elapsed time and returns whether it should remain active.
+ * Timed looping effects (`maxDuration` or `si_xuanwo_k01`) preserve cumulative `elapsed`
+ * rather than modulo-wrapping it, so they expire reliably when their duration elapses.
+ */
+export function advanceSpriteEffectLifetime(
+  fx: {
+    anim: string;
+    elapsed: number;
+    playbackRate?: number;
+    loop?: boolean;
+    attachTag?: string;
+    maxDuration?: number;
+  },
+  dt: number,
+  animDuration: number,
+  qRingLoopDuration?: number
+): boolean {
+  fx.elapsed += dt * (fx.playbackRate ?? 1);
+  if (fx.maxDuration !== undefined && fx.elapsed >= fx.maxDuration) {
+    return false;
+  }
+  if (fx.loop) {
+    if (fx.anim === 'si_xuanwo_k01' && fx.elapsed >= 4.0) {
+      return false;
+    }
+    if (fx.attachTag === 'narutoQBuff' && qRingLoopDuration && qRingLoopDuration > 0) {
+      fx.elapsed %= qRingLoopDuration;
+    } else if (fx.maxDuration === undefined && fx.anim !== 'si_xuanwo_k01' && animDuration > 0) {
+      fx.elapsed %= animDuration;
+    }
+    return true;
+  }
+  return fx.elapsed < animDuration;
 }

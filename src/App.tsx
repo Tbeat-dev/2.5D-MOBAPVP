@@ -141,6 +141,12 @@ const INITIAL_HUD: HUDState = {
   apocBurstReady: false,
   apocCastBurstCount: 0,
   auraActive: false,
+  narutoShots: 0,
+  narutoNineTailsActive: false,
+  kakashiQShots: 0,
+  kakashiEmpowerActive: false,
+  kakashiStacks: 0,
+  kakashiKamuiActive: false,
 };
 
 export default function App() {

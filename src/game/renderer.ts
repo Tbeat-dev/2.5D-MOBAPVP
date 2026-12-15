@@ -48,6 +48,10 @@ const DIRECTIONAL_ANIMS = new Set([
   'skill_suolong02',
   'skill_suolong03',
   'skill_tianqi01',
+  'buff_xuanwo_r01',
+  'buff_xuanwo_b01',
+  'buff_leiqie',
+  'leiqie',
 ]);
 
 function makeRadialSprite(size: number, innerColor: string, midColor: string): HTMLCanvasElement {
@@ -481,6 +485,31 @@ export class GameRenderer {
         ctx.arc(0, 0, z.radius * (0.35 + ripple * 0.65), 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
+      } else if (z.kind === 'narutoVortex') {
+        const fade = Math.min(1, z.life / 0.5);
+        const ripple = (time * 1.45) % 1;
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.globalAlpha = fade * 0.78;
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.14)';
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.88)';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([14, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, time * 3.2, time * 3.2 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.globalAlpha = fade * (1 - ripple) * 0.68;
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius * (1 - ripple * 0.65), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
       }
     }
   }
@@ -813,6 +842,24 @@ export class GameRenderer {
         ctx.fill();
       }
     }
+    if (player.narutoEMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 9, time * 3.5, time * 3.5 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (player.narutoCloneStacks > 0) {
+      for (let s = 0; s < player.narutoCloneStacks; s++) {
+        const a = -time * 4.5 + (s * Math.PI * 2) / Math.max(3, player.narutoCloneStacks);
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * (player.radius + 9), Math.sin(a) * (player.radius + 9), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     const drawOverheadFighterStatus = () => {
       if (player.stunTimer > 0) {
@@ -841,91 +888,19 @@ export class GameRenderer {
       }
     };
 
-    if (player.heroId !== 'kaelen') {
-      drawHumanoidHero(ctx, player, time, (url) => this.tankAssets.getImage(url));
-      drawOverheadFighterStatus();
-      ctx.restore();
-      return;
+    drawHumanoidHero(ctx, player, time, (url) => this.tankAssets.getImage(url));
+    if (player.kakashiStealthTimer > 0) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 8, time * 4, time * 4 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
-
-    // Classic Adventurer (Kaelen) or fallback
-    const bob = Math.sin(player.walkDist * 0.14) * 2.2;
-    const isFlashing = player.hitFlashTimer > 0;
-
-    ctx.fillStyle = 'rgba(4, 7, 12, 0.55)';
-    ctx.beginPath();
-    ctx.ellipse(0, 12, 14, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.scale(player.squashX, player.squashY);
-
-    const cloakAngle = player.facingAngle + Math.PI;
-    const flutter = Math.sin(time * 9 + player.walkDist * 0.1) * 3;
-    ctx.fillStyle = isFlashing ? '#ffffff' : '#e04562';
-    ctx.beginPath();
-    ctx.moveTo(0, -8 + bob);
-    ctx.lineTo(
-      Math.cos(cloakAngle) * 18 + flutter * 0.4,
-      Math.sin(cloakAngle) * 14 + 4 + bob
-    );
-    ctx.lineTo(
-      Math.cos(cloakAngle + 0.45) * 14,
-      Math.sin(cloakAngle + 0.45) * 10 + 7 + bob
-    );
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = isFlashing ? '#ffffff' : '#2a4158';
-    ctx.beginPath();
-    ctx.roundRect(-10, -10 + bob, 20, 20, 6);
-    ctx.fill();
-    ctx.strokeStyle = '#0e1620';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.fillStyle = isFlashing ? '#ffffff' : '#f05a74';
-    ctx.fillRect(-10, -11 + bob, 20, 5);
-
-    ctx.fillStyle = isFlashing ? '#ffffff' : '#1f2e3f';
-    ctx.beginPath();
-    ctx.arc(0, -16 + bob, 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    const ex = Math.cos(player.facingAngle) * 4;
-    const ey = Math.sin(player.facingAngle) * 2.5;
-    ctx.fillStyle = '#3bf0e4';
-    ctx.fillRect(ex - 3, -17 + ey + bob, 2.5, 2.5);
-    ctx.fillRect(ex + 1, -17 + ey + bob, 2.5, 2.5);
-
-    const torchSide = player.facingAngle + Math.PI * 0.55;
-    const tx = Math.cos(torchSide) * 13;
-    const ty = Math.sin(torchSide) * 9 - 4 + bob;
-    ctx.fillStyle = '#684a2d';
-    ctx.fillRect(tx - 1.5, ty, 3, 9);
-    const flicker = 3.8 + Math.sin(time * 18) * 1.1;
-    ctx.fillStyle = '#ffbe55';
-    ctx.beginPath();
-    ctx.arc(tx, ty - 1, flicker, 0, Math.PI * 2);
-    ctx.fill();
-
-    const swordArmAngle =
-      player.attackTimer > 0
-        ? player.facingAngle + (player.comboStep % 2 === 0 ? -1.1 : 1.1)
-        : player.facingAngle - 0.55;
-    const sx = Math.cos(swordArmAngle) * 12;
-    const sy = Math.sin(swordArmAngle) * 10 - 2 + bob;
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(swordArmAngle);
-    ctx.fillStyle = player.swordLevel > 1 ? '#ffe082' : '#9ffcf4';
-    ctx.fillRect(0, -2, 18 + (player.swordLevel - 1) * 3, 3.5);
-    ctx.fillStyle = '#d4a359';
-    ctx.fillRect(-2, -4, 4, 8);
-    ctx.restore();
-
     drawOverheadFighterStatus();
     ctx.restore();
+    return;
   }
 
   private drawEnemy(ctx: CanvasRenderingContext2D, enemy: Enemy, time: number): void {
@@ -954,6 +929,24 @@ export class GameRenderer {
         ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
         ctx.arc(Math.cos(a) * (enemy.radius + 7), Math.sin(a) * (enemy.radius + 7), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (enemy.narutoEMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, enemy.radius + 7, time * 3.5, time * 3.5 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (enemy.narutoCloneStacks > 0) {
+      for (let s = 0; s < enemy.narutoCloneStacks; s++) {
+        const a = -time * 4.5 + (s * Math.PI * 2) / Math.max(3, enemy.narutoCloneStacks);
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * (enemy.radius + 8), Math.sin(a) * (enemy.radius + 8), 3.4, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -1146,6 +1139,9 @@ export class GameRenderer {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(angle);
+          if (p.isNarutoEnhanced) {
+            ctx.globalCompositeOperation = 'lighter';
+          }
           ctx.drawImage(img, sx, 0, sw, sh, -rw * 0.5, -rh * 0.5, rw, rh);
           ctx.restore();
           continue;
@@ -1204,13 +1200,26 @@ export class GameRenderer {
             fx.anim === 'skill_xiaolimao02' ||
             fx.anim === 'buff_xiaolimao01' ||
             fx.anim === 'normal_bullet_blow02' ||
-            fx.anim === 'slow01'))
+            fx.anim === 'slow01')) ||
+        (fx.tankId === '10000044' &&
+          (fx.anim === 'si_xuanwo_k01' ||
+            fx.anim === 'buff_xuanwo_b01' ||
+            fx.anim === 'buff_xuanwo_r01' ||
+            fx.anim === 'xuanwo_buff' ||
+            fx.anim === 'yingfenshenjiansu' ||
+            fx.anim === 'buff_speed' ||
+            fx.anim === 'slow01' ||
+            fx.anim === 'skill_xuanwo_k01' ||
+            fx.anim === 'skill_xuanwo_r01' ||
+            fx.anim === 'normal_bullet_blow')) ||
+        (fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu')
       ) {
         ctx.globalCompositeOperation = 'lighter';
       }
       if (DIRECTIONAL_ANIMS.has(fx.anim)) {
         ctx.rotate(fx.angle + Math.PI / 2);
       }
+      const isNineTailsTail = fx.tankId === '10000044' && fx.anim === 'buff_xuanwo_b01';
       ctx.drawImage(
         img,
         frame.sx,
@@ -1218,7 +1227,7 @@ export class GameRenderer {
         frame.w,
         frame.h,
         frame.offsetX * fx.scale,
-        frame.offsetY * fx.scale,
+        isNineTailsTail ? -24 * fx.scale : frame.offsetY * fx.scale,
         frame.w * fx.scale,
         frame.h * fx.scale
       );

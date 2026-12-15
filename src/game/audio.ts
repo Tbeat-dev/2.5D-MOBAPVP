@@ -177,7 +177,7 @@ export class SoundFX {
     noise.start(now);
   }
 
-  public playHit(heavy = false): void {
+  public playHit(heavy = false, volumeScale = 1): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -188,7 +188,7 @@ export class SoundFX {
     osc.frequency.exponentialRampToValueAtTime(48, now + (heavy ? 0.16 : 0.1));
 
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(heavy ? 0.24 : 0.16, now);
+    gain.gain.setValueAtTime((heavy ? 0.24 : 0.16) * Math.max(0, Math.min(1.2, volumeScale)), now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.17 : 0.11));
 
     osc.connect(gain);
@@ -217,10 +217,11 @@ export class SoundFX {
     osc.stop(now + 0.15);
   }
 
-  public playOrbCast(): void {
+  public playOrbCast(volumeScale = 1): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const volume = Math.max(0, Math.min(1.2, volumeScale));
 
     const osc = ctx.createOscillator();
     osc.type = 'sine';
@@ -228,7 +229,7 @@ export class SoundFX {
     osc.frequency.exponentialRampToValueAtTime(880, now + 0.18);
 
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.setValueAtTime(0.14 * volume, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
 
     osc.connect(gain);
@@ -310,7 +311,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
@@ -337,7 +338,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     // Heavy hammer launch whoosh
     const osc = ctx.createOscillator();
@@ -373,7 +374,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     // Thunder boom
     const osc = ctx.createOscillator();
@@ -414,7 +415,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     const noise = ctx.createBufferSource();
     noise.buffer = this.createNoiseBuffer(ctx, 0.1);
@@ -436,7 +437,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     // Rising sky-storm charge leading into the 0.6s thunderbolt impact
     const osc = ctx.createOscillator();
@@ -473,7 +474,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     // Sharp lightning snap transient
     const crack = ctx.createBufferSource();
@@ -522,7 +523,7 @@ export class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const vol = Math.max(0.1, Math.min(1.2, volumeScale));
+    const vol = Math.max(0, Math.min(1.2, volumeScale));
 
     [680, 1020].forEach((freq, i) => {
       const osc = ctx.createOscillator();

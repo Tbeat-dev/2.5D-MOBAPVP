@@ -20,7 +20,7 @@ export const HERO_VOICE_CATALOG: Partial<Record<HeroId, HeroVoiceSet>> = {
       '/voice/zoro/zoro_idle_3.mp3',
     ],
     attack: ['/voice/zoro/zoro_attack_1.mp3'],
-    hit: ['/voice/zoro/zoro_hit_1.mp3'],
+    hit: ['/voice/zoro/zoro_attack_1.mp3'],
     skillQ: ['/voice/zoro/zoro_skill1.mp3'],
     skillE: ['/voice/zoro/zoro_skill2.mp3', '/voice/zoro/zoro_skill2_2.mp3'],
     skillR: ['/voice/zoro/zoro_skill3.mp3', '/voice/zoro/zoro_skill3_2.mp3'],

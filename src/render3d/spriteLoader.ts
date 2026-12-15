@@ -56,7 +56,8 @@ export function setPlaneSubRectUV(
   sw: number,
   sh: number,
   imgW: number,
-  imgH: number
+  imgH: number,
+  flipV = false
 ): void {
   const uv = geometry.getAttribute('uv');
   if (!(uv instanceof THREE.BufferAttribute) || uv.count < 4 || imgW <= 0 || imgH <= 0) return;
@@ -65,8 +66,10 @@ export function setPlaneSubRectUV(
   const padY = sh > 2 ? 0.25 : 0;
   const u0 = (sx + padX) / imgW;
   const u1 = (sx + sw - padX) / imgW;
-  const vTop = 1 - (sy + padY) / imgH;
-  const vBot = 1 - (sy + sh - padY) / imgH;
+  const vTopRaw = 1 - (sy + padY) / imgH;
+  const vBotRaw = 1 - (sy + sh - padY) / imgH;
+  const vTop = flipV ? vBotRaw : vTopRaw;
+  const vBot = flipV ? vTopRaw : vBotRaw;
 
   // PlaneGeometry vertex order: 0 = top-left, 1 = top-right, 2 = bottom-left, 3 = bottom-right
   uv.setXY(0, u0, vTop);
@@ -149,6 +152,7 @@ export class SpriteAssetBank {
       TANK_CATALOG['10000072'].basicBullet.url,
       TANK_CATALOG['10000003'].basicBullet.url,
       TANK_CATALOG['10000039'].basicBullet.url,
+      TANK_CATALOG['10000044'].basicBullet.url,
     ];
 
     const tasks: Array<() => Promise<void>> = [
@@ -529,6 +533,13 @@ export class SpriteAssetBank {
         heightMeters: 3.4,
       };
     }
+    if (heroId === 'naruto' || heroId === 'kakashi') {
+      return {
+        frameCount: 4,
+        anchorY: 11 / 68,
+        heightMeters: 3.35,
+      };
+    }
     return {
       frameCount: ZORO_CLIP_COUNTS[anim],
       anchorY: ZORO_ANCHOR_Y,
@@ -725,9 +736,25 @@ export class SpriteAssetBank {
 
     const bob = anim === 'running' ? (phase === 0 ? -2 : 1) : 0;
     const primary =
-      heroId === 'thor' ? '#3b82f6' : heroId === 'panda' ? '#f8fafc' : '#e04562';
+      heroId === 'naruto'
+        ? '#ea580c'
+        : heroId === 'kakashi'
+          ? '#1e3a5f'
+          : heroId === 'thor'
+            ? '#3b82f6'
+            : heroId === 'panda'
+              ? '#f8fafc'
+              : '#e04562';
     const trim =
-      heroId === 'thor' ? '#93c5fd' : heroId === 'panda' ? '#1e293b' : '#3bf0e4';
+      heroId === 'naruto'
+        ? '#facc15'
+        : heroId === 'kakashi'
+          ? '#38bdf8'
+          : heroId === 'thor'
+            ? '#93c5fd'
+            : heroId === 'panda'
+              ? '#1e293b'
+              : '#3bf0e4';
 
     ctx.translate(34, 57 + bob);
     // Legs
@@ -740,6 +767,20 @@ export class SpriteAssetBank {
     ctx.lineWidth = 2.5;
     ctx.fillRect(-11, -30, 22, 22);
     ctx.strokeRect(-11, -30, 22, 22);
+    if (heroId === 'naruto') {
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(-11, -30, 22, 8);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(-1.5, -28, 3, 19);
+    } else if (heroId === 'kakashi') {
+      // Jonin green tactical vest + Uzumaki red swirl pocket
+      ctx.fillStyle = '#2d4a3e';
+      ctx.fillRect(-10, -29, 20, 18);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-10, -29, 20, 4);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-8, -22, 3, 3);
+    }
     // Head
     ctx.fillStyle = heroId === 'panda' ? '#ffffff' : '#f1d2b6';
     ctx.beginPath();
@@ -748,7 +789,86 @@ export class SpriteAssetBank {
     ctx.stroke();
     // Accent/weapon
     ctx.fillStyle = trim;
-    if (heroId === 'thor') {
+    if (heroId === 'kakashi') {
+      // Ninja mask covering lower face + spiky silver hair + tilted Konoha headband
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-9, -37, 18, 9);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(-10, -40);
+      ctx.lineTo(-13, -50);
+      ctx.lineTo(-6, -46);
+      ctx.lineTo(-2, -55);
+      ctx.lineTo(4, -47);
+      ctx.lineTo(13, -51);
+      ctx.lineTo(10, -40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Tilted headband + crimson Sharingan peek
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(-10, -44);
+      ctx.lineTo(10, -41);
+      ctx.lineTo(10, -37);
+      ctx.lineTo(-10, -40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(-3, -43, 8, 3.5);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-6, -39, 3, 2.5);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(3, -39, 3, 2.5);
+      if (anim === 'attack') {
+        // Glowing Raikiri hand
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(16, -27, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(16, -27, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(11, -24, 11, 3.5);
+      }
+    } else if (heroId === 'naruto') {
+      // Spiky yellow hair + Konoha headband + whiskers + kunai/Rasengan orb
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.moveTo(-10, -40);
+      ctx.lineTo(-12, -49);
+      ctx.lineTo(-5, -45);
+      ctx.lineTo(0, -53);
+      ctx.lineTo(5, -45);
+      ctx.lineTo(12, -49);
+      ctx.lineTo(10, -40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-10, -43, 20, 4);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(-5, -43, 10, 4);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(-5, -38, 2.5, 2.5);
+      ctx.fillRect(2.5, -38, 2.5, 2.5);
+      if (anim === 'attack') {
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.arc(16, -27, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(16, -27, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(11, -24, 11, 3.5);
+      }
+    } else if (heroId === 'thor') {
       ctx.fillRect(10, anim === 'attack' ? -36 : -26, 10, 12);
     } else if (heroId === 'panda') {
       ctx.fillStyle = '#0f172a';
