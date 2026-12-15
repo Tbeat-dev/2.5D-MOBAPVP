@@ -339,8 +339,22 @@ export function GameHud({
           hud.kakashiEmpowerActive ||
           hud.kakashiStacks > 0 ||
           hud.kakashiKamuiActive ||
+          hud.doraemonFlightActive ||
+          hud.doraemonPortalActive ||
+          hud.silenceActive ||
+          hud.rootActive ||
           hud.auraActive) && (
           <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold">
+            {hud.silenceActive && (
+              <span className="px-2 py-0.5 rounded bg-fuchsia-950/90 border border-fuchsia-400/75 text-fuchsia-300">
+                Câm Lặng
+              </span>
+            )}
+            {hud.rootActive && (
+              <span className="px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-400/75 text-cyan-300">
+                Định Thân
+              </span>
+            )}
             {hud.scatterShots > 0 && (
               <span className="px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/60 text-emerald-300">
                 Tán Xạ ×{hud.scatterShots}
@@ -391,7 +405,22 @@ export function GameHud({
                 Liên Xạ 3 Viên
               </span>
             )}
-            {hud.auraActive && !hud.narutoNineTailsActive && !hud.kakashiEmpowerActive && hud.kakashiQShots === 0 && (
+            {hud.doraemonFlightActive && (
+              <span className="px-2 py-0.5 rounded bg-sky-950/90 border border-sky-400/70 text-sky-300">
+                Chong Chóng Tre
+              </span>
+            )}
+            {hud.doraemonPortalActive && (
+              <span className="px-2 py-0.5 rounded bg-fuchsia-950/90 border border-fuchsia-400/70 text-fuchsia-300">
+                Không Gian Thần Kỳ
+              </span>
+            )}
+            {hud.auraActive &&
+              !hud.narutoNineTailsActive &&
+              !hud.kakashiEmpowerActive &&
+              hud.kakashiQShots === 0 &&
+              !hud.doraemonFlightActive &&
+              !hud.doraemonPortalActive && (
               <span className="px-2 py-0.5 rounded bg-teal-950/90 border border-teal-400/70 text-teal-200">
                 Hào Quang Kích Hoạt
               </span>

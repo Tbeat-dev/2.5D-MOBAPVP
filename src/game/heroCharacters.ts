@@ -48,6 +48,8 @@ export function getHeroAccentTint(player: Player): string {
       return '#f97316';
     case 'kakashi':
       return '#38bdf8';
+    case 'doraemon':
+      return '#38bdf8';
     default:
       return '#3bf0e4';
   }
@@ -1122,6 +1124,93 @@ function drawNaruto(
   }
 }
 
+function drawDoraemon(
+  ctx: CanvasRenderingContext2D,
+  player: Player,
+  time: number,
+  getImage?: (url: string) => HTMLImageElement | null
+): void {
+  const flash = player.hitFlashTimer > 0;
+  const flying = player.doraemonFlightTimer > 0;
+  const liftY = flying ? -7 + Math.sin(time * 11) * 2.2 : 0;
+
+  drawGroundShadow(ctx, 16, 6.8, 13);
+  ctx.scale(player.squashX, player.squashY);
+
+  const bodyUrl = '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/body/lanpangzi03_body.png';
+  const cannonUrl = '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/cannon/lanpangzi03_cannon.png';
+  const bodyImg = getImage?.(bodyUrl);
+  const cannonImg = getImage?.(cannonUrl);
+
+  if (
+    bodyImg &&
+    bodyImg.complete &&
+    bodyImg.naturalWidth > 0 &&
+    cannonImg &&
+    cannonImg.complete &&
+    cannonImg.naturalWidth > 0
+  ) {
+    // 8-direction row index matching lanpangzi03_body.png (0=N, 1=NE, 2=E, 3=SE, 4=S, 5=SW, 6=W, 7=NW)
+    const dirRows = [2, 3, 4, 5, 6, 7, 0, 1];
+    const octant = ((Math.round(player.facingAngle / (Math.PI / 4)) % 8) + 8) % 8;
+    const row = dirRows[octant];
+    const cannonFrame =
+      flying || player.isMoving || player.attackTimer > 0
+        ? Math.floor(time * (flying ? 18 : 12)) % 7
+        : 7;
+
+    ctx.save();
+    if (player.doraemonPortalTimer > 0) {
+      ctx.globalAlpha = 0.72;
+    }
+    ctx.translate(0, liftY - 6);
+    ctx.drawImage(bodyImg, 0, row * 200, 200, 200, -25, -25, 50, 50);
+    ctx.save();
+    ctx.rotate(player.facingAngle + Math.PI / 2);
+    ctx.drawImage(cannonImg, cannonFrame * 200, 0, 200, 200, -25, -25, 50, 50);
+    ctx.restore();
+    if (flash) {
+      ctx.globalAlpha = 0.72;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    return;
+  }
+
+  // Procedural fallback while sprite sheets load
+  const bob = player.isMoving ? Math.sin(player.walkDist * 0.16) * 1.6 : Math.sin(time * 2.8) * 0.5;
+  ctx.save();
+  ctx.translate(0, liftY + bob);
+  ctx.fillStyle = flash ? '#ffffff' : '#0ea5e9';
+  ctx.strokeStyle = '#0c1c2c';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(0, -8, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(0, -6.5, 8.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(-8, -1, 16, 2.6);
+    ctx.beginPath();
+    ctx.arc(0, -9, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.arc(0, 1.5, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-9, -22, 18, 2.4);
+  }
+  ctx.restore();
+}
+
 export function drawHumanoidHero(
   ctx: CanvasRenderingContext2D,
   player: Player,
@@ -1148,6 +1237,9 @@ export function drawHumanoidHero(
       break;
     case 'naruto':
       drawNaruto(ctx, player, time);
+      break;
+    case 'doraemon':
+      drawDoraemon(ctx, player, time, getImage);
       break;
     default:
       break;

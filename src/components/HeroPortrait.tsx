@@ -126,6 +126,32 @@ export function HeroPortrait({ heroId, zoroSkin = '593', className = 'w-10 h-10'
     );
   }
 
+  if (heroId === 'doraemon') {
+    return (
+      <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Doraemon">
+        <rect width="48" height="48" rx="8" fill="#092136" />
+        <ellipse cx="24" cy="43" rx="13" ry="10" fill="#0ea5e9" stroke="#0b1218" strokeWidth="1.5" />
+        <ellipse cx="24" cy="44" rx="8.5" ry="7" fill="#f8fafc" />
+        <rect x="20" y="1.5" width="8" height="2.2" rx="1" fill="#facc15" />
+        <line x1="24" y1="3.5" x2="24" y2="8.5" stroke="#facc15" strokeWidth="2.2" />
+        <circle cx="24" cy="21" r="13.2" fill="#0ea5e9" stroke="#0b1218" strokeWidth="1.5" />
+        <circle cx="24" cy="23.5" r="10.2" fill="#f8fafc" />
+        <ellipse cx="21" cy="14" rx="2.6" ry="3.2" fill="#ffffff" stroke="#0b1218" strokeWidth="1.1" />
+        <ellipse cx="27" cy="14" rx="2.6" ry="3.2" fill="#ffffff" stroke="#0b1218" strokeWidth="1.1" />
+        <circle cx="21.5" cy="14.5" r="1" fill="#0f172a" />
+        <circle cx="26.5" cy="14.5" r="1" fill="#0f172a" />
+        <circle cx="24" cy="18.2" r="2.3" fill="#ef4444" stroke="#0b1218" strokeWidth="1" />
+        <path d="M17 24 Q24 30 31 24" fill="none" stroke="#0f172a" strokeWidth="1.4" strokeLinecap="round" />
+        <line x1="13" y1="20" x2="18.5" y2="21" stroke="#334155" strokeWidth="1" />
+        <line x1="12.5" y1="23" x2="18.5" y2="23" stroke="#334155" strokeWidth="1" />
+        <line x1="29.5" y1="21" x2="35" y2="20" stroke="#334155" strokeWidth="1" />
+        <line x1="29.5" y1="23" x2="35.5" y2="23" stroke="#334155" strokeWidth="1" />
+        <rect x="14.5" y="31.5" width="19" height="3" rx="1.4" fill="#ef4444" stroke="#0b1218" strokeWidth="1" />
+        <circle cx="24" cy="34.5" r="2.8" fill="#facc15" stroke="#0b1218" strokeWidth="1.1" />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Naruto">
       <rect width="48" height="48" rx="8" fill="#2a1507" />

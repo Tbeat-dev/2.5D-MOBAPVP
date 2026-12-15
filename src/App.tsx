@@ -147,6 +147,10 @@ const INITIAL_HUD: HUDState = {
   kakashiEmpowerActive: false,
   kakashiStacks: 0,
   kakashiKamuiActive: false,
+  doraemonFlightActive: false,
+  doraemonPortalActive: false,
+  silenceActive: false,
+  rootActive: false,
 };
 
 export default function App() {
@@ -408,16 +412,19 @@ export default function App() {
       setSelectedSkin(zoroSkin);
     }
     engineRef.current?.setHeroSelection(heroId, zoroSkin, selectedMode, selectedBotHero);
+    renderer3dRef.current?.requestImmediateSync();
   };
 
   const handleSelectMode = (mode: GameMode) => {
     setSelectedMode(mode);
     engineRef.current?.setHeroSelection(selectedHero, selectedSkin, mode, selectedBotHero);
+    renderer3dRef.current?.requestImmediateSync();
   };
 
   const handleSelectBotHero = (botHero: HeroId) => {
     setSelectedBotHero(botHero);
     engineRef.current?.setHeroSelection(selectedHero, selectedSkin, selectedMode, botHero);
+    renderer3dRef.current?.requestImmediateSync();
   };
 
   return (
@@ -511,9 +518,10 @@ export default function App() {
           onSelectHero={handleSelectHero}
           onSelectMode={handleSelectMode}
           onSelectBotHero={handleSelectBotHero}
-          onStart={() =>
-            engineRef.current?.startNewGame(selectedHero, selectedSkin, selectedMode, selectedBotHero)
-          }
+          onStart={() => {
+            engineRef.current?.startNewGame(selectedHero, selectedSkin, selectedMode, selectedBotHero);
+            renderer3dRef.current?.requestImmediateSync();
+          }}
         />
       )}
 

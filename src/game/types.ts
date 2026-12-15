@@ -109,7 +109,15 @@ export interface SpriteEffect {
 
 export interface ZoneEffect {
   id: number;
-  kind: 'thorField' | 'thorStrikeCue' | 'chopperAura' | 'narutoVortex' | 'kakashiKamui';
+  kind:
+    | 'thorField'
+    | 'thorStrikeCue'
+    | 'chopperAura'
+    | 'narutoVortex'
+    | 'kakashiKamui'
+    | 'doraemonTrap'
+    | 'doraemonSpaceCue'
+    | 'doraemonPortal';
   owner?: 'player' | 'bot';
   x: number;
   y: number;
@@ -188,6 +196,9 @@ export interface Projectile {
   isNarutoShuriken?: boolean;
   isKakashiQShot?: boolean;
   isKakashiThirdQShot?: boolean;
+  isDoraemonSpaceOrb?: boolean;
+  isDoraemonPortalShot?: boolean;
+  doraemonCueZoneId?: number;
   zoroSkin?: ZoroSkinId;
   tankId?: TankId;
   bulletUrl?: string;
@@ -354,8 +365,19 @@ export interface Player {
   kakashiStealthTimer: number;
   kakashiEnergyTimer: number;
 
+  // Doraemon
+  doraemonFlightTimer: number;
+  doraemonPassiveCd: number;
+  doraemonPortalTimer: number;
+  doraemonTrapHealCd: number;
+  doraemonTrapTickCd: number;
+  doraemonEMarkTimer: number;
+  doraemonSpaceMarkTimer: number;
+
   // PvP debuffs & marks
   stunTimer: number;
+  rootTimer: number;
+  silenceTimer: number;
   slowTimer: number;
   slowPct: number;
   oniMarkTimer: number;
@@ -392,6 +414,8 @@ export interface Enemy {
   walkDist: number;
   didDealAttackDamage: boolean;
   stunTimer: number;
+  rootTimer: number;
+  silenceTimer: number;
   slowTimer: number;
   slowPct: number;
   oniMarkTimer: number;
@@ -401,6 +425,9 @@ export interface Enemy {
   narutoEMarkTimer: number;
   narutoCloneStacks: number;
   narutoCloneMarkTimer: number;
+  doraemonTrapTickCd: number;
+  doraemonEMarkTimer: number;
+  doraemonSpaceMarkTimer: number;
 }
 
 export interface BotHudSnapshot {
@@ -412,6 +439,8 @@ export interface BotHudSnapshot {
   mana: number;
   maxMana: number;
   stunned: boolean;
+  rooted: boolean;
+  silenced: boolean;
   auraActive: boolean;
   parryActive: boolean;
 }
@@ -472,6 +501,10 @@ export interface HUDState {
   kakashiEmpowerActive: boolean;
   kakashiStacks: number;
   kakashiKamuiActive: boolean;
+  doraemonFlightActive: boolean;
+  doraemonPortalActive: boolean;
+  silenceActive: boolean;
+  rootActive: boolean;
 }
 
 export interface WorldData {

@@ -528,6 +528,74 @@ export const HERO_REGISTRY: Record<HeroId, HeroSpec> = {
       },
     },
   },
+  doraemon: {
+    id: 'doraemon',
+    tankId: '10000080',
+    name: 'Doraemon',
+    title: 'Mèo Máy Tương Lai · Bảo Bối Thần Kỳ',
+    subtitle: 'Tank ID 10000080 · doraemon_actions',
+    role: 'mage',
+    roleLabel: 'Pháp Sư · Kiểm Soát',
+    nativeModule: 'doraemon_actions',
+    attackSchool: 'energy',
+    color: '#0284c7',
+    accent: '#38bdf8',
+    avatarUrl: TANK_CATALOG['10000080'].avatarUrl,
+    baseHp: 640,
+    baseMana: 150,
+    baseAd: 22,
+    baseAp: 44,
+    speed: 226,
+    radius: 20,
+    attackRange: 480,
+    attackCooldown: 0.75,
+    passiveName: 'Chong Chóng Tre & Phản Ứng Cặp Đôi',
+    passiveSummary:
+      'Nhận sát thương tăng 25% tốc chạy trong 2s. HP dưới 30% (hồi 30s): kích hoạt Chong Chóng Tre 4s miễn khống chế & chọn mục tiêu, +50% tốc chạy (khi bay không vào cửa được; dùng Q/E/R sẽ hủy bay). Trúng đồng thời Bẫy Điện (Q) & Máy Tạo Lốc (E) nổ 10% HP tối đa ST Thực & định thân 2s.',
+    introBark: 'Túi thần kỳ sẵn sàng! Cùng xem bảo bối thế kỷ 22 lợi hại thế nào nhé!',
+    killBark: 'Haha! Không gì thoát nổi sức mạnh của Bảo Bối Thần Kỳ!',
+    skills: {
+      q: {
+        key: 'Q',
+        nativeId: 354201,
+        iconUrl: '/tanks/10000080_Doraemon/assets/source/zh_CN/icon/buff/buff_lanpangzi02.jpg',
+        name: 'Bẫy Quái Đản Tự Động (354201)',
+        shortName: 'Bẫy Quái Đản',
+        cooldownLabel: '8s',
+        cost: 25,
+        costLabel: '25 MP',
+        color: '#38bdf8',
+        description:
+          '0.5s đặt bẫy 3s: đồng minh xóa xấu, hồi 209% Công + 30 MP; địch câm lặng & -30% tốc (+1.5s khi rời), 50% ST/0.5s.',
+      },
+      e: {
+        key: 'E',
+        nativeId: 354301,
+        iconUrl: '/tanks/10000080_Doraemon/assets/source/zh_CN/icon/buff/buff_lanpangzi03.jpg',
+        name: 'Máy Tạo Lốc (354301)',
+        shortName: 'Máy Tạo Lốc',
+        cooldownLabel: '25s',
+        cost: 60,
+        costLabel: '60 MP',
+        color: '#818cf8',
+        description:
+          'Ném lốc xuyên tường: nổ 335% ST Năng Lượng, hút địch vào tâm & suy yếu 3s (kèm Q nổ 10% HP ST Thực & định thân 2s).',
+      },
+      r: {
+        key: 'R',
+        nativeId: 354401,
+        iconUrl: '/tanks/10000080_Doraemon/assets/source/zh_CN/icon/buff/buff_lanpangzi01.jpg',
+        name: 'Cánh Cửa Thần Kỳ (354401)',
+        shortName: 'Cánh Cửa',
+        cooldownLabel: '8s',
+        cost: 35,
+        costLabel: '35 MP',
+        color: '#f472b6',
+        description:
+          'Đặt cửa 4s: đồng minh vào ẩn 1s, chuyển tới Doraemon, hồi 213% Công HP; bất tử khi vào, trong cửa & 0.5s sau ra.',
+      },
+    },
+  },
 };
 
 export const PLAYABLE_HERO_ORDER: HeroId[] = [
@@ -538,6 +606,7 @@ export const PLAYABLE_HERO_ORDER: HeroId[] = [
   'thor',
   'naruto',
   'kakashi',
+  'doraemon',
 ];
 
 export const FIVE_TANK_IDS: HeroId[] = ['zoro', 'apocalypse', 'chopper', 'panda', 'thor'];

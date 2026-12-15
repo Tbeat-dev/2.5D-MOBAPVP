@@ -78,6 +78,8 @@ export function getRpgSkillCost(heroId: HeroId, slot: 'q' | 'e' | 'r'): number {
       return slot === 'q' ? 20 : slot === 'e' ? 35 : 45;
     case 'kakashi':
       return slot === 'q' ? 25 : slot === 'e' ? 75 : 25;
+    case 'doraemon':
+      return slot === 'q' ? 25 : slot === 'e' ? 60 : 35;
     case 'naruto':
     default:
       return slot === 'q' ? 25 : slot === 'e' ? 50 : 25;
@@ -97,12 +99,12 @@ export function createInitialPlayer(
         ? 120
         : heroId === 'naruto'
           ? 115
-          : heroId === 'apocalypse' || heroId === 'thor'
+          : heroId === 'apocalypse' || heroId === 'thor' || heroId === 'doraemon'
             ? 110
             : 100;
   const maxHp = mode === 'pvp' ? baseMaxHp * PVP_HP_MULTIPLIER : baseMaxHp;
   const maxMana =
-    heroId === 'thor' || heroId === 'kakashi'
+    heroId === 'thor' || heroId === 'kakashi' || heroId === 'doraemon'
       ? 150
       : heroId === 'chopper'
         ? 140
@@ -158,6 +160,10 @@ export function createInitialPlayer(
     rMaxCd = 8;
   } else if (heroId === 'kakashi') {
     qMaxCd = 6;
+    eMaxCd = 25;
+    rMaxCd = 8;
+  } else if (heroId === 'doraemon') {
+    qMaxCd = 8;
     eMaxCd = 25;
     rMaxCd = 8;
   } else {
@@ -271,6 +277,8 @@ export function createInitialPlayer(
     pandaAura: null,
 
     stunTimer: 0,
+    rootTimer: 0,
+    silenceTimer: 0,
     slowTimer: 0,
     slowPct: 0,
     oniMarkTimer: 0,
@@ -294,6 +302,14 @@ export function createInitialPlayer(
     kakashiSubCd: 0,
     kakashiStealthTimer: 0,
     kakashiEnergyTimer: heroId === 'kakashi' ? 1.0 : 0,
+
+    doraemonFlightTimer: 0,
+    doraemonPassiveCd: 0,
+    doraemonPortalTimer: 0,
+    doraemonTrapHealCd: 0,
+    doraemonTrapTickCd: 0,
+    doraemonEMarkTimer: 0,
+    doraemonSpaceMarkTimer: 0,
   };
 }
 
@@ -885,6 +901,75 @@ export function grantKakashiMasteryStack(attacker: Player): number {
   return attacker.kakashiPassiveStacks;
 }
 
+export interface DoraemonMarkableTarget {
+  maxHp: number;
+  doraemonEMarkTimer: number;
+  doraemonSpaceMarkTimer: number;
+}
+
+export function applyDoraemonMark(
+  target: DoraemonMarkableTarget,
+  kind: 'e' | 'space'
+): { pairedTriggered: boolean; trueDamage: number; rootDuration: number } {
+  if (kind === 'e') {
+    target.doraemonEMarkTimer = 3.0;
+  } else {
+    target.doraemonSpaceMarkTimer = 3.0;
+  }
+  if (target.doraemonEMarkTimer > 0 && target.doraemonSpaceMarkTimer > 0) {
+    target.doraemonEMarkTimer = 0;
+    target.doraemonSpaceMarkTimer = 0;
+    return {
+      pairedTriggered: true,
+      trueDamage: Math.max(4, Math.round(target.maxHp * 0.1)),
+      rootDuration: 2.0,
+    };
+  }
+  return { pairedTriggered: false, trueDamage: 0, rootDuration: 0 };
+}
+
+export function triggerDoraemonDamageSpeedBoost(victim: Player): boolean {
+  if (victim.heroId !== 'doraemon' || victim.hp <= 0) {
+    return false;
+  }
+  victim.speedBoostTimer = Math.max(victim.speedBoostTimer, 2.0);
+  victim.speedBoostPct = Math.max(victim.speedBoostPct, 0.25);
+  return true;
+}
+
+export function triggerDoraemonFlightPassive(victim: Player): boolean {
+  if (
+    victim.heroId !== 'doraemon' ||
+    victim.hp <= 0 ||
+    victim.hp >= victim.maxHp * 0.3 ||
+    victim.doraemonPassiveCd > 0
+  ) {
+    return false;
+  }
+  victim.doraemonPassiveCd = 30.0;
+  victim.doraemonFlightTimer = 4.0;
+  victim.iframeTimer = Math.max(victim.iframeTimer, 4.0);
+  victim.stunTimer = 0;
+  victim.rootTimer = 0;
+  victim.silenceTimer = 0;
+  victim.slowTimer = 0;
+  victim.slowPct = 0;
+  victim.speedBoostTimer = Math.max(victim.speedBoostTimer, 4.0);
+  victim.speedBoostPct = Math.max(victim.speedBoostPct, 0.5);
+  return true;
+}
+
+export function endDoraemonFlight(actor: Player): boolean {
+  if (actor.doraemonFlightTimer <= 0) return false;
+  actor.doraemonFlightTimer = 0;
+  actor.iframeTimer = Math.min(actor.iframeTimer, 0.05);
+  if (actor.speedBoostPct <= 0.5 && actor.speedBoostTimer <= 4.0) {
+    actor.speedBoostTimer = 0;
+    actor.speedBoostPct = 0;
+  }
+  return true;
+}
+
 export function computeNarutoEnhancedShotDamage(
   power: number,
   dist: number,
@@ -963,6 +1048,8 @@ export function getHeroBasicAttackCooldown(heroId: HeroId, apocBoosted = false):
       return scaleAttackCooldown(0.48);
     case 'kakashi':
       return scaleAttackCooldown(apocBoosted ? 0.36 : 0.45);
+    case 'doraemon':
+      return scaleAttackCooldown(0.45);
     case 'naruto':
     default:
       return scaleAttackCooldown(apocBoosted ? 0.34 : 0.42);
@@ -1081,6 +1168,8 @@ export function spawnEnemy(
   const waveScale = 1 + (wave - 1) * 0.18;
   const baseStatuses = {
     stunTimer: 0,
+    rootTimer: 0,
+    silenceTimer: 0,
     slowTimer: 0,
     slowPct: 0,
     oniMarkTimer: 0,
@@ -1090,6 +1179,9 @@ export function spawnEnemy(
     narutoEMarkTimer: 0,
     narutoCloneStacks: 0,
     narutoCloneMarkTimer: 0,
+    doraemonTrapTickCd: 0,
+    doraemonEMarkTimer: 0,
+    doraemonSpaceMarkTimer: 0,
   };
 
   if (kind === 'slime') {
@@ -1234,6 +1326,15 @@ export function stepEnemyAI(
 
   if (enemy.oniMarkTimer > 0) enemy.oniMarkTimer = Math.max(0, enemy.oniMarkTimer - dt);
   if (enemy.narutoEMarkTimer > 0) enemy.narutoEMarkTimer = Math.max(0, enemy.narutoEMarkTimer - dt);
+  if (enemy.doraemonTrapTickCd > 0) {
+    enemy.doraemonTrapTickCd = Math.max(0, enemy.doraemonTrapTickCd - dt);
+  }
+  if (enemy.doraemonEMarkTimer > 0) {
+    enemy.doraemonEMarkTimer = Math.max(0, enemy.doraemonEMarkTimer - dt);
+  }
+  if (enemy.doraemonSpaceMarkTimer > 0) {
+    enemy.doraemonSpaceMarkTimer = Math.max(0, enemy.doraemonSpaceMarkTimer - dt);
+  }
   if (enemy.narutoCloneMarkTimer > 0) {
     enemy.narutoCloneMarkTimer = Math.max(0, enemy.narutoCloneMarkTimer - dt);
     if (enemy.narutoCloneMarkTimer === 0) enemy.narutoCloneStacks = 0;
@@ -1244,6 +1345,12 @@ export function stepEnemyAI(
   }
   if (enemy.thorMarkImmunityTimer > 0) {
     enemy.thorMarkImmunityTimer = Math.max(0, enemy.thorMarkImmunityTimer - dt);
+  }
+  if (enemy.rootTimer > 0) {
+    enemy.rootTimer = Math.max(0, enemy.rootTimer - dt);
+  }
+  if (enemy.silenceTimer > 0) {
+    enemy.silenceTimer = Math.max(0, enemy.silenceTimer - dt);
   }
   if (enemy.slowTimer > 0) {
     enemy.slowTimer = Math.max(0, enemy.slowTimer - dt);
@@ -1274,8 +1381,14 @@ export function stepEnemyAI(
     return { spawnProjectile, meleeHitPlayer };
   }
 
+  const isRooted = enemy.rootTimer > 0;
+  if (enemy.silenceTimer > 0 && enemy.kind === 'acolyte' && enemy.aiState === 'windup') {
+    enemy.aiState = 'chase';
+    enemy.stateTimer = 0;
+  }
+
   const speedScale = enemy.slowTimer > 0 ? clamp(1 - enemy.slowPct, 0.2, 1) : 1;
-  const effSpeed = enemy.speed * speedScale;
+  const effSpeed = isRooted ? 0 : enemy.speed * speedScale;
 
   const dx = player.x - enemy.x;
   const dy = player.y - enemy.y;
@@ -1315,7 +1428,7 @@ export function stepEnemyAI(
         const strafe = angleToPlayer + Math.PI * 0.5;
         enemy.vx = lerp(enemy.vx, Math.cos(strafe) * effSpeed * 0.55, clamp(dt * 6, 0, 1));
         enemy.vy = lerp(enemy.vy, Math.sin(strafe) * effSpeed * 0.55, clamp(dt * 6, 0, 1));
-        if (canClaimAttackToken) {
+        if (canClaimAttackToken && enemy.silenceTimer <= 0) {
           enemy.aiState = 'windup';
           enemy.stateTimer = 0.56;
           enemy.didDealAttackDamage = false;
@@ -1349,14 +1462,14 @@ export function stepEnemyAI(
       enemy.didDealAttackDamage = false;
       if (enemy.kind === 'slime') {
         enemy.stateTimer = 0.24;
-        enemy.vx = Math.cos(enemy.aimAngle) * 340 * speedScale;
-        enemy.vy = Math.sin(enemy.aimAngle) * 340 * speedScale;
+        enemy.vx = isRooted ? 0 : Math.cos(enemy.aimAngle) * 340 * speedScale;
+        enemy.vy = isRooted ? 0 : Math.sin(enemy.aimAngle) * 340 * speedScale;
         enemy.squashX = 0.76;
         enemy.squashY = 1.28;
       } else if (enemy.kind === 'skeleton') {
         enemy.stateTimer = 0.18;
-        enemy.vx = Math.cos(enemy.aimAngle) * 185 * speedScale;
-        enemy.vy = Math.sin(enemy.aimAngle) * 185 * speedScale;
+        enemy.vx = isRooted ? 0 : Math.cos(enemy.aimAngle) * 185 * speedScale;
+        enemy.vy = isRooted ? 0 : Math.sin(enemy.aimAngle) * 185 * speedScale;
       } else {
         enemy.stateTimer = 0.14;
         spawnProjectile = true;
@@ -1498,7 +1611,7 @@ export function stepPvpBotDecision(
       rawMoveX = -uy * brain.strafeSign;
       rawMoveY = ux * brain.strafeSign;
     }
-    if (bot.flashCd <= 0 && bot.stunTimer <= 0) {
+    if (bot.flashCd <= 0 && bot.stunTimer <= 0 && bot.rootTimer <= 0) {
       wantsFlash = true;
     }
   } else {
@@ -1521,7 +1634,7 @@ export function stepPvpBotDecision(
       if (dist < minComfort) {
         rawMoveX = -ux * 0.9 + perpX * 0.45;
         rawMoveY = -uy * 0.9 + perpY * 0.45;
-        if (dist < 110 && bot.hp < bot.maxHp * 0.4 && bot.flashCd <= 0 && bot.stunTimer <= 0) {
+        if (dist < 110 && bot.hp < bot.maxHp * 0.4 && bot.flashCd <= 0 && bot.stunTimer <= 0 && bot.rootTimer <= 0) {
           wantsFlash = true;
         }
       } else if (dist > maxComfort || !hasLineOfSight) {
@@ -1577,8 +1690,10 @@ export function stepPvpBotDecision(
               ? 460
               : 98
             : bot.heroId === 'apocalypse'
-            ? 540
-            : 450;
+              ? 540
+              : bot.heroId === 'doraemon'
+                ? 460
+                : 450;
 
   const wantsBasic =
     bot.stunTimer <= 0 &&
@@ -1593,7 +1708,14 @@ export function stepPvpBotDecision(
   let wantsE = false;
   let wantsR = false;
 
-  if (bot.stunTimer <= 0 && bot.windupTimer <= 0 && !bot.forcedMotion && brain.skillThinkTimer <= 0) {
+  if (
+    bot.stunTimer <= 0 &&
+    bot.silenceTimer <= 0 &&
+    bot.windupTimer <= 0 &&
+    !bot.forcedMotion &&
+    brain.skillThinkTimer <= 0
+  ) {
+    const canMove = bot.rootTimer <= 0;
     const canQ = bot.qCd <= 0 && bot.qCharges > 0 && bot.mana >= getRpgSkillCost(bot.heroId, 'q');
     const canE = bot.eCd <= 0 && bot.eCharges > 0 && bot.mana >= getRpgSkillCost(bot.heroId, 'e');
     const canR =
@@ -1612,7 +1734,7 @@ export function stepPvpBotDecision(
         wantsR = true;
       } else if (canE && dist <= 440) {
         wantsE = true;
-      } else if (canQ && dist <= 420 && dist >= 80) {
+      } else if (canQ && canMove && dist <= 420 && dist >= 80) {
         wantsQ = true;
       }
     } else if (bot.heroId === 'apocalypse') {
@@ -1636,7 +1758,7 @@ export function stepPvpBotDecision(
         wantsE = true;
       } else if (canQ && dist <= 185 + opponent.radius) {
         wantsQ = true;
-      } else if (canR && dist <= 320 && dist >= 75) {
+      } else if (canR && canMove && dist <= 320 && dist >= 75) {
         wantsR = true;
       }
     } else if (bot.heroId === 'thor') {
@@ -1648,16 +1770,26 @@ export function stepPvpBotDecision(
         wantsQ = true;
       }
     } else if (bot.heroId === 'kakashi') {
-      if (canR && dist <= 470 && dist >= 70 && hasLineOfSight) {
+      if (canR && canMove && dist <= 470 && dist >= 70 && hasLineOfSight) {
         wantsR = true;
       } else if (canE && dist <= 420) {
         wantsE = true;
       } else if (canQ && bot.kakashiQShots <= 0 && dist <= 500) {
         wantsQ = true;
       }
+    } else if (bot.heroId === 'doraemon') {
+      if (canR && (bot.hp < bot.maxHp * 0.58 || dist <= 240)) {
+        wantsR = true;
+      } else if (canE && dist <= 480 && (opponent.doraemonEMarkTimer > 0 || dist >= 160)) {
+        wantsE = true;
+      } else if (canQ && dist <= 470) {
+        wantsQ = true;
+      } else if (canR && dist <= 560) {
+        wantsR = true;
+      }
     } else {
       // Naruto
-      if (canR && dist <= 470 && dist >= 70 && hasLineOfSight) {
+      if (canR && canMove && dist <= 470 && dist >= 70 && hasLineOfSight) {
         wantsR = true;
       } else if (canE && dist <= 540) {
         wantsE = true;

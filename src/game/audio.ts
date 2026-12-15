@@ -595,4 +595,129 @@ export class SoundFX {
     osc.start(now);
     osc.stop(now + 0.16);
   }
+
+  public playDoraemonBasic(volumeScale = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vol = Math.max(0.08, Math.min(1.2, volumeScale));
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(640, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.11);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.14 * vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  }
+
+  public playDoraemonTrap(volumeScale = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vol = Math.max(0.08, Math.min(1.2, volumeScale));
+
+    [520, 780, 1040].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = i === 1 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.045);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + i * 0.045 + 0.14);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.08 * vol, now + i * 0.045);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.045);
+      osc.stop(now + i * 0.045 + 0.19);
+    });
+  }
+
+  public playDoraemonSpace(volumeScale = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vol = Math.max(0.08, Math.min(1.2, volumeScale));
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(340, now);
+    osc.frequency.exponentialRampToValueAtTime(68, now + 0.36);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1800, now);
+    filter.frequency.exponentialRampToValueAtTime(240, now + 0.36);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.18 * vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.39);
+  }
+
+  public playDoraemonPortal(volumeScale = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vol = Math.max(0.08, Math.min(1.2, volumeScale));
+
+    [440, 554.37, 659.25, 880].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.035);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.15, now + i * 0.035 + 0.22);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.09 * vol, now + i * 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.035 + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.035);
+      osc.stop(now + i * 0.035 + 0.26);
+    });
+  }
+
+  public playDoraemonReaction(volumeScale = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vol = Math.max(0.08, Math.min(1.2, volumeScale));
+
+    [740, 1110, 1480].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = i === 0 ? 'square' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now + i * 0.02);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + 0.22);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.12 * vol, now + i * 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.02);
+      osc.stop(now + 0.25);
+    });
+  }
+
+  public playDoraemonFlight(volumeScale = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const vol = Math.max(0.08, Math.min(1.2, volumeScale));
+
+    const osc = ctx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(280, now);
+    osc.frequency.exponentialRampToValueAtTime(760, now + 0.24);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.14 * vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.27);
+  }
 }

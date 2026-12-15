@@ -28,6 +28,7 @@ import {
 import {
   advanceSpriteEffectLifetime,
   applyChestReward,
+  applyDoraemonMark,
   applyNarutoBasicHitPassive,
   applyNarutoCloneStack,
   applyPlayerDamageWithShield,
@@ -43,6 +44,7 @@ import {
   createPvpBot,
   createWaveEnemies,
   DEFAULT_ATTACK_SPEED_MULT,
+  endDoraemonFlight,
   getComboStepStats,
   getHeroBasicAttackCooldown,
   getKakashiBasicComboSpec,
@@ -63,12 +65,14 @@ import {
   spawnEnemy,
   stepEnemyAI,
   stepPvpBotDecision,
+  triggerDoraemonDamageSpeedBoost,
+  triggerDoraemonFlightPassive,
   triggerZoroOniMarkHit,
 } from './rules';
 
 test('player starts on open temple ground clear of obstacles for all heroes', () => {
   const world = buildWorldData();
-  for (const heroId of ['zoro', 'apocalypse', 'chopper', 'panda', 'thor', 'naruto', 'kakashi'] as const) {
+  for (const heroId of ['zoro', 'apocalypse', 'chopper', 'panda', 'thor', 'naruto', 'kakashi', 'doraemon'] as const) {
     const player = createInitialPlayer(heroId);
     assert.equal(isPointInsideObstacle(player.x, player.y, world.obstacles, player.radius), false);
     const pvpPlayer = createInitialPlayer(heroId, '593', 'pvp');
@@ -275,7 +279,7 @@ test('humanoid hero accent tints match all 6 heroes and Zoro skins', () => {
   const zoro10642 = createInitialPlayer('zoro', '10642');
   assert.notEqual(getHeroAccentTint(zoro593), getHeroAccentTint(zoro10642));
 
-  for (const heroId of ['zoro', 'chopper', 'thor', 'panda', 'apocalypse', 'naruto'] as const) {
+  for (const heroId of ['zoro', 'chopper', 'thor', 'panda', 'apocalypse', 'naruto', 'kakashi', 'doraemon'] as const) {
     const tint = getHeroAccentTint(createInitialPlayer(heroId));
     assert.ok(tint.startsWith('#') && tint.length >= 4);
   }
@@ -761,6 +765,153 @@ test('Kakashi kit: 3-hit melee combo, mastery stacks, PvP bot AI, Kamui expiry, 
   for (const url of urlsToCheck) {
     const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
     assert.ok(fs.existsSync(filePath), `Missing staged Kakashi asset: ${filePath}`);
+  }
+});
+
+test('Doraemon kit: stats, costs, Paired Reaction marks, Take-copter passive, PvP bot AI, and staged assets', () => {
+  const world = buildWorldData();
+  const dora = createInitialPlayer('doraemon');
+
+  assert.equal(dora.tankId, '10000080');
+  assert.equal(dora.maxHp, 110);
+  assert.equal(dora.maxMana, 150);
+  assert.equal(dora.baseDamage, 22);
+  assert.equal(dora.qMaxCd, 8);
+  assert.equal(dora.eMaxCd, 25);
+  assert.equal(dora.rMaxCd, 8);
+  assert.equal(PLAYABLE_HERO_ORDER[7], 'doraemon');
+  assert.equal(getRpgSkillCost('doraemon', 'q'), 25);
+  assert.equal(getRpgSkillCost('doraemon', 'e'), 60);
+  assert.equal(getRpgSkillCost('doraemon', 'r'), 35);
+  assert.equal(isMeleeDuelistHero('doraemon'), false);
+  assert.equal(getHeroBasicAttackCooldown('doraemon'), 0.75);
+  assert.equal(getHeroAccentTint(dora), '#38bdf8');
+
+  // Paired reaction triggers 10% max HP true damage + 2s root when both E and Space marks meet
+  const slime = spawnEnemy(88, 'slime', 900, 650, 1);
+  slime.maxHp = 200;
+  const mark1 = applyDoraemonMark(slime, 'e');
+  assert.equal(mark1.pairedTriggered, false);
+  assert.equal(slime.doraemonEMarkTimer, 3.0);
+  const mark2 = applyDoraemonMark(slime, 'space');
+  assert.equal(mark2.pairedTriggered, true);
+  assert.equal(mark2.trueDamage, 20);
+  assert.equal(mark2.rootDuration, 2.0);
+  assert.equal(slime.doraemonEMarkTimer, 0);
+  assert.equal(slime.doraemonSpaceMarkTimer, 0);
+
+  // Enemy AI respects root (zero speed) and silence (acolyte cannot windup)
+  const acolyte = spawnEnemy(89, 'acolyte', dora.x + 200, dora.y, 2);
+  acolyte.aiState = 'chase';
+  acolyte.rootTimer = 1.5;
+  acolyte.silenceTimer = 1.5;
+  stepEnemyAI(acolyte, dora, 0.016, true);
+  assert.notEqual(acolyte.aiState, 'windup');
+  assert.equal(Math.hypot(acolyte.vx, acolyte.vy) < 1, true);
+
+  // Damage haste grants +25% move speed for 2s
+  assert.equal(triggerDoraemonDamageSpeedBoost(dora), true);
+  assert.equal(dora.speedBoostTimer, 2.0);
+  assert.equal(dora.speedBoostPct, 0.25);
+
+  // Take-copter passive triggers below 30% HP, grants 4s flight + +50% speed + 4s iframe, clears all CC
+  dora.hp = Math.round(dora.maxHp * 0.25);
+  dora.stunTimer = 1.2;
+  dora.rootTimer = 1.1;
+  dora.silenceTimer = 0.9;
+  dora.slowTimer = 1.0;
+  assert.equal(triggerDoraemonFlightPassive(dora), true);
+  assert.equal(dora.doraemonFlightTimer, 4.0);
+  assert.equal(dora.doraemonPassiveCd, 30.0);
+  assert.equal(dora.iframeTimer, 4.0);
+  assert.equal(dora.speedBoostTimer, 4.0);
+  assert.equal(dora.speedBoostPct, 0.5);
+  assert.equal(dora.stunTimer, 0);
+  assert.equal(dora.rootTimer, 0);
+  assert.equal(dora.silenceTimer, 0);
+  assert.equal(dora.slowTimer, 0);
+  assert.equal(triggerDoraemonFlightPassive(dora), false);
+  assert.equal(endDoraemonFlight(dora), true);
+  assert.equal(dora.doraemonFlightTimer, 0);
+
+  // PvP Bot AI: ranged basic + R/E/Q priority + silence/root gating
+  const doraBot = createPvpBot('doraemon');
+  const opponent = createInitialPlayer('zoro', '593', 'pvp');
+  doraBot.x = opponent.x + 280;
+  doraBot.y = opponent.y;
+  const brain = { strafeSign: 1, strafeSwitchTimer: 1.0, skillThinkTimer: 0 };
+
+  opponent.doraemonEMarkTimer = 2.0;
+  const eDec = stepPvpBotDecision(doraBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(eDec.wantsBasic, true);
+  assert.equal(eDec.wantsE, true);
+
+  doraBot.silenceTimer = 1.0;
+  brain.skillThinkTimer = 0;
+  const silencedDec = stepPvpBotDecision(doraBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(silencedDec.wantsBasic, true);
+  assert.equal(silencedDec.wantsQ, false);
+  assert.equal(silencedDec.wantsE, false);
+  assert.equal(silencedDec.wantsR, false);
+  doraBot.silenceTimer = 0;
+
+  doraBot.eCd = 7;
+  opponent.doraemonEMarkTimer = 0;
+  brain.skillThinkTimer = 0;
+  const qDec = stepPvpBotDecision(doraBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(qDec.wantsQ, true);
+
+  doraBot.qCd = 7;
+  doraBot.hp = Math.round(doraBot.maxHp * 0.45);
+  brain.skillThinkTimer = 0;
+  const rDec = stepPvpBotDecision(doraBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(rDec.wantsR, true);
+
+  // Sound methods run safely
+  const sfx = new SoundFX();
+  assert.doesNotThrow(() => {
+    sfx.playDoraemonBasic();
+    sfx.playDoraemonTrap();
+    sfx.playDoraemonSpace();
+    sfx.playDoraemonPortal();
+    sfx.playDoraemonReaction();
+    sfx.playDoraemonFlight();
+  });
+
+  // Verify every Doraemon asset on disk
+  const entry = TANK_CATALOG['10000080'];
+  const spec = HERO_REGISTRY.doraemon;
+  for (const animKey of [
+    'si_lanpangzi01',
+    'si_lanpangzi02',
+    'si_lanpangzi021',
+    'si_lanpangzi022',
+    'si_lanpangzi022_beam',
+    'buff_lanpangzi01',
+    'buff_lanpangzi_b',
+    'buff_chenmo',
+    'lanpangzi_bullet_blow',
+    'normal_bullet_blow02',
+    'slow01',
+  ] as const) {
+    const anim = entry.animations[animKey];
+    assert.ok(anim && anim.frames.length > 0, `Missing Doraemon animation: ${animKey}`);
+  }
+  const urlsToCheck = new Set<string>([
+    entry.avatarUrl,
+    entry.basicBullet.url,
+    ...Object.values(entry.skillBullets).filter((b): b is NonNullable<typeof b> => Boolean(b)).map((b) => b.url),
+    ...Object.values(entry.sounds).filter((s): s is string => Boolean(s)),
+    ...Object.values(entry.animations).flatMap((a) => [a.atlasUrl, ...a.frames.map((f) => f.atlasUrl)]),
+    '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/body/lanpangzi03_body.png',
+    '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/cannon/lanpangzi03_cannon.png',
+    spec.skills.q.iconUrl!,
+    spec.skills.e.iconUrl!,
+    spec.skills.r.iconUrl!,
+  ]);
+  for (const url of urlsToCheck) {
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged Doraemon asset: ${filePath}`);
   }
 });
 

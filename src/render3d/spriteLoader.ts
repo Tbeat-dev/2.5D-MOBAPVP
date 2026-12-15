@@ -153,6 +153,9 @@ export class SpriteAssetBank {
       TANK_CATALOG['10000003'].basicBullet.url,
       TANK_CATALOG['10000039'].basicBullet.url,
       TANK_CATALOG['10000044'].basicBullet.url,
+      TANK_CATALOG['10000080'].basicBullet.url,
+      '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/body/lanpangzi03_body.png',
+      '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/cannon/lanpangzi03_cannon.png',
     ];
 
     const tasks: Array<() => Promise<void>> = [
@@ -212,6 +215,8 @@ export class SpriteAssetBank {
         }
       }
     }
+    queueVfx('/tanks/10000080_Doraemon/assets/source/zh_CN/tank/body/lanpangzi03_body.png');
+    queueVfx('/tanks/10000080_Doraemon/assets/source/zh_CN/tank/cannon/lanpangzi03_cannon.png');
 
     // 2. Hero idle 8-dir frames so every playable hero displays immediately
     for (const dir of DIRS_8) {
@@ -533,6 +538,13 @@ export class SpriteAssetBank {
         heightMeters: 3.4,
       };
     }
+    if (heroId === 'doraemon') {
+      return {
+        frameCount: 8,
+        anchorY: 48 / 200,
+        heightMeters: 4.65,
+      };
+    }
     if (heroId === 'naruto' || heroId === 'kakashi') {
       return {
         frameCount: 4,
@@ -547,6 +559,80 @@ export class SpriteAssetBank {
     };
   }
 
+  public getDoraemonFrameTexture(
+    anim: SpriteAnimKey,
+    dir: Dir8,
+    frameIndex: number
+  ): THREE.Texture {
+    const bodyUrl = '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/body/lanpangzi03_body.png';
+    const cannonUrl = '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/cannon/lanpangzi03_cannon.png';
+    const bodyTex = this.loadVfxTexture(bodyUrl);
+    const cannonTex = this.loadVfxTexture(cannonUrl);
+    const bodyImg = bodyTex.image as HTMLImageElement | undefined;
+    const cannonImg = cannonTex.image as HTMLImageElement | undefined;
+
+    if (
+      !bodyImg ||
+      !bodyImg.complete ||
+      bodyImg.naturalWidth <= 0 ||
+      !cannonImg ||
+      !cannonImg.complete ||
+      cannonImg.naturalWidth <= 0
+    ) {
+      return this.getProceduralHeroTexture('doraemon', '593', anim, frameIndex);
+    }
+
+    const cannonFrame = ((Math.floor(frameIndex) % 8) + 8) % 8;
+    const key = `hero:doraemon:img:${dir}:${cannonFrame}`;
+    const existing = this.proceduralTextures.get(key);
+    if (existing) return existing;
+
+    const dirToRow: Record<Dir8, number> = {
+      north: 0,
+      'north-east': 1,
+      east: 2,
+      'south-east': 3,
+      south: 4,
+      'south-west': 5,
+      west: 6,
+      'north-west': 7,
+    };
+    const dirToScreenAngle: Record<Dir8, number> = {
+      east: 0,
+      'south-east': Math.PI / 4,
+      south: Math.PI / 2,
+      'south-west': (3 * Math.PI) / 4,
+      west: Math.PI,
+      'north-west': (-3 * Math.PI) / 4,
+      north: -Math.PI / 2,
+      'north-east': -Math.PI / 4,
+    };
+
+    const size = 200;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d')!;
+    ctx.clearRect(0, 0, size, size);
+
+    const row = dirToRow[dir];
+    ctx.drawImage(bodyImg, 0, row * size, size, size, 0, 0, size, size);
+
+    ctx.save();
+    ctx.translate(100, 100);
+    ctx.rotate(dirToScreenAngle[dir] + Math.PI / 2);
+    ctx.drawImage(cannonImg, cannonFrame * size, 0, size, size, -100, -100, size, size);
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.LinearFilter;
+    tex.minFilter = THREE.LinearFilter;
+    tex.generateMipmaps = false;
+    this.proceduralTextures.set(key, tex);
+    return tex;
+  }
+
   public getHeroTexture(
     heroId: HeroId,
     zoroSkin: ZoroSkinId,
@@ -556,6 +642,9 @@ export class SpriteAssetBank {
   ): THREE.Texture {
     if (heroId === 'zoro') {
       return this.getZoroFrameTexture(anim, dir, frameIndex);
+    }
+    if (heroId === 'doraemon') {
+      return this.getDoraemonFrameTexture(anim, dir, frameIndex);
     }
     if (isTankSpriteHero(heroId)) {
       return this.getTankFrameTexture(heroId, anim, dir, frameIndex);
@@ -736,25 +825,29 @@ export class SpriteAssetBank {
 
     const bob = anim === 'running' ? (phase === 0 ? -2 : 1) : 0;
     const primary =
-      heroId === 'naruto'
-        ? '#ea580c'
-        : heroId === 'kakashi'
-          ? '#1e3a5f'
-          : heroId === 'thor'
-            ? '#3b82f6'
-            : heroId === 'panda'
-              ? '#f8fafc'
-              : '#e04562';
+      heroId === 'doraemon'
+        ? '#0284c7'
+        : heroId === 'naruto'
+          ? '#ea580c'
+          : heroId === 'kakashi'
+            ? '#1e3a5f'
+            : heroId === 'thor'
+              ? '#3b82f6'
+              : heroId === 'panda'
+                ? '#f8fafc'
+                : '#e04562';
     const trim =
-      heroId === 'naruto'
+      heroId === 'doraemon'
         ? '#facc15'
-        : heroId === 'kakashi'
-          ? '#38bdf8'
-          : heroId === 'thor'
-            ? '#93c5fd'
-            : heroId === 'panda'
-              ? '#1e293b'
-              : '#3bf0e4';
+        : heroId === 'naruto'
+          ? '#facc15'
+          : heroId === 'kakashi'
+            ? '#38bdf8'
+            : heroId === 'thor'
+              ? '#93c5fd'
+              : heroId === 'panda'
+                ? '#1e293b'
+                : '#3bf0e4';
 
     ctx.translate(34, 57 + bob);
     // Legs
@@ -868,6 +961,29 @@ export class SpriteAssetBank {
         ctx.fillStyle = '#cbd5e1';
         ctx.fillRect(11, -24, 11, 3.5);
       }
+    } else if (heroId === 'doraemon') {
+      // Blue robot cat head/belly fallback + red collar + golden bell + Take-copter
+      ctx.fillStyle = '#0ea5e9';
+      ctx.beginPath();
+      ctx.arc(0, -35, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.arc(0, -33, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-9, -23, 18, 3.5);
+      ctx.beginPath();
+      ctx.arc(0, -36, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.arc(0, -21, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-10, -50, 20, 2.5);
+      ctx.fillRect(-1.5, -49, 3, 4);
     } else if (heroId === 'thor') {
       ctx.fillRect(10, anim === 'attack' ? -36 : -26, 10, 12);
     } else if (heroId === 'panda') {

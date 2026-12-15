@@ -450,6 +450,7 @@ interface SavedMaterialState {
 const TERRAIN_LAYER = 1;
 const GROUND_CACHE_STEP = 0.25;
 const UP_VECTOR = new THREE.Vector3(0, 1, 0);
+const X_VECTOR = new THREE.Vector3(1, 0, 0);
 const MAX_PARTICLES = 420;
 const MAX_WATER_RIPPLES = 24;
 const MAX_SHADER_RIPPLES = 8;
@@ -465,7 +466,10 @@ const DIRECTIONAL_ANIMS = new Set([
   'buff_xuanwo_r01',
   'buff_leiqie',
   'leiqie',
+  'si_lanpangzi022_beam',
 ]);
+
+const HORIZONTAL_BEAM_ANIMS = new Set(['si_lanpangzi022_beam']);
 
 // Tự động: các chiêu quét/đất nằm song song mặt đất; buff/hào quang/nổ/sét giáng hướng camera (Billboard)
 const GROUND_SKILL_ANIMS = new Set([
@@ -481,6 +485,10 @@ const GROUND_SKILL_ANIMS = new Set([
   'si_fuzhirenzhe_k01',
   'si_fuzhirenzhe_k02',
   'buff_tishenshu',
+  'buff_lanpangzi01',
+  'buff_lanpangzi_b',
+  'si_lanpangzi021',
+  'si_lanpangzi022_beam',
 ]);
 
 function probeSoftwareWebGL(): boolean {
@@ -697,6 +705,8 @@ export class WorldRenderer {
   private frameCounter = 0;
   private lastShadowSnapX = 1e9;
   private lastShadowSnapZ = 1e9;
+  private lastRenderedStateKey = '';
+  private prioritizeNextSoftwareFrame = false;
 
   constructor(container: HTMLElement) {
     this.container = container;
@@ -1138,6 +1148,10 @@ export class WorldRenderer {
     return this.isSoftwareGl;
   }
 
+  public requestImmediateSync(): void {
+    this.prioritizeNextSoftwareFrame = true;
+  }
+
   /**
    * When running on software WebGL (SwiftShader/llvmpipe), wait for GPU command fence completion
    * before pausing briefly so queued frames never starve compositor or screenshot capture.
@@ -1157,6 +1171,25 @@ export class WorldRenderer {
       if (rafId) cancelAnimationFrame(rafId);
     };
 
+    const scheduleNext = () => {
+      if (cancelled || this.disposed) return;
+      const snap = this.engineRef?.getSnapshot();
+      const currentStateKey = snap
+        ? `${snap.phase}|${snap.player.heroId}|${snap.bot?.heroId ?? ''}`
+        : this.lastRenderedStateKey;
+      const urgent = this.prioritizeNextSoftwareFrame || currentStateKey !== this.lastRenderedStateKey;
+      this.prioritizeNextSoftwareFrame = false;
+      if (urgent) {
+        rafId = requestAnimationFrame(cb);
+      } else {
+        timerId = window.setTimeout(() => {
+          if (!cancelled && !this.disposed) {
+            rafId = requestAnimationFrame(cb);
+          }
+        }, 80);
+      }
+    };
+
     const gl = this.renderer.getContext();
     if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
       const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
@@ -1171,22 +1204,14 @@ export class WorldRenderer {
           timerId = window.setTimeout(poll, 5);
         } else {
           if (sync) gl.deleteSync(sync);
-          timerId = window.setTimeout(() => {
-            if (!cancelled && !this.disposed) {
-              rafId = requestAnimationFrame(cb);
-            }
-          }, 80);
+          scheduleNext();
         }
       };
       timerId = window.setTimeout(poll, 5);
       return cancel;
     }
 
-    timerId = window.setTimeout(() => {
-      if (!cancelled && !this.disposed) {
-        rafId = requestAnimationFrame(cb);
-      }
-    }, 80);
+    scheduleNext();
     return cancel;
   }
 
@@ -2920,7 +2945,17 @@ export class WorldRenderer {
     const info = this.spriteBank.getHeroSpriteClipInfo(actor.heroId, anim);
     let frameIndex = 0;
 
-    if (anim === 'attack') {
+    if (actor.heroId === 'doraemon') {
+      if (actor.doraemonFlightActive) {
+        frameIndex = Math.floor(this.simTime * 18) % 7;
+      } else if (anim === 'attack') {
+        frameIndex = Math.min(6, Math.floor(actor.attackProgress * 7));
+      } else if (anim === 'running') {
+        frameIndex = Math.floor((actor.walkDist / 16) % 7);
+      } else {
+        frameIndex = 7;
+      }
+    } else if (anim === 'attack') {
       frameIndex = Math.min(info.frameCount - 1, Math.floor(actor.attackProgress * info.frameCount));
     } else if (anim === 'running') {
       // Frame synced to distance traveled so feet never slide
@@ -2976,14 +3011,20 @@ export class WorldRenderer {
       rig.material.color.setHex(0xff4d6d);
     } else if (actor.stunTimer > 0) {
       rig.material.color.setHex(0x93c5fd);
+    } else if (actor.rootTimer > 0) {
+      rig.material.color.setHex(0x67e8f9);
     } else {
       rig.material.color.setHex(0xffffff);
     }
-    rig.material.opacity = 1;
+    const flightLift =
+      actor.heroId === 'doraemon' && actor.doraemonFlightActive
+        ? 0.52 + 0.09 * Math.sin(this.simTime * 11)
+        : 0;
+    rig.material.opacity = actor.heroId === 'doraemon' && actor.doraemonPortalActive ? 0.68 : 1;
 
     rig.sprite.visible = true;
     rig.sprite.center.set(0.5, clip.anchorY);
-    rig.sprite.position.set(this.tmp3D.x, groundY, this.tmp3D.z);
+    rig.sprite.position.set(this.tmp3D.x, groundY + flightLift, this.tmp3D.z);
     rig.sprite.scale.set(
       clip.heightMeters * actor.squashX,
       clip.heightMeters * actor.squashY,
@@ -2993,7 +3034,19 @@ export class WorldRenderer {
     rig.shadow.visible = true;
     rig.shadow.position.set(this.tmp3D.x, groundY + 0.02, this.tmp3D.z);
 
-    if (showTeamRing || actor.parryActive || actor.shield > 0 || actor.auraActive) {
+    const hasPortalPostIframe =
+      actor.heroId === 'doraemon' && actor.iframeTimer > 0 && !actor.doraemonPortalActive && !actor.doraemonFlightActive;
+
+    if (
+      showTeamRing ||
+      actor.parryActive ||
+      actor.shield > 0 ||
+      actor.auraActive ||
+      actor.doraemonFlightActive ||
+      actor.doraemonPortalActive ||
+      actor.rootTimer > 0 ||
+      hasPortalPostIframe
+    ) {
       rig.ring.visible = true;
       const ringY = inWater && waterY !== undefined ? Math.max(groundY + 0.03, waterY + 0.02) : groundY + 0.04;
       rig.ring.position.set(this.tmp3D.x, ringY, this.tmp3D.z);
@@ -3001,10 +3054,22 @@ export class WorldRenderer {
         rig.ringMaterial.color.setHex(0xfbbf24);
         rig.ringMaterial.opacity = 0.85;
         rig.ring.scale.setScalar(1.35);
+      } else if (actor.rootTimer > 0) {
+        rig.ringMaterial.color.setHex(0x22d3ee);
+        rig.ringMaterial.opacity = 0.78 + 0.16 * Math.sin(this.simTime * 12);
+        rig.ring.scale.setScalar(1.42);
       } else if (actor.shield > 0) {
         rig.ringMaterial.color.setHex(0xe2e8f0);
         rig.ringMaterial.opacity = 0.72;
         rig.ring.scale.setScalar(1.35);
+      } else if (actor.heroId === 'doraemon' && (actor.doraemonPortalActive || hasPortalPostIframe)) {
+        rig.ringMaterial.color.setHex(0xe879f9);
+        rig.ringMaterial.opacity = 0.78 + 0.16 * Math.sin(this.simTime * 12);
+        rig.ring.scale.setScalar(1.48);
+      } else if (actor.heroId === 'doraemon' && actor.doraemonFlightActive) {
+        rig.ringMaterial.color.setHex(0x38bdf8);
+        rig.ringMaterial.opacity = 0.76 + 0.16 * Math.sin(this.simTime * 14);
+        rig.ring.scale.setScalar(1.42);
       } else if (actor.heroId === 'naruto' && actor.auraActive) {
         rig.ringMaterial.color.setHex(0xf97316);
         rig.ringMaterial.opacity = 0.72 + 0.18 * Math.sin(this.simTime * 10);
@@ -3025,12 +3090,12 @@ export class WorldRenderer {
       const ratio = THREE.MathUtils.clamp(actor.hp / Math.max(1, actor.maxHp), 0, 1);
       rig.hpBg.visible = true;
       rig.hpFill.visible = true;
-      rig.hpBg.position.set(this.tmp3D.x, groundY + clip.heightMeters * 0.92, this.tmp3D.z);
+      rig.hpBg.position.set(this.tmp3D.x, groundY + flightLift + clip.heightMeters * 0.92, this.tmp3D.z);
       rig.hpBg.quaternion.copy(this.camera.quaternion);
       const fillW = 1.82 * ratio;
       rig.hpFill.position.set(
         this.tmp3D.x - (1.82 - fillW) * 0.5,
-        groundY + clip.heightMeters * 0.92,
+        groundY + flightLift + clip.heightMeters * 0.92,
         this.tmp3D.z
       );
       rig.hpFill.quaternion.copy(this.camera.quaternion);
@@ -3121,6 +3186,8 @@ export class WorldRenderer {
         rig.material.color.setHex(0xff4d6d);
       } else if (en.stunTimer > 0) {
         rig.material.color.setHex(0x93c5fd);
+      } else if (en.rootTimer > 0) {
+        rig.material.color.setHex(0x67e8f9);
       } else {
         rig.material.color.setHex(0xffffff);
       }
@@ -3613,8 +3680,13 @@ export class WorldRenderer {
       rig.innerMesh.position.set(this.tmp3D.x, groundY + 0.12, this.tmp3D.z);
       rig.pulseMesh.position.set(this.tmp3D.x, groundY + 0.16, this.tmp3D.z);
 
-      rig.mesh.geometry = z.kind === 'narutoVortex' ? this.thinRingGeo : this.ringGeo;
-      rig.pulseMesh.geometry = z.kind === 'narutoVortex' ? this.thinRingGeo : this.ringGeo;
+      const useThinRing =
+        z.kind === 'narutoVortex' ||
+        z.kind === 'doraemonTrap' ||
+        z.kind === 'doraemonSpaceCue' ||
+        z.kind === 'doraemonPortal';
+      rig.mesh.geometry = useThinRing ? this.thinRingGeo : this.ringGeo;
+      rig.pulseMesh.geometry = useThinRing ? this.thinRingGeo : this.ringGeo;
 
       if (z.kind === 'thorStrikeCue' && !z.detonated) {
         const prog = THREE.MathUtils.clamp(1 - z.delay / 0.6, 0, 1);
@@ -3694,6 +3766,49 @@ export class WorldRenderer {
         rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
         rig.pulseMat.color.setHex(0x38bdf8);
         rig.pulseMat.opacity = (1 - ripple) * 0.56 * fade;
+      } else if (z.kind === 'doraemonTrap') {
+        const fade = THREE.MathUtils.clamp(z.life / 0.4, 0, 1);
+        const armed = z.detonated;
+        const ripple = (this.simTime * (armed ? 1.35 : 2.4)) % 1;
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(armed ? 0x38bdf8 : 0xfacc15);
+        rig.material.opacity = (armed ? 0.48 : 0.56) * fade;
+
+        rig.innerMesh.scale.setScalar(r3d * 0.98);
+        rig.innerMat.color.setHex(armed ? 0x0284c7 : 0xca8a04);
+        rig.innerMat.opacity = (armed ? 0.05 : 0.08) * fade;
+
+        rig.pulseMesh.scale.setScalar(r3d * (0.28 + ripple * 0.72));
+        rig.pulseMat.color.setHex(armed ? 0xbae6fd : 0xfef08a);
+        rig.pulseMat.opacity = (1 - ripple) * (armed ? 0.42 : 0.52) * fade;
+      } else if (z.kind === 'doraemonSpaceCue') {
+        const fade = THREE.MathUtils.clamp(z.life / 0.35, 0, 1);
+        const ripple = (this.simTime * 2.1) % 1;
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(0x818cf8);
+        rig.material.opacity = 0.46 * fade;
+
+        rig.innerMesh.scale.setScalar(r3d * 0.96);
+        rig.innerMat.color.setHex(0x4c1d95);
+        rig.innerMat.opacity = 0.06 * fade;
+
+        rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.72));
+        rig.pulseMat.color.setHex(0x38bdf8);
+        rig.pulseMat.opacity = (1 - ripple) * 0.52 * fade;
+      } else if (z.kind === 'doraemonPortal') {
+        const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
+        const ripple = (this.simTime * 1.35) % 1;
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(0xe879f9);
+        rig.material.opacity = (0.52 + 0.12 * Math.sin(this.simTime * 9 + z.id)) * fade;
+
+        rig.innerMesh.scale.setScalar(r3d * 0.96);
+        rig.innerMat.color.setHex(0x38bdf8);
+        rig.innerMat.opacity = 0.08 * fade;
+
+        rig.pulseMesh.scale.setScalar(r3d * (0.35 + ripple * 0.65));
+        rig.pulseMat.color.setHex(0xf5d0fe);
+        rig.pulseMat.opacity = (1 - ripple) * 0.48 * fade;
       } else {
         const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
         const ripple = (this.simTime * 1.15) % 1;
@@ -3825,6 +3940,12 @@ export class WorldRenderer {
           fx.anim === 'si_fuzhirenzhe_r02' ||
           fx.anim === 'leiqie' ||
           fx.anim === 'slow01');
+      const isDoraemonSpace =
+        fx.tankId === '10000080' && (fx.anim === 'si_lanpangzi02' || fx.anim === 'si_lanpangzi022');
+      const isDoraemonLarge =
+        fx.tankId === '10000080' &&
+        (fx.anim === 'si_lanpangzi021' || fx.anim === 'buff_lanpangzi01' || fx.anim === 'si_lanpangzi022_beam');
+      const isDoraemonDoor = fx.tankId === '10000080' && fx.anim === 'si_lanpangzi01';
       const scale3dBoost =
         fx.tankId === '10000039'
           ? isThorAoe
@@ -3852,7 +3973,15 @@ export class WorldRenderer {
                   ? isKakashiAoe
                     ? 1.45
                     : 1.2
-                  : 1.0;
+                  : fx.tankId === '10000080'
+                    ? isDoraemonSpace
+                      ? 1.48
+                      : isDoraemonLarge
+                        ? 1.15
+                        : isDoraemonDoor
+                          ? 1.02
+                          : 1.18
+                    : 1.0;
       const effScale = fx.scale * scale3dBoost;
       const wM = frame.w * effScale * VFX_PX_TO_3D;
       const hM = frame.h * effScale * VFX_PX_TO_3D;
@@ -3895,12 +4024,15 @@ export class WorldRenderer {
           fx.anim === 'skill_xuanwo_r01' ||
           fx.anim === 'normal_bullet_blow');
       const isKakashiGlowSprite = fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu';
+      const isDoraemonGlowSprite =
+        fx.tankId === '10000080' && fx.anim !== 'si_lanpangzi01' && fx.anim !== 'buff_chenmo';
       rig.material.blending =
         isThorGlowSprite ||
         isApocGlowSprite ||
         isChopperGlowSprite ||
         isNarutoGlowSprite ||
-        isKakashiGlowSprite
+        isKakashiGlowSprite ||
+        isDoraemonGlowSprite
           ? THREE.AdditiveBlending
           : THREE.NormalBlending;
       setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH, false);
@@ -3953,6 +4085,30 @@ export class WorldRenderer {
           bestFlashZ = this.tmp3D.z;
           bestFlashColor = fx.anim === 'si_fuzhirenzhe_k03' ? 0x818cf8 : 0x38bdf8;
         }
+      } else if (
+        fx.tankId === '10000080' &&
+        (fx.anim === 'si_lanpangzi02' ||
+          fx.anim === 'si_lanpangzi021' ||
+          fx.anim === 'si_lanpangzi022' ||
+          fx.anim === 'si_lanpangzi022_beam' ||
+          fx.anim === 'lanpangzi_bullet_blow' ||
+          fx.anim === 'si_lanpangzi01') &&
+        fx.elapsed < 0.55
+      ) {
+        const doraFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.55), 1.3);
+        const flash = (fx.anim === 'si_lanpangzi01' ? 6.0 : 8.2) * doraFade;
+        if (flash > bestFlashIntensity) {
+          bestFlashIntensity = flash;
+          bestFlashX = this.tmp3D.x;
+          bestFlashY = groundY + 2.4;
+          bestFlashZ = this.tmp3D.z;
+          bestFlashColor =
+            fx.anim === 'si_lanpangzi01'
+              ? 0xe879f9
+              : fx.anim === 'lanpangzi_bullet_blow' || fx.anim === 'si_lanpangzi022'
+                ? 0x38bdf8
+                : 0x818cf8;
+        }
       }
 
       const cxM = (frame.offsetX + frame.w * 0.5) * effScale * VFX_PX_TO_3D;
@@ -3962,45 +4118,51 @@ export class WorldRenderer {
       rig.mesh.scale.set(wM, hM, 1);
 
       if (GROUND_SKILL_ANIMS.has(fx.anim)) {
-        const alpha = DIRECTIONAL_ANIMS.has(fx.anim) ? fx.angle + Math.PI / 2 : 0;
+        const isHorizontalBeam = HORIZONTAL_BEAM_ANIMS.has(fx.anim);
+        const alpha = DIRECTIONAL_ANIMS.has(fx.anim)
+          ? isHorizontalBeam
+            ? fx.angle
+            : fx.angle + Math.PI / 2
+          : 0;
         const cosA = Math.cos(alpha);
         const sinA = Math.sin(alpha);
         const ox = cxM * cosA - cyM * sinA;
         const oz = cxM * sinA + cyM * cosA;
 
-        if (fx.isSpherical) {
+        if (fx.isSpherical || isHorizontalBeam) {
           // Lift beam/ground skill animation height using 3 intersecting planes rolled around the forward axis
           const baseY = groundY + 1.05 + (fx.id % 12) * 0.005;
           const posX = this.tmp3D.x + ox;
           const posZ = this.tmp3D.z + oz;
+          const rollAxis = isHorizontalBeam ? X_VECTOR : UP_VECTOR;
 
           this.tmpQuatA.setFromEuler(this.tmpEuler.set(-Math.PI / 2, -alpha, 0, 'YXZ'));
           rig.mesh.position.set(posX, baseY, posZ);
           rig.mesh.quaternion.copy(this.tmpQuatA);
           rig.mesh.renderOrder = 5;
 
-          this.tmpQuatB.setFromAxisAngle(UP_VECTOR, Math.PI / 3);
+          this.tmpQuatB.setFromAxisAngle(rollAxis, Math.PI / 3);
           rig.crossMeshA.visible = true;
           rig.crossMeshA.position.set(posX, baseY, posZ);
           rig.crossMeshA.quaternion.copy(this.tmpQuatA).multiply(this.tmpQuatB);
           rig.crossMeshA.scale.set(wM, hM, 1);
           rig.crossMeshA.renderOrder = 5;
 
-          this.tmpQuatB.setFromAxisAngle(UP_VECTOR, -Math.PI / 3);
+          this.tmpQuatB.setFromAxisAngle(rollAxis, -Math.PI / 3);
           rig.crossMeshB.visible = true;
           rig.crossMeshB.position.set(posX, baseY, posZ);
           rig.crossMeshB.quaternion.copy(this.tmpQuatA).multiply(this.tmpQuatB);
           rig.crossMeshB.scale.set(wM, hM, 1);
           rig.crossMeshB.renderOrder = 5;
         } else {
-          rig.mesh.position.set(
-            this.tmp3D.x + ox,
-            groundY + (fx.tankId === '10000029' ? 0.58 : 0.38) + (fx.id % 12) * 0.005,
-            this.tmp3D.z + oz
-          );
+          const isDoraemonFlightHalo = fx.tankId === '10000080' && fx.anim === 'buff_lanpangzi_b';
+          const flatY = isDoraemonFlightHalo
+            ? groundY + 2.85 + 0.09 * Math.sin(this.simTime * 11)
+            : groundY + (fx.tankId === '10000029' ? 0.58 : 0.38) + (fx.id % 12) * 0.005;
+          rig.mesh.position.set(this.tmp3D.x + ox, flatY, this.tmp3D.z + oz);
           rig.mesh.rotation.order = 'YXZ';
-          rig.mesh.rotation.set(-Math.PI / 2, -alpha, 0);
-          rig.mesh.renderOrder = 3;
+          rig.mesh.rotation.set(-Math.PI / 2, isDoraemonFlightHalo ? this.simTime * 6 : -alpha, 0);
+          rig.mesh.renderOrder = isDoraemonFlightHalo ? 6 : 3;
           rig.crossMeshA.visible = false;
           rig.crossMeshB.visible = false;
         }
@@ -4072,19 +4234,24 @@ export class WorldRenderer {
           bestFlashColor = 0xf97316;
         }
       } else {
-        // Anchor billboard aura/buff/explosion at torso height (or ground center for vertical sky strikes)
+        // Anchor billboard aura/buff/explosion at torso height (or ground center for vertical sky strikes / Any-Door)
         const isChopperAuraTall =
           fx.tankId === '10000029' &&
           (fx.anim === 'buff_xiaolimao02' || fx.anim === 'fxstart_huifu' || fx.anim === 'skill_xiaolimao02');
         const basePivotY = isChopperAuraTall
           ? groundY + 1.65
-          : fx.anim === 'si_leishenr' ||
-              fx.anim === 'si_leishenk' ||
-              (fx.tankId === '10000072' && fx.anim === 'skill_tianqi02')
-            ? groundY + 0.3
-            : groundY + 1.15;
+          : isDoraemonDoor
+            ? groundY + 0.35
+            : fx.anim === 'si_leishenr' ||
+                fx.anim === 'si_leishenk' ||
+                (fx.tankId === '10000072' && fx.anim === 'skill_tianqi02')
+              ? groundY + 0.3
+              : groundY + 1.15;
         const rawCenterY = basePivotY - this.tmpVec3B.y * cyM;
-        const centerY = isChopperAuraTall ? Math.max(groundY + hM * 0.42, rawCenterY) : rawCenterY;
+        const centerY =
+          isChopperAuraTall || isDoraemonDoor
+            ? Math.max(groundY + hM * (isDoraemonDoor ? 0.45 : 0.42), rawCenterY)
+            : rawCenterY;
         rig.mesh.position.set(
           this.tmp3D.x + this.tmpVec3A.x * cxM - this.tmpVec3B.x * cyM,
           centerY,
@@ -4139,6 +4306,50 @@ export class WorldRenderer {
             }
           }
         }
+      }
+    }
+
+    const renderSilenceIconAbove = (x2d: number, y2d: number, headOffsetY: number) => {
+      const def = resolveTankAnim('buff_chenmo', '10000080');
+      if (!def || def.frames.length === 0) return;
+      const frame = def.frames[Math.floor(this.simTime * def.fps) % def.frames.length];
+      const tex = frame && !frame.empty ? this.spriteBank.getVfxAtlasTexture(frame.atlasUrl) : null;
+      if (!tex) return;
+      const img = tex.image as HTMLImageElement;
+      if (img.naturalWidth <= 0 || img.naturalHeight <= 0) return;
+      world2DTo3D(x2d, y2d, this.tmp3D);
+      if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, 10)) return;
+      const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
+      const rig = this.getOrCreateSkillRig(poolIdx++);
+      rig.material.map = tex;
+      rig.material.blending = THREE.NormalBlending;
+      setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, img.naturalWidth, img.naturalHeight, false);
+      const iconScale = 1.05 * VFX_PX_TO_3D;
+      rig.mesh.visible = true;
+      rig.mesh.scale.set(frame.w * iconScale, frame.h * iconScale, 1);
+      rig.mesh.position.set(
+        this.tmp3D.x,
+        groundY + headOffsetY + 0.08 * Math.sin(this.simTime * 7),
+        this.tmp3D.z
+      );
+      rig.mesh.quaternion.copy(this.camera.quaternion);
+      rig.mesh.renderOrder = 8;
+      rig.crossMeshA.visible = false;
+      rig.crossMeshB.visible = false;
+    };
+
+    if (snap.player.hp > 0 && snap.player.silenceTimer > 0) {
+      const lift = snap.player.heroId === 'doraemon' && snap.player.doraemonFlightActive ? 0.55 : 0;
+      renderSilenceIconAbove(snap.player.x, snap.player.y, 2.75 + lift);
+    }
+    if (snap.bot && snap.bot.hp > 0 && snap.bot.silenceTimer > 0) {
+      const lift = snap.bot.heroId === 'doraemon' && snap.bot.doraemonFlightActive ? 0.55 : 0;
+      renderSilenceIconAbove(snap.bot.x, snap.bot.y, 2.75 + lift);
+    }
+    for (let i = 0; i < snap.enemies.length; i++) {
+      const en = snap.enemies[i];
+      if (en.animState !== 'ko' && en.silenceTimer > 0) {
+        renderSilenceIconAbove(en.x, en.y, en.kind === 'slime' ? 2.15 : 2.65);
       }
     }
 
@@ -4598,6 +4809,7 @@ export class WorldRenderer {
     this.updateWaterRipples(clampedDt);
 
     const snap = engine.getSnapshot();
+    this.lastRenderedStateKey = `${snap.phase}|${snap.player.heroId}|${snap.bot?.heroId ?? ''}`;
     const camYaw = this.getActiveCamYaw();
 
     this.foliageWindUniforms.uWindTime.value = this.simTime;

@@ -14,6 +14,7 @@ import { SpatialCircleGrid, type WorldBounds2D } from './collision3d';
 import {
   advanceSpriteEffectLifetime,
   applyChestReward,
+  applyDoraemonMark,
   applyNarutoBasicHitPassive,
   applyNarutoCloneStack,
   applyPlayerDamageWithShield,
@@ -30,6 +31,7 @@ import {
   createInitialPlayer,
   createPvpBot,
   createWaveEnemies,
+  endDoraemonFlight,
   getComboStepStats,
   getHeroBasicAttackCooldown,
   getKakashiBasicComboSpec,
@@ -49,6 +51,8 @@ import {
   segmentIntersectsObstacle,
   stepEnemyAI,
   stepPvpBotDecision,
+  triggerDoraemonDamageSpeedBoost,
+  triggerDoraemonFlightPassive,
   triggerZoroOniMarkHit,
   WORLD_HEIGHT,
   WORLD_WIDTH,
@@ -126,8 +130,13 @@ export interface ActorSnapshot {
   flashTimer: number;
   dashTimer: number;
   stunTimer: number;
+  rootTimer: number;
+  silenceTimer: number;
+  iframeTimer: number;
   parryActive: boolean;
   auraActive: boolean;
+  doraemonFlightActive: boolean;
+  doraemonPortalActive: boolean;
   squashX: number;
   squashY: number;
   swordLevel: number;
@@ -155,6 +164,8 @@ export interface EnemySnapshot {
   squashX: number;
   squashY: number;
   stunTimer: number;
+  rootTimer: number;
+  silenceTimer: number;
 }
 
 export interface ProjectileSnapshot {
@@ -410,8 +421,13 @@ export class GameEngine {
     flashTimer: 0,
     dashTimer: 0,
     stunTimer: 0,
+    rootTimer: 0,
+    silenceTimer: 0,
+    iframeTimer: 0,
     parryActive: false,
     auraActive: false,
+    doraemonFlightActive: false,
+    doraemonPortalActive: false,
     squashX: 1,
     squashY: 1,
     swordLevel: 1,
@@ -442,8 +458,13 @@ export class GameEngine {
     flashTimer: 0,
     dashTimer: 0,
     stunTimer: 0,
+    rootTimer: 0,
+    silenceTimer: 0,
+    iframeTimer: 0,
     parryActive: false,
     auraActive: false,
+    doraemonFlightActive: false,
+    doraemonPortalActive: false,
     squashX: 1,
     squashY: 1,
     swordLevel: 1,
@@ -1190,6 +1211,9 @@ export class GameEngine {
     if (sat > 0) p.spriteAttackTimer = Math.max(0, sat - dt);
 
     if (p.stunTimer > 0) p.stunTimer = Math.max(0, p.stunTimer - dt);
+    if (p.rootTimer > 0) p.rootTimer = Math.max(0, p.rootTimer - dt);
+    if (p.silenceTimer > 0) p.silenceTimer = Math.max(0, p.silenceTimer - dt);
+    if (p.doraemonTrapTickCd > 0) p.doraemonTrapTickCd = Math.max(0, p.doraemonTrapTickCd - dt);
     if (p.slowTimer > 0) {
       p.slowTimer = Math.max(0, p.slowTimer - dt);
       if (p.slowTimer === 0) p.slowPct = 0;
@@ -1244,6 +1268,30 @@ export class GameEngine {
     }
     if (p.thorMarkImmunityTimer > 0) {
       p.thorMarkImmunityTimer = Math.max(0, p.thorMarkImmunityTimer - dt);
+    }
+    if (p.doraemonEMarkTimer > 0) {
+      p.doraemonEMarkTimer = Math.max(0, p.doraemonEMarkTimer - dt);
+    }
+    if (p.doraemonSpaceMarkTimer > 0) {
+      p.doraemonSpaceMarkTimer = Math.max(0, p.doraemonSpaceMarkTimer - dt);
+    }
+    if (p.heroId === 'doraemon') {
+      if (p.doraemonPassiveCd > 0) p.doraemonPassiveCd = Math.max(0, p.doraemonPassiveCd - dt);
+      if (p.doraemonTrapHealCd > 0) p.doraemonTrapHealCd = Math.max(0, p.doraemonTrapHealCd - dt);
+      if (p.doraemonFlightTimer > 0) p.doraemonFlightTimer = Math.max(0, p.doraemonFlightTimer - dt);
+      if (p.doraemonPortalTimer > 0) {
+        p.doraemonPortalTimer = Math.max(0, p.doraemonPortalTimer - dt);
+        if (p.doraemonPortalTimer === 0 && p.hp > 0) {
+          p.iframeTimer = Math.max(p.iframeTimer, 0.5);
+          const healAmt = Math.max(1, Math.round(getPlayerPower(p) * 2.13));
+          p.hp = Math.min(p.maxHp, p.hp + healAmt);
+          this.spawnSpriteEffect('si_lanpangzi01', p.x, p.y, 0, 0.88, false, false, '10000080', undefined, owner);
+          this.spawnBurst(p.x, p.y, 16, '#38bdf8', 55, 200, 3.4, true);
+          this.spawnBurst(p.x, p.y, 10, '#e879f9', 45, 165, 2.8, true);
+          this.spawnFloatingText(p.x, p.y - 34, `+${healAmt} HP · BẤT TỬ 0.5s`, '#4ade80', 1.1);
+          this.sfx.playDoraemonPortal(0.82 * this.getActorSkillAudioScale(p));
+        }
+      }
     }
 
     if (p.qCd > 0) p.qCd = Math.max(0, p.qCd - dt);
@@ -1409,6 +1457,10 @@ export class GameEngine {
   private stepActorForcedMotion(p: Player, dt: number): boolean {
     const fm = p.forcedMotion;
     if (!fm) return false;
+    if (p.stunTimer > 0 || p.rootTimer > 0) {
+      p.forcedMotion = null;
+      return false;
+    }
     const stepDt = Math.min(dt, fm.remaining);
     p.x += fm.vx * stepDt;
     p.y += fm.vy * stepDt;
@@ -1662,7 +1714,11 @@ export class GameEngine {
 
   private resolveActorWindup(p: Player, dt: number): void {
     if (p.windupTimer <= 0 || !p.windupSlot) return;
-    if (p.stunTimer > 0) {
+    if (
+      p.stunTimer > 0 ||
+      p.silenceTimer > 0 ||
+      (p.heroId === 'zoro' && p.windupSlot === 'q' && p.rootTimer > 0)
+    ) {
       if (p.heroId === 'naruto' && p.windupSlot === 'e') {
         p.eCd = 5.0;
       }
@@ -2955,6 +3011,46 @@ export class GameEngine {
       return;
     }
 
+    if (p.heroId === 'doraemon') {
+      p.attackCooldown = getHeroBasicAttackCooldown('doraemon');
+      p.attackTimer = 0.24;
+      const cat = getTankCatalog('doraemon')!;
+      const bb = cat.basicBullet;
+      const muzzleX = p.x + Math.cos(angle) * 22;
+      const muzzleY = p.y + Math.sin(angle) * 22;
+      this.projectiles.push({
+        id: this.nextId++,
+        x: muzzleX,
+        y: muzzleY,
+        startX: p.x,
+        startY: p.y,
+        vx: Math.cos(angle) * 740,
+        vy: Math.sin(angle) * 740,
+        speed: 740,
+        radius: 10,
+        damage: Math.round(power * 1.15),
+        fromPlayer,
+        life: 480 / 740,
+        maxLife: 480 / 740,
+        color: '#38bdf8',
+        coreColor: '#ffffff',
+        tankId: '10000080',
+        bulletUrl: bb.url,
+        bulletCols: bb.frameCount,
+        bulletFrameWidth: bb.frameWidth,
+        bulletFrameHeight: bb.frameHeight,
+        bulletFps: bb.fps,
+        bulletRenderWidth: bb.renderWidth * 1.15,
+        bulletRenderHeight: bb.renderHeight * 1.15,
+        impactAnim: 'normal_bullet_blow02',
+        impactAnimScale: 0.72,
+        elapsed: 0,
+      });
+      this.spawnBurst(muzzleX, muzzleY, 6, '#38bdf8', 35, 130, 2.4, true);
+      this.sfx.playDoraemonBasic((p.isBot ? 0.55 : 0.85) * this.getActorSkillAudioScale(p));
+      return;
+    }
+
     // Thor basic
     p.attackCooldown = getHeroBasicAttackCooldown('thor');
     const cat = getTankCatalog('thor')!;
@@ -2994,7 +3090,13 @@ export class GameEngine {
   }
 
   private tryActorCastQ(p: Player, aimX: number, aimY: number): boolean {
-    if (p.stunTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.qCd > 0) return false;
+    if (p.stunTimer > 0 || p.silenceTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.qCd > 0) {
+      return false;
+    }
+    if (p.heroId === 'zoro' && p.rootTimer > 0) {
+      if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Định thân!', '#38bdf8', 0.9);
+      return false;
+    }
     const cost = getRpgSkillCost(p.heroId, 'q');
     if (p.mana < cost) {
       if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Thiếu Mana!', '#94a3b8', 0.9);
@@ -3150,6 +3252,38 @@ export class GameEngine {
         this.playSpatialClip(cat.sounds.q, p.isBot ? 0.45 : 0.68, p);
         return true;
       }
+      case 'doraemon': {
+        endDoraemonFlight(p);
+        p.mana -= cost;
+        p.qCd = p.qMaxCd;
+        const aimAngle = Math.atan2(aimY - p.y, aimX - p.x);
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        const bounds = this.getActiveWorldBounds();
+        const dist = Math.min(480, Math.hypot(aimX - p.x, aimY - p.y));
+        const tx = clamp(p.x + Math.cos(aimAngle) * dist, bounds.minX + 60, bounds.maxX - 60);
+        const ty = clamp(p.y + Math.sin(aimAngle) * dist, bounds.minY + 60, bounds.maxY - 60);
+        this.zones.push({
+          id: this.nextId++,
+          kind: 'doraemonTrap',
+          owner,
+          x: tx,
+          y: ty,
+          radius: 84,
+          delay: 0.5,
+          life: 3.0,
+          maxLife: 3.0,
+          detonated: false,
+          damage: Math.max(2, Math.round(power * 0.5)),
+          power,
+          tickTimer: 0.25,
+          ticksLeft: 12,
+        });
+        this.spawnSpriteEffect('slow01', tx, ty, 0, 0.72, false, false, '10000080', undefined, owner, 1.2);
+        this.spawnBurst(tx, ty, 12, '#38bdf8', 40, 140, 2.8, true);
+        this.sfx.playDoraemonTrap((p.isBot ? 0.55 : 0.82) * this.getActorSkillAudioScale(p));
+        return true;
+      }
       case 'naruto':
       default: {
         const cat = getTankCatalog('naruto')!;
@@ -3173,7 +3307,9 @@ export class GameEngine {
   }
 
   private tryActorCastE(p: Player, aimX: number, aimY: number): boolean {
-    if (p.stunTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.eCd > 0) return false;
+    if (p.stunTimer > 0 || p.silenceTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.eCd > 0) {
+      return false;
+    }
     const cost = getRpgSkillCost(p.heroId, 'e');
     if (p.mana < cost) {
       if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Thiếu Mana!', '#94a3b8', 0.9);
@@ -3369,6 +3505,76 @@ export class GameEngine {
         this.playSpatialClip(cat.sounds.e, p.isBot ? 0.5 : 0.78, { x: tx, y: ty });
         return true;
       }
+      case 'doraemon': {
+        endDoraemonFlight(p);
+        p.mana -= cost;
+        p.eCd = p.eMaxCd;
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        const bounds = this.getActiveWorldBounds();
+        const dist = Math.min(480, Math.max(40, Math.hypot(aimX - p.x, aimY - p.y)));
+        const tx = clamp(p.x + Math.cos(aimAngle) * dist, bounds.minX + 60, bounds.maxX - 60);
+        const ty = clamp(p.y + Math.sin(aimAngle) * dist, bounds.minY + 60, bounds.maxY - 60);
+        const flyDist = Math.hypot(tx - p.x, ty - p.y);
+        const speed = 760;
+        const flyLife = Math.max(0.08, flyDist / speed);
+        const cueId = this.nextId++;
+        this.zones.push({
+          id: cueId,
+          kind: 'doraemonSpaceCue',
+          owner,
+          x: tx,
+          y: ty,
+          radius: 168,
+          delay: 0,
+          life: flyLife + 0.3,
+          maxLife: flyLife + 0.3,
+          detonated: false,
+          damage: 0,
+          power,
+          tickTimer: 0,
+          ticksLeft: 0,
+        });
+        const cat = getTankCatalog('doraemon')!;
+        const sb = cat.skillBullets.e!;
+        this.projectiles.push({
+          id: this.nextId++,
+          x: p.x + Math.cos(aimAngle) * 20,
+          y: p.y + Math.sin(aimAngle) * 20,
+          startX: p.x,
+          startY: p.y,
+          vx: ((tx - p.x) / Math.max(1, flyDist)) * speed,
+          vy: ((ty - p.y) / Math.max(1, flyDist)) * speed,
+          speed,
+          radius: 22,
+          damage: Math.round(power * 3.35),
+          powerSnapshot: power,
+          fromPlayer,
+          life: flyLife,
+          maxLife: flyLife,
+          color: '#818cf8',
+          coreColor: '#e0f2fe',
+          throughWalls: true,
+          passThroughUnits: true,
+          targetX: tx,
+          targetY: ty,
+          isDoraemonSpaceOrb: true,
+          doraemonCueZoneId: cueId,
+          tankId: '10000080',
+          bulletUrl: sb.url,
+          bulletCols: sb.frameCount,
+          bulletFrameWidth: sb.frameWidth,
+          bulletFrameHeight: sb.frameHeight,
+          bulletFps: sb.fps,
+          bulletRenderWidth: sb.renderWidth * 1.15,
+          bulletRenderHeight: sb.renderHeight * 1.15,
+          isSpherical: true,
+          elapsed: 0,
+        });
+        this.spawnBurst(p.x + Math.cos(aimAngle) * 20, p.y + Math.sin(aimAngle) * 20, 12, '#818cf8', 45, 160, 3.0, true);
+        this.sfx.playDoraemonSpace((p.isBot ? 0.5 : 0.78) * this.getActorSkillAudioScale(p));
+        return true;
+      }
       case 'naruto':
       default: {
         p.mana -= cost;
@@ -3387,7 +3593,11 @@ export class GameEngine {
   }
 
   private tryActorCastR(p: Player, aimX: number, aimY: number): boolean {
-    if (p.stunTimer > 0 || p.windupTimer > 0 || p.forcedMotion) return false;
+    if (p.stunTimer > 0 || p.silenceTimer > 0 || p.windupTimer > 0 || p.forcedMotion) return false;
+    if ((p.heroId === 'panda' || p.heroId === 'kakashi' || p.heroId === 'naruto') && p.rootTimer > 0) {
+      if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Định thân!', '#38bdf8', 0.9);
+      return false;
+    }
     const owner = this.getActorOwnerKey(p);
     const fromPlayer = !p.isBot;
     const cost = getRpgSkillCost(p.heroId, 'r');
@@ -3690,6 +3900,57 @@ export class GameEngine {
         this.playSpatialClip(cat.sounds.r, p.isBot ? 0.45 : 0.72, p);
         return true;
       }
+      case 'doraemon': {
+        endDoraemonFlight(p);
+        p.mana -= cost;
+        p.rCd = p.rMaxCd;
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        const dest = this.computeWorldBlinkDest(p.x, p.y, aimX, aimY, 600, p.radius);
+        const flyDist = Math.hypot(dest.x - p.x, dest.y - p.y);
+        const speed = 820;
+        const flyLife = Math.max(0.08, flyDist / speed);
+        const cat = getTankCatalog('doraemon')!;
+        const sb = cat.skillBullets.r!;
+        const dirX = flyDist > 1 ? (dest.x - p.x) / flyDist : Math.cos(aimAngle);
+        const dirY = flyDist > 1 ? (dest.y - p.y) / flyDist : Math.sin(aimAngle);
+        this.projectiles.push({
+          id: this.nextId++,
+          x: p.x + dirX * 18,
+          y: p.y + dirY * 18,
+          startX: p.x,
+          startY: p.y,
+          vx: dirX * speed,
+          vy: dirY * speed,
+          speed,
+          radius: 18,
+          damage: 0,
+          powerSnapshot: power,
+          fromPlayer,
+          life: flyLife,
+          maxLife: flyLife,
+          color: '#e879f9',
+          coreColor: '#ffffff',
+          throughWalls: true,
+          passThroughUnits: true,
+          targetX: dest.x,
+          targetY: dest.y,
+          isDoraemonPortalShot: true,
+          tankId: '10000080',
+          bulletUrl: sb.url,
+          bulletCols: sb.frameCount,
+          bulletFrameWidth: sb.frameWidth,
+          bulletFrameHeight: sb.frameHeight,
+          bulletFps: sb.fps,
+          bulletRenderWidth: sb.renderWidth * 1.1,
+          bulletRenderHeight: sb.renderHeight * 1.1,
+          isSpherical: true,
+          elapsed: 0,
+        });
+        this.spawnBurst(p.x + dirX * 18, p.y + dirY * 18, 12, '#e879f9', 45, 160, 3.0, true);
+        this.sfx.playDoraemonPortal((p.isBot ? 0.5 : 0.78) * this.getActorSkillAudioScale(p));
+        return true;
+      }
       case 'naruto':
       default: {
         const cat = getTankCatalog('naruto')!;
@@ -3835,7 +4096,7 @@ export class GameEngine {
   }
 
   private tryActorCastFlash(p: Player, aimX: number, aimY: number): boolean {
-    if (p.hp <= 0 || p.stunTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.flashCd > 0) {
+    if (p.hp <= 0 || p.stunTimer > 0 || p.rootTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.flashCd > 0) {
       return false;
     }
     p.flashCd = p.flashMaxCd;
@@ -3927,8 +4188,9 @@ export class GameEngine {
       this.tryActorCastFlash(p, input.aimX, input.aimY);
     }
 
-    let ix = input.moveX;
-    let iy = input.moveY;
+    const isRooted = p.rootTimer > 0;
+    let ix = isRooted ? 0 : input.moveX;
+    let iy = isRooted ? 0 : input.moveY;
     const inputLen = Math.hypot(ix, iy);
     if (inputLen > 0) {
       ix /= inputLen;
@@ -3937,9 +4199,9 @@ export class GameEngine {
 
     const slowScale = p.slowTimer > 0 ? clamp(1 - p.slowPct, 0.25, 1) : 1;
     const speedMult = (1 + (p.speedBoostTimer > 0 ? p.speedBoostPct : 0)) * slowScale;
-    const moveSpeed = 117.5 * speedMult;
-    p.vx = lerp(p.vx, ix * moveSpeed, clamp(dt * 15, 0, 1));
-    p.vy = lerp(p.vy, iy * moveSpeed, clamp(dt * 15, 0, 1));
+    const moveSpeed = isRooted ? 0 : 117.5 * speedMult;
+    p.vx = isRooted ? 0 : lerp(p.vx, ix * moveSpeed, clamp(dt * 15, 0, 1));
+    p.vy = isRooted ? 0 : lerp(p.vy, iy * moveSpeed, clamp(dt * 15, 0, 1));
     p.facingAngle = resolveMovementFacingAngle(
       p.facingAngle,
       ix,
@@ -3947,7 +4209,7 @@ export class GameEngine {
       p.attackTimer,
       p.windupTimer
     );
-    p.isMoving = inputLen > 0 || Math.hypot(p.vx, p.vy) > 12;
+    p.isMoving = !isRooted && (inputLen > 0 || Math.hypot(p.vx, p.vy) > 12);
     if (p.isMoving) p.moveAnimTime += dt;
 
     p.x += p.vx * dt;
@@ -4192,6 +4454,8 @@ export class GameEngine {
       lifesteal?: number;
       trueDmgMissingPct?: number;
       stunDuration?: number;
+      rootDuration?: number;
+      silenceDuration?: number;
       slowDuration?: number;
       slowPct?: number;
       appliesOniMark?: boolean;
@@ -4247,6 +4511,13 @@ export class GameEngine {
     if (opts?.stunDuration && opts.stunDuration > 0 && victim.hp > 0) {
       victim.stunTimer = Math.max(victim.stunTimer, opts.stunDuration);
     }
+    if (opts?.rootDuration && opts.rootDuration > 0 && victim.hp > 0) {
+      victim.rootTimer = Math.max(victim.rootTimer, opts.rootDuration);
+      victim.forcedMotion = null;
+    }
+    if (opts?.silenceDuration && opts.silenceDuration > 0 && victim.hp > 0) {
+      victim.silenceTimer = Math.max(victim.silenceTimer, opts.silenceDuration);
+    }
 
     if (opts?.appliesThorPassive && hpLoss > 0 && victim.hp > 0) {
       const trueDmg = Math.max(2, Math.round(victim.maxHp * 0.03));
@@ -4293,6 +4564,37 @@ export class GameEngine {
         this.getActorOwnerKey(victim)
       );
       this.spawnFloatingText(victim.x, victim.y - 36, `KIÊN NGHỊ +${healNow}!`, '#4ade80', 1.1);
+    }
+
+    // Doraemon damage speed boost (+25% 2s) & <30% HP Take-copter flight passive (30s CD, 4s untargetable + +50% speed)
+    if (victim.heroId === 'doraemon' && hpLoss > 0 && victim.hp > 0) {
+      triggerDoraemonDamageSpeedBoost(victim);
+      if (triggerDoraemonFlightPassive(victim)) {
+        const vOwner = this.getActorOwnerKey(victim);
+        this.spriteEffects = this.spriteEffects.filter(
+          (fx) => !(fx.attachTag === 'doraemonFlight' && fx.attachOwner === vOwner)
+        );
+        this.spawnSpriteEffect(
+          'buff_lanpangzi_b',
+          victim.x,
+          victim.y,
+          0,
+          0.65,
+          true,
+          true,
+          '10000080',
+          'doraemonFlight',
+          vOwner,
+          1,
+          undefined,
+          false,
+          undefined,
+          4.0
+        );
+        this.spawnBurst(victim.x, victim.y, 16, '#38bdf8', 55, 210, 3.4, true);
+        this.spawnFloatingText(victim.x, victim.y - 38, 'CHONG CHÓNG TRE!', '#38bdf8', 1.15);
+        this.sfx.playDoraemonFlight(0.9 * this.getActorSkillAudioScale(victim));
+      }
     }
 
     const totalShown = hpLoss + shieldLoss;
@@ -4777,9 +5079,352 @@ export class GameEngine {
           z.detonated = true;
           this.detonateKakashiKamui(z);
         }
+      } else if (z.kind === 'doraemonTrap') {
+        const ownerActor = z.owner === 'bot' ? this.bot : this.player;
+        if (!z.detonated) {
+          z.delay -= dt;
+          if (z.delay <= 0) {
+            z.detonated = true;
+            this.spawnSpriteEffect(
+              'buff_lanpangzi01',
+              z.x,
+              z.y,
+              0,
+              2.05,
+              false,
+              true,
+              '10000080',
+              undefined,
+              z.owner,
+              1,
+              undefined,
+              false,
+              z.id,
+              3.0
+            );
+            this.sfx.playDoraemonTrap(0.75 * this.getSpatialAudioScale(z.x, z.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
+          }
+          keep.push(z);
+        } else {
+          z.life -= dt;
+          if (z.life > 0 && Math.random() < 0.6) {
+            const ang = Math.random() * Math.PI * 2;
+            const r = (0.35 + Math.random() * 0.65) * z.radius;
+            this.spawnParticle(
+              z.x + Math.cos(ang) * r,
+              z.y + Math.sin(ang) * r,
+              (Math.random() - 0.5) * 40,
+              (Math.random() - 0.5) * 40,
+              2.8,
+              Math.random() < 0.45 ? '#fde047' : '#38bdf8',
+              0.22,
+              true,
+              0.08
+            );
+          }
+          if (z.ticksLeft > 0) {
+            z.tickTimer -= dt;
+            while (z.tickTimer <= 0 && z.ticksLeft > 0) {
+              z.tickTimer += 0.25;
+              z.ticksLeft -= 1;
+              if (
+                ownerActor &&
+                ownerActor.hp > 0 &&
+                ownerActor.doraemonTrapHealCd <= 0 &&
+                Math.hypot(ownerActor.x - z.x, ownerActor.y - z.y) <= z.radius + ownerActor.radius
+              ) {
+                ownerActor.stunTimer = 0;
+                ownerActor.rootTimer = 0;
+                ownerActor.silenceTimer = 0;
+                ownerActor.slowTimer = 0;
+                ownerActor.slowPct = 0;
+                ownerActor.oniMarkTimer = 0;
+                ownerActor.thorMarkStacks = 0;
+                ownerActor.thorMarkTimer = 0;
+                ownerActor.narutoEMarkTimer = 0;
+                ownerActor.narutoCloneStacks = 0;
+                ownerActor.narutoCloneMarkTimer = 0;
+                ownerActor.doraemonEMarkTimer = 0;
+                ownerActor.doraemonSpaceMarkTimer = 0;
+                const healAmt = Math.max(1, Math.round(z.power * 2.09));
+                ownerActor.hp = Math.min(ownerActor.maxHp, ownerActor.hp + healAmt);
+                ownerActor.mana = Math.min(ownerActor.maxMana, ownerActor.mana + 30);
+                ownerActor.speedBoostTimer = Math.max(ownerActor.speedBoostTimer, 3.5);
+                ownerActor.speedBoostPct = Math.max(ownerActor.speedBoostPct, 0.3);
+                ownerActor.doraemonTrapHealCd = 3.5;
+                this.spawnBurst(ownerActor.x, ownerActor.y, 12, '#4ade80', 45, 160, 2.8, true);
+                this.spawnFloatingText(ownerActor.x, ownerActor.y - 32, `+${healAmt} HP · +30 MP`, '#4ade80', 1.0);
+              }
+              const dealDmgTick = z.ticksLeft % 2 === 0;
+              if (this.mode === 'pvp') {
+                const target = fromBot ? this.player : this.bot;
+                if (target && target.hp > 0 && Math.hypot(target.x - z.x, target.y - z.y) <= z.radius + target.radius) {
+                  target.silenceTimer = Math.max(target.silenceTimer, 1.5);
+                  target.slowTimer = Math.max(target.slowTimer, 1.5);
+                  target.slowPct = Math.max(target.slowPct, 0.3);
+                  if (dealDmgTick && target.doraemonTrapTickCd <= 0) {
+                    target.doraemonTrapTickCd = 0.48;
+                    const landed = this.damageFighter(target, ownerActor ?? null, z.damage, z.x, z.y, {
+                      knockback: 12,
+                      isSkill: true,
+                      silenceDuration: 1.5,
+                      slowDuration: 1.5,
+                      slowPct: 0.3,
+                      suppressHitVfx: true,
+                    });
+                    if (landed) {
+                      this.applyDoraemonMarkToFighter(target, ownerActor ?? null, 'e', z.x, z.y);
+                    }
+                  }
+                }
+              } else if (!fromBot) {
+                for (const en of this.enemies) {
+                  if (en.aiState === 'ko') continue;
+                  if (Math.hypot(en.x - z.x, en.y - z.y) <= z.radius + en.radius) {
+                    en.silenceTimer = Math.max(en.silenceTimer, 1.5);
+                    en.slowTimer = Math.max(en.slowTimer, 1.5);
+                    en.slowPct = Math.max(en.slowPct, 0.3);
+                    if (dealDmgTick && en.doraemonTrapTickCd <= 0) {
+                      en.doraemonTrapTickCd = 0.48;
+                      this.damageEnemy(
+                        en,
+                        z.damage,
+                        Math.atan2(en.y - z.y, en.x - z.x),
+                        12,
+                        false,
+                        true,
+                        { suppressHitVfx: true }
+                      );
+                      if (en.hp > 0) {
+                        this.applyDoraemonMarkToEnemy(en, 'e');
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          if (z.life > 0) keep.push(z);
+        }
+      } else if (z.kind === 'doraemonSpaceCue') {
+        z.life -= dt;
+        if (z.life > 0) keep.push(z);
+      } else if (z.kind === 'doraemonPortal') {
+        z.life -= dt;
+        const ownerActor = z.owner === 'bot' ? this.bot : this.player;
+        if (
+          ownerActor &&
+          ownerActor.hp > 0 &&
+          ownerActor.doraemonFlightTimer <= 0 &&
+          ownerActor.doraemonPortalTimer <= 0 &&
+          Math.hypot(ownerActor.x - z.x, ownerActor.y - z.y) <= z.radius + ownerActor.radius
+        ) {
+          ownerActor.doraemonPortalTimer = 1.0;
+          ownerActor.iframeTimer = Math.max(ownerActor.iframeTimer, 1.0);
+          ownerActor.stunTimer = 0;
+          ownerActor.rootTimer = 0;
+          ownerActor.silenceTimer = 0;
+          ownerActor.slowTimer = 0;
+          ownerActor.slowPct = 0;
+          ownerActor.speedBoostTimer = Math.max(ownerActor.speedBoostTimer, 1.0);
+          ownerActor.speedBoostPct = Math.max(ownerActor.speedBoostPct, 0.55);
+          this.spawnSpriteEffect('si_lanpangzi01', ownerActor.x, ownerActor.y, 0, 0.85, false, false, '10000080', undefined, z.owner);
+          this.spawnBurst(ownerActor.x, ownerActor.y, 18, '#e879f9', 60, 220, 3.6, true);
+          this.spawnFloatingText(ownerActor.x, ownerActor.y - 36, 'CÁNH CỬA THẦN KỲ!', '#e879f9', 1.12);
+          this.sfx.playDoraemonPortal(0.85 * this.getActorSkillAudioScale(ownerActor));
+          continue;
+        }
+        if (z.life > 0) keep.push(z);
       }
     }
     this.zones = keep;
+  }
+
+  private applyDoraemonMarkToFighter(
+    target: Player,
+    attacker: Player | null,
+    kind: 'e' | 'space',
+    fromX: number,
+    fromY: number
+  ): void {
+    if (target.hp <= 0) return;
+    const res = applyDoraemonMark(target, kind);
+    if (!res.pairedTriggered) return;
+    const fxOwner = attacker ? this.getActorOwnerKey(attacker) : 'player';
+    this.spawnSpriteEffect('lanpangzi_bullet_blow', target.x, target.y, 0, 0.92, false, false, '10000080', undefined, fxOwner, 1, undefined, true);
+    this.spawnSpriteEffect('si_lanpangzi022', target.x, target.y, 0, 0.95, false, false, '10000080', undefined, fxOwner, 1, undefined, true);
+    this.spawnBurst(target.x, target.y, 20, '#38bdf8', 65, 240, 3.8, true);
+    this.spawnBurst(target.x, target.y, 14, '#e879f9', 55, 200, 3.2, true);
+    this.spawnFloatingText(target.x, target.y - 40, 'PHẢN ỨNG CẶP ĐÔI · ĐỊNH THÂN!', '#f472b6', 1.15);
+    this.sfx.playDoraemonReaction(0.9 * this.getSpatialAudioScale(target.x, target.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
+    this.damageFighter(target, attacker, res.trueDamage, fromX, fromY, {
+      knockback: 45,
+      isCrit: true,
+      isSkill: true,
+      rootDuration: res.rootDuration,
+    });
+  }
+
+  private applyDoraemonMarkToEnemy(target: Enemy, kind: 'e' | 'space'): void {
+    if (target.aiState === 'ko' || target.hp <= 0) return;
+    const res = applyDoraemonMark(target, kind);
+    if (!res.pairedTriggered) return;
+    target.rootTimer = Math.max(target.rootTimer, res.rootDuration);
+    target.vx = 0;
+    target.vy = 0;
+    this.spawnSpriteEffect('lanpangzi_bullet_blow', target.x, target.y, 0, 0.92, false, false, '10000080', undefined, 'player', 1, undefined, true);
+    this.spawnSpriteEffect('si_lanpangzi022', target.x, target.y, 0, 0.95, false, false, '10000080', undefined, 'player', 1, undefined, true);
+    this.spawnBurst(target.x, target.y, 20, '#38bdf8', 65, 240, 3.8, true);
+    this.spawnBurst(target.x, target.y, 14, '#e879f9', 55, 200, 3.2, true);
+    this.spawnFloatingText(target.x, target.y - 40, 'PHẢN ỨNG CẶP ĐÔI · ĐỊNH THÂN!', '#f472b6', 1.15);
+    this.sfx.playDoraemonReaction(0.9 * this.getSpatialAudioScale(target.x, target.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
+    this.damageEnemy(target, res.trueDamage, 0, 45, true, true);
+  }
+
+  private detonateDoraemonSpaceOrb(proj: Projectile): void {
+    if (proj.doraemonCueZoneId !== undefined) {
+      this.zones = this.zones.filter((z) => z.id !== proj.doraemonCueZoneId);
+    }
+    const owner: 'player' | 'bot' = proj.fromPlayer ? 'player' : 'bot';
+    const ownerActor = owner === 'bot' ? this.bot : this.player;
+    const radius = 168;
+    this.spawnSpriteEffect('si_lanpangzi02', proj.x, proj.y, 0, 0.88, false, false, '10000080', undefined, owner, 1, undefined, true);
+    this.spawnSpriteEffect('si_lanpangzi021', proj.x, proj.y, 0, 0.92, false, false, '10000080', undefined, owner, 1, undefined, false);
+    this.spawnBurst(proj.x, proj.y, 28, '#818cf8', 85, 310, 4.4, true);
+    this.spawnBurst(proj.x, proj.y, 18, '#38bdf8', 60, 240, 3.6, true);
+    this.sfx.playDoraemonSpace(0.95 * this.getSpatialAudioScale(proj.x, proj.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
+
+    if (this.mode === 'pvp') {
+      const target = proj.fromPlayer ? this.bot : this.player;
+      if (target && target.hp > 0 && Math.hypot(target.x - proj.x, target.y - proj.y) <= radius + target.radius) {
+        const d = Math.hypot(proj.x - target.x, proj.y - target.y);
+        const beamAng = Math.atan2(target.y - proj.y, target.x - proj.x);
+        this.spawnSpriteEffect(
+          'si_lanpangzi022_beam',
+          (proj.x + target.x) * 0.5,
+          (proj.y + target.y) * 0.5,
+          beamAng,
+          clamp(Math.max(90, d) / 250, 0.52, 0.96),
+          false,
+          false,
+          '10000080',
+          undefined,
+          owner,
+          1.25,
+          undefined,
+          false,
+          undefined,
+          0.65
+        );
+        if (d > 16) {
+          const pullAng = Math.atan2(proj.y - target.y, proj.x - target.x);
+          const pullDest = this.computeWorldSafeMoveDest(
+            target.x,
+            target.y,
+            Math.cos(pullAng),
+            Math.sin(pullAng),
+            Math.min(125, d * 0.72),
+            target.radius
+          );
+          target.x = pullDest.x;
+          target.y = pullDest.y;
+        }
+        const landed = this.damageFighter(target, ownerActor ?? null, proj.damage, proj.x, proj.y, {
+          knockback: 0,
+          isCrit: true,
+          isSkill: true,
+        });
+        if (landed) {
+          this.applyDoraemonMarkToFighter(target, ownerActor ?? null, 'space', proj.x, proj.y);
+        }
+      }
+    } else if (proj.fromPlayer) {
+      for (const en of this.enemies) {
+        if (en.aiState === 'ko') continue;
+        const d = Math.hypot(en.x - proj.x, en.y - proj.y);
+        if (d <= radius + en.radius) {
+          const pullAng = Math.atan2(proj.y - en.y, proj.x - en.x);
+          const beamAng = Math.atan2(en.y - proj.y, en.x - proj.x);
+          this.spawnSpriteEffect(
+            'si_lanpangzi022_beam',
+            (proj.x + en.x) * 0.5,
+            (proj.y + en.y) * 0.5,
+            beamAng,
+            clamp(Math.max(90, d) / 250, 0.52, 0.96),
+            false,
+            false,
+            '10000080',
+            undefined,
+            owner,
+            1.25,
+            undefined,
+            false,
+            undefined,
+            0.65
+          );
+          if (d > 16) {
+            const pullDest = this.computeWorldSafeMoveDest(
+              en.x,
+              en.y,
+              Math.cos(pullAng),
+              Math.sin(pullAng),
+              Math.min(125, d * 0.72),
+              en.radius
+            );
+            en.x = pullDest.x;
+            en.y = pullDest.y;
+          }
+          this.damageEnemy(en, proj.damage, pullAng, 0, true, true);
+          if (en.hp > 0) {
+            this.applyDoraemonMarkToEnemy(en, 'space');
+          }
+        }
+      }
+    }
+
+    this.hitstopTimer = Math.max(this.hitstopTimer, 0.045);
+    this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.38);
+  }
+
+  private spawnDoraemonPortal(proj: Projectile): void {
+    const owner: 'player' | 'bot' = proj.fromPlayer ? 'player' : 'bot';
+    const power = proj.powerSnapshot ?? 44;
+    const portalId = this.nextId++;
+    this.zones.push({
+      id: portalId,
+      kind: 'doraemonPortal',
+      owner,
+      x: proj.x,
+      y: proj.y,
+      radius: 72,
+      delay: 0,
+      life: 4.0,
+      maxLife: 4.0,
+      detonated: true,
+      damage: 0,
+      power,
+      tickTimer: 0,
+      ticksLeft: 0,
+    });
+    this.spawnSpriteEffect(
+      'si_lanpangzi01',
+      proj.x,
+      proj.y,
+      0,
+      0.92,
+      false,
+      true,
+      '10000080',
+      undefined,
+      owner,
+      1,
+      undefined,
+      false,
+      portalId,
+      4.0
+    );
+    this.spawnBurst(proj.x, proj.y, 16, '#e879f9', 50, 190, 3.2, true);
+    this.sfx.playDoraemonPortal(0.85 * this.getSpatialAudioScale(proj.x, proj.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
   }
 
   private detonateApocMissile(proj: Projectile): void {
@@ -5634,6 +6279,10 @@ export class GameEngine {
           this.detonateThorHammer(proj);
         } else if (proj.isNarutoShuriken) {
           this.detonateNarutoShuriken(proj);
+        } else if (proj.isDoraemonSpaceOrb) {
+          this.detonateDoraemonSpaceOrb(proj);
+        } else if (proj.isDoraemonPortalShot) {
+          this.spawnDoraemonPortal(proj);
         } else if (isChopperSphereWave) {
           this.spawnSpriteEffect('skill_xiaolimao01', proj.x, proj.y, 0, 0.72, false, false, '10000029', undefined, 'player', 0.85);
           this.spawnSpriteEffect('normal_bullet_blow02', proj.x, proj.y, 0, 0.78, false, false, '10000029');
@@ -5706,6 +6355,7 @@ export class GameEngine {
         if (fx.attachTag === 'kakashiQBuff' && (ownerActor.kakashiQShots <= 0 || ownerActor.kakashiQBuffTimer <= 0)) continue;
         if (fx.attachTag === 'kakashiEmpower' && ownerActor.kakashiEmpowerTimer <= 0) continue;
         if (fx.attachTag === 'kakashiDash' && ownerActor.forcedMotion?.kind !== 'kakashiDash') continue;
+        if (fx.attachTag === 'doraemonFlight' && ownerActor.doraemonFlightTimer <= 0) continue;
         fx.x = ownerActor.x;
         fx.y = ownerActor.y - (fx.attachTag === 'zoroScatter' ? ZORO_Q_VFX_Y_OFFSET : 0);
       }
@@ -5810,12 +6460,16 @@ export class GameEngine {
             mana: Math.round(this.bot.mana),
             maxMana: this.bot.maxMana,
             stunned: this.bot.stunTimer > 0,
+            rooted: this.bot.rootTimer > 0,
+            silenced: this.bot.silenceTimer > 0,
             auraActive: Boolean(
               this.bot.chopperAura ||
                 this.bot.pandaAura ||
                 this.bot.narutoNineTailsTimer > 0 ||
                 this.bot.kakashiEmpowerTimer > 0 ||
-                this.bot.kakashiQShots > 0
+                this.bot.kakashiQShots > 0 ||
+                this.bot.doraemonFlightTimer > 0 ||
+                this.bot.doraemonPortalTimer > 0
             ),
             parryActive: this.bot.parryTimer > 0,
           }
@@ -5875,7 +6529,9 @@ export class GameEngine {
           p.pandaAura ||
           p.narutoNineTailsTimer > 0 ||
           p.kakashiEmpowerTimer > 0 ||
-          p.kakashiQShots > 0
+          p.kakashiQShots > 0 ||
+          p.doraemonFlightTimer > 0 ||
+          p.doraemonPortalTimer > 0
       ),
       narutoShots: p.narutoShots,
       narutoNineTailsActive: p.narutoNineTailsTimer > 0,
@@ -5883,13 +6539,17 @@ export class GameEngine {
       kakashiEmpowerActive: p.kakashiEmpowerTimer > 0,
       kakashiStacks: p.kakashiPassiveStacks,
       kakashiKamuiActive: this.zones.some((z) => z.kind === 'kakashiKamui' && z.owner === 'player' && z.life > 0),
+      doraemonFlightActive: p.doraemonFlightTimer > 0,
+      doraemonPortalActive: p.doraemonPortalTimer > 0,
+      silenceActive: p.silenceTimer > 0,
+      rootActive: p.rootTimer > 0,
     };
 
     const botSig = botSnapshot
-      ? `${botSnapshot.heroId}|${botSnapshot.hp}|${botSnapshot.shield}|${botSnapshot.mana}|${botSnapshot.stunned}|${botSnapshot.auraActive}|${botSnapshot.parryActive}`
+      ? `${botSnapshot.heroId}|${botSnapshot.hp}|${botSnapshot.shield}|${botSnapshot.mana}|${botSnapshot.stunned}|${botSnapshot.rooted}|${botSnapshot.silenced}|${botSnapshot.auraActive}|${botSnapshot.parryActive}`
       : 'nobot';
 
-    const sig = `${hud.phase}|${hud.mode}|${hud.heroId}|${hud.zoroSkin}|${hud.botHeroId}|${botSig}|${hud.hp}|${hud.shield}|${hud.mana}|${hud.swordLevel}|${hud.wave}|${hud.enemiesRemaining}|${hud.kills}|${hud.chestsOpened}|${hud.elapsedSeconds}|${hud.muted}|${hud.bannerText}|${hud.nearbyChestLabel}|${hud.qCd}|${hud.qCharges}|${hud.eCd}|${hud.eCharges}|${hud.rCd}|${hud.rCharges}|${hud.healCd}|${hud.flashCd}|${hud.scatterShots}|${hud.parryActive}|${hud.reflectCharges}|${hud.apocBurstReady}|${hud.apocCastBurstCount}|${hud.auraActive}|${hud.narutoShots}|${hud.narutoNineTailsActive}|${hud.kakashiQShots}|${hud.kakashiEmpowerActive}|${hud.kakashiStacks}|${hud.kakashiKamuiActive}`;
+    const sig = `${hud.phase}|${hud.mode}|${hud.heroId}|${hud.zoroSkin}|${hud.botHeroId}|${botSig}|${hud.hp}|${hud.shield}|${hud.mana}|${hud.swordLevel}|${hud.wave}|${hud.enemiesRemaining}|${hud.kills}|${hud.chestsOpened}|${hud.elapsedSeconds}|${hud.muted}|${hud.bannerText}|${hud.nearbyChestLabel}|${hud.qCd}|${hud.qCharges}|${hud.eCd}|${hud.eCharges}|${hud.rCd}|${hud.rCharges}|${hud.healCd}|${hud.flashCd}|${hud.scatterShots}|${hud.parryActive}|${hud.reflectCharges}|${hud.apocBurstReady}|${hud.apocCastBurstCount}|${hud.auraActive}|${hud.narutoShots}|${hud.narutoNineTailsActive}|${hud.kakashiQShots}|${hud.kakashiEmpowerActive}|${hud.kakashiStacks}|${hud.kakashiKamuiActive}|${hud.doraemonFlightActive}|${hud.doraemonPortalActive}|${hud.silenceActive}|${hud.rootActive}`;
     if (force || sig !== this.lastHudSignature) {
       this.lastHudSignature = sig;
       this.callbacks.onHudChange(hud);
@@ -6138,14 +6798,21 @@ export class GameEngine {
     dst.flashTimer = src.hitFlashTimer;
     dst.dashTimer = src.dashTimer;
     dst.stunTimer = src.stunTimer;
+    dst.rootTimer = src.rootTimer;
+    dst.silenceTimer = src.silenceTimer;
+    dst.iframeTimer = Math.max(0, src.iframeTimer);
     dst.parryActive = src.parryTimer > 0;
     dst.auraActive = Boolean(
       src.chopperAura ||
         src.pandaAura ||
         src.narutoNineTailsTimer > 0 ||
         src.kakashiEmpowerTimer > 0 ||
-        src.kakashiQShots > 0
+        src.kakashiQShots > 0 ||
+        src.doraemonFlightTimer > 0 ||
+        src.doraemonPortalTimer > 0
     );
+    dst.doraemonFlightActive = src.doraemonFlightTimer > 0;
+    dst.doraemonPortalActive = src.doraemonPortalTimer > 0;
     dst.squashX = src.squashX;
     dst.squashY = src.squashY;
     dst.swordLevel = src.swordLevel;
@@ -6196,6 +6863,8 @@ export class GameEngine {
           squashX: 1,
           squashY: 1,
           stunTimer: 0,
+          rootTimer: 0,
+          silenceTimer: 0,
         };
         this.snapshotEnemyPool[i] = dst;
       }
@@ -6229,6 +6898,8 @@ export class GameEngine {
       dst.squashX = en.squashX;
       dst.squashY = en.squashY;
       dst.stunTimer = en.stunTimer;
+      dst.rootTimer = en.rootTimer;
+      dst.silenceTimer = en.silenceTimer;
       this.snapshotEnemiesOut.push(dst);
     }
 

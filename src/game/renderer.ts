@@ -510,6 +510,72 @@ export class GameRenderer {
         ctx.arc(0, 0, z.radius * (1 - ripple * 0.65), 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
+      } else if (z.kind === 'doraemonTrap') {
+        const armed = z.detonated;
+        const fade = armed ? Math.min(1, z.life / 0.4) : 1;
+        const ripple = (time * 1.4) % 1;
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.globalAlpha = fade * 0.78;
+        ctx.fillStyle = armed ? 'rgba(56, 189, 248, 0.14)' : 'rgba(250, 204, 21, 0.14)';
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = armed ? '#38bdf8' : '#fde047';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([10, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, time * 2.4, time * 2.4 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = fade * (1 - ripple) * 0.7;
+        ctx.strokeStyle = armed ? '#bae6fd' : '#fef08a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius * (0.3 + ripple * 0.7), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (z.kind === 'doraemonSpaceCue') {
+        const prog = 1 - Math.max(0, z.life / Math.max(0.001, z.maxLife));
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.16)';
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([12, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, -time * 2.5, -time * 2.5 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius * (1 - prog * 0.65), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (z.kind === 'doraemonPortal') {
+        const fade = Math.min(1, z.life / 0.45);
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.globalAlpha = fade * 0.85;
+        ctx.fillStyle = 'rgba(232, 121, 249, 0.16)';
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#e879f9';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius * 0.68, time * 2, time * 2 + Math.PI * 1.4);
+        ctx.stroke();
+        ctx.restore();
       }
     }
   }
@@ -860,6 +926,39 @@ export class GameRenderer {
         ctx.fill();
       }
     }
+    if (player.doraemonEMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 9, time * 3.5, time * 3.5 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (player.doraemonSpaceMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(129, 140, 248, 0.95)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 12, -time * 4, -time * 4 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (player.doraemonFlightTimer > 0 || player.doraemonPortalTimer > 0) {
+      ctx.strokeStyle = player.doraemonPortalTimer > 0 ? '#e879f9' : '#38bdf8';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 10, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    if (player.rootTimer > 0) {
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.92)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 3, player.radius + 7, 0, Math.PI * 2);
+      ctx.stroke();
+    }
 
     const drawOverheadFighterStatus = () => {
       if (player.stunTimer > 0) {
@@ -867,6 +966,13 @@ export class GameRenderer {
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.ellipse(0, -34, 13, 4.5, time * 8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (player.silenceTimer > 0) {
+        ctx.strokeStyle = '#e879f9';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, -42, 11, 4, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
       if (player.isBot && player.hp > 0) {
@@ -949,6 +1055,24 @@ export class GameRenderer {
         ctx.arc(Math.cos(a) * (enemy.radius + 8), Math.sin(a) * (enemy.radius + 8), 3.4, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+    if (enemy.doraemonEMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, enemy.radius + 8, time * 3.5, time * 3.5 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (enemy.doraemonSpaceMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(129, 140, 248, 0.95)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, enemy.radius + 11, -time * 4, -time * 4 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
 
     ctx.fillStyle = 'rgba(4, 7, 12, 0.52)';
@@ -1042,11 +1166,26 @@ export class GameRenderer {
       }
     }
 
+    if (enemy.rootTimer > 0 && enemy.aiState !== 'ko') {
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.92)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 4, enemy.radius + 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     if (enemy.stunTimer > 0 && enemy.aiState !== 'ko') {
       ctx.strokeStyle = '#ffd166';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.ellipse(0, -26, 12, 4, time * 8, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (enemy.silenceTimer > 0 && enemy.aiState !== 'ko') {
+      ctx.strokeStyle = '#e879f9';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, -34, 10, 3.6, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
 
@@ -1212,7 +1351,8 @@ export class GameRenderer {
             fx.anim === 'skill_xuanwo_k01' ||
             fx.anim === 'skill_xuanwo_r01' ||
             fx.anim === 'normal_bullet_blow')) ||
-        (fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu')
+        (fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu') ||
+        (fx.tankId === '10000080' && fx.anim !== 'si_lanpangzi01')
       ) {
         ctx.globalCompositeOperation = 'lighter';
       }
