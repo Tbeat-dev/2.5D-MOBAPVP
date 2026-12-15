@@ -1,0 +1,4093 @@
+{
+  "schemaVersion": 1,
+  "tankId": 10000055,
+  "name": "Kakashi",
+  "catalog": "m6",
+  "nativePythonModule": "kakashi_actions",
+  "skillIds": [
+    330100,
+    330101,
+    330201,
+    330301,
+    330311,
+    330401,
+    330411
+  ],
+  "bulletExhibitIds": [
+    559,
+    560,
+    561,
+    563
+  ],
+  "supportedSkinIds": [
+    384,
+    385,
+    10644
+  ],
+  "tankCatalogRecord": {
+    "tankId": 10000055,
+    "name": "Kakashi",
+    "base": {
+      "_ordinal": 31,
+      "nAssistStars": 5,
+      "nAtkCoef": null,
+      "nAttr1": 440,
+      "nAttr2": 600,
+      "nAttr3": 900,
+      "nAttr4": 375,
+      "nAttr5": 375,
+      "nAttr6": 315,
+      "nBullet": 330100,
+      "nBulletFlag": 840,
+      "nChipId": 2003235,
+      "nClassification": 1,
+      "nConvertId": 216,
+      "nCtsCoef": null,
+      "nDropRate": null,
+      "nEnDfCoef": null,
+      "nFireRange": null,
+      "nFireRateCoef": null,
+      "nHard": 3,
+      "nHelperRecommendType": 3,
+      "nHpCoef": null,
+      "nLvLimit": 23,
+      "nMinResearchOwnTank": 5,
+      "nMoveCoef": null,
+      "nOpposeTankId": 10000058,
+      "nOutput": 33,
+      "nOutputStars": 4,
+      "nPhDfCoef": null,
+      "nPosition": 3,
+      "nResearchDailyLimit": 3,
+      "nResearchSchedule": 2000,
+      "nRsCritBonus": 100,
+      "nSkill1": 330201,
+      "nSkill2": 330301,
+      "nSkill3": 330101,
+      "nSkill4": 330401,
+      "nSkill5": null,
+      "nSortValue": 29,
+      "nSurvivalStars": 3,
+      "nTankId": 10000055,
+      "nTankMinLv": 1,
+      "nType": 2,
+      "szAIScript": "common_ai",
+      "szCallInfo": "Kakashi",
+      "szDesc": "人称copy使者就是我啦~不过我可不是企鹅公司出身的！",
+      "szDescription": "刺客 复制 灵动",
+      "szFreeEnd": "2015-01-01 00:00:00",
+      "szFreeStart": "0000-00-00 00:00:00",
+      "szKillerTips": "与复制忍者保持一定的距离，以保证其释放【空格-雷切之刃】时有足够的时间做出应对。",
+      "szMicroHead": "kakaxi_small.png",
+      "szName": "Kakashi",
+      "szOpposeIllustrate": "复制忍者残血利用替身术逃生时，美杜莎【E秘术异蛇】的效果将在复制忍者与木桩间形成弹射伤害，使其无法逃脱。",
+      "szRsCritEnd": "2014-02-12 00:00:00",
+      "szRsCritStart": "0000-00-00 00:00:00",
+      "szStory": "背景故事",
+      "szTips": "小技巧"
+    },
+    "botExternalByLevel": {
+      "1": 383,
+      "2": 383,
+      "3": 383,
+      "4": 383,
+      "5": 383,
+      "6": 383
+    },
+    "baseExternalByLevel": {
+      "1": 383,
+      "2": 383,
+      "3": 383,
+      "4": 383,
+      "5": 383,
+      "6": 383
+    },
+    "skillIds": [
+      330100,
+      330101,
+      330201,
+      330301,
+      330311,
+      330401,
+      330411
+    ],
+    "linkedResources": {
+      "Skill": [
+        330311,
+        330411
+      ],
+      "Buff": [],
+      "Scene": []
+    },
+    "exhibitIds": [
+      559,
+      560,
+      561,
+      563
+    ],
+    "buffIdsByExternal": {
+      "383": [
+        330101,
+        330102,
+        330103,
+        330104,
+        330111,
+        330122,
+        330131,
+        330132,
+        330133,
+        330135,
+        330145,
+        330202,
+        330203,
+        330304,
+        330305,
+        330307,
+        330308,
+        330310,
+        330402,
+        330403,
+        330412
+      ]
+    },
+    "nativeClosure": {
+      "skill": [
+        330100,
+        330101,
+        330201,
+        330301,
+        330311,
+        330401,
+        330411
+      ],
+      "buff": [
+        330101,
+        330102,
+        330103,
+        330104,
+        330111,
+        330122,
+        330131,
+        330132,
+        330133,
+        330135,
+        330202,
+        330203,
+        330304,
+        330305,
+        330310,
+        330403,
+        330412
+      ],
+      "effect": [
+        330100,
+        330101,
+        330102,
+        330103,
+        330104,
+        330111,
+        330121,
+        330122,
+        330131,
+        330132,
+        330133,
+        330134,
+        330135,
+        330161,
+        330201,
+        330202,
+        330203,
+        330301,
+        330302,
+        330303,
+        330304,
+        330305,
+        330306,
+        330309,
+        330310,
+        330311,
+        330312,
+        330313,
+        330401,
+        330402,
+        330411,
+        330412,
+        330413
+      ],
+      "prop": [
+        330301,
+        330302,
+        330303
+      ],
+      "npc": [],
+      "appearance": []
+    },
+    "nativeClosureMissing": [],
+    "buffIds": [
+      330101,
+      330102,
+      330103,
+      330104,
+      330111,
+      330122,
+      330131,
+      330132,
+      330133,
+      330135,
+      330145,
+      330202,
+      330203,
+      330304,
+      330305,
+      330307,
+      330308,
+      330310,
+      330402,
+      330403,
+      330412
+    ],
+    "sceneItemIds": [],
+    "buffBindingSource": "BuffTemplate.szExtends external IDs + native typed Skill/Effect/Buff graph + TankExternalTemplate.szResource Buff + audited M4 runtime bindings; no numeric-prefix inference",
+    "hudIcon": {
+      "assetRef": "zh_CN/avatar/micro/kakaxi_small.png",
+      "logical": "zh_CN/avatar/micro/kakaxi_small.png"
+    },
+    "hudIconKind": "generic-tank-micro",
+    "hudIconLabel": "Biểu tượng tank chung; không thể hiện skin hiện tại",
+    "supportedSkinIds": [
+      384,
+      385,
+      10644
+    ],
+    "nativePythonModule": "kakashi_actions",
+    "dependencyManifestPath": "dependencyManifests.tanks.10000055"
+  },
+  "variants": [
+    {
+      "externalId": "383",
+      "kind": "base",
+      "manifest": {
+        "tankId": 10000055,
+        "externalId": 383,
+        "kind": "base",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            330100,
+            330101,
+            330141,
+            330201,
+            330301,
+            330311,
+            330401,
+            330411
+          ],
+          "buff": [
+            50353,
+            305201,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330122,
+            330131,
+            330132,
+            330133,
+            330135,
+            330143,
+            330145,
+            330202,
+            330203,
+            330304,
+            330305,
+            330307,
+            330308,
+            330310,
+            330402,
+            330403,
+            330412
+          ],
+          "effect": [
+            330100,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330121,
+            330122,
+            330131,
+            330132,
+            330133,
+            330134,
+            330135,
+            330141,
+            330142,
+            330143,
+            330144,
+            330145,
+            330146,
+            330161,
+            330201,
+            330202,
+            330203,
+            330301,
+            330302,
+            330303,
+            330304,
+            330305,
+            330306,
+            330309,
+            330310,
+            330311,
+            330312,
+            330313,
+            330401,
+            330402,
+            330411,
+            330412,
+            330413
+          ],
+          "prop": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303
+          ],
+          "scene": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303
+          ],
+          "npc": [
+            20003
+          ],
+          "arms": [
+            9000003
+          ],
+          "mapNpc": [],
+          "appearance": [
+            383,
+            1255
+          ],
+          "exhibit": [
+            559,
+            560,
+            561,
+            563
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/kakaxi_small.png",
+          "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+          "zh_CN/icon/buff/buff_heianqishi2.jpg",
+          "zh_CN/icon/buff/buff_leiqie.jpg",
+          "zh_CN/icon/buff/buff_tishenshu.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/icon/scene/kongbai.png",
+          "zh_CN/sound/bullet/kakaxi2.mp3",
+          "zh_CN/sound/bullet/kakaxi4.mp3",
+          "zh_CN/sound/bullet/routibaozha2.mp3",
+          "zh_CN/sound/bullet/xuanwo1.mp3",
+          "zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/sound/death/routibaozha2.mp3",
+          "zh_CN/sound/tank/hitbody.mp3",
+          "zh_CN/swf/buff/buff_leiqie.swf",
+          "zh_CN/swf/buff/buff_tishenshu.swf",
+          "zh_CN/swf/buff/buff_xielunyan.swf",
+          "zh_CN/swf/buff/protect_time.swf",
+          "zh_CN/swf/buff/slow.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+          "zh_CN/swf/skills/fxstart_tishenshu.swf",
+          "zh_CN/swf/skills/fxstart_xielunyan.swf",
+          "zh_CN/swf/skills/leiqie.swf",
+          "zh_CN/swf/skills/normal_bullet_blow02.swf",
+          "zh_CN/swf/tank/birth/birth01.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/swf/tank/death/mutou_death.swf",
+          "zh_CN/tank/body/kakaxi03_body.png",
+          "zh_CN/tank/body/mutou_body.png",
+          "zh_CN/tank/bullet/kakaxi.png",
+          "zh_CN/tank/cannon/kakaxi03_cannon.png"
+        ],
+        "missing": [
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "reason": "source_missing"
+          }
+        ],
+        "presentationRemap": {},
+        "source": {
+          "tankModule": "kakashi_actions",
+          "externalOrdinal": 1095,
+          "skinOrdinal": null,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 2,
+        "assetUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3",
+          "/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/kakaxi_small.png",
+            "url": "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sha256": "0e2f468d8b52c84d149f1f31fde359514e86e701b65a038b64d143d09ec07a93",
+            "bytes": 1402,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+            "url": "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sha256": "9b774b503eafed167ff9c75cc1238a77888d8d865f27988accb919a36f716a85",
+            "bytes": 15299,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_heianqishi2.jpg",
+            "url": "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sha256": "2d1c1900b11231848d157cabd62626190d4fca50762982551da04fcfc804f4cc",
+            "bytes": 841,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_leiqie.jpg",
+            "url": "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sha256": "0f569822a641a505a0f6ac6f4fce8dee718f6c94b9ce6b836ceb4d0c4b4afe1b",
+            "bytes": 9435,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_tishenshu.jpg",
+            "url": "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sha256": "7aa33c98fe2775e5a1771fcb282f8951884508f262d688393c8721c3b09d10ff",
+            "bytes": 9505,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/scene/kongbai.png",
+            "url": "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sourcePath": "www/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sha256": "79509f8121bf5e194dbfdffcc890e3da4d8f2ae0f22d260ec28abc32faf3931d",
+            "bytes": 2814,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sha256": "9e80fc09ad3ce53c79a2ab146e9be4219cf7e3282c15853a47a12fb575bf062b",
+            "bytes": 13135,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi4.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sha256": "5555ae9a17e16a3ef83bda3ebd9c7b5dbfcfbe8581aadda656afbf4e8808fdbf",
+            "bytes": 16060,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sha256": "fcb10b1db1030c21792fab5d0473d6f145d320143381f8e0e2147db622e5d1aa",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/xuanwo1.mp3",
+            "url": "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sha256": "31899092efa0105afd25c317bf8488798d37562e36f428d1ac454149d98fa5fb",
+            "bytes": 12561,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "url": "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sha256": "50976345e7e058fd0e55238cbc05a7effa3f125019d8b0dbce785b4b9afa1bef",
+            "bytes": 33880,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sha256": "8576b667f2a69ea78931aceb1d1e49c75c048b73e2b65552dbd51c37a9954639",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "url": "/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sha256": null,
+            "bytes": null,
+            "status": "source_missing"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_leiqie.swf",
+            "url": "/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sha256": "27d8b914dfc0b2e07ff9accb9cb3275dbe04686ade21e1e453610ec561381b25",
+            "bytes": 71241,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sha256": "cff2733835c5176dfb839c645857ac5aef5fc99e138833c6855cb420c09b75c6",
+            "bytes": 102486,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sha256": "601eddaab124c69e0a684c7dafe5b3217840a8f730d4e5e41d0ad818c6c79094",
+            "bytes": 6119,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/protect_time.swf",
+            "url": "/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sha256": "6702210bc6c0262e89414e2b3b892e0f2fb349f9fdee9d58264fe252d4f8916e",
+            "bytes": 51245,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow.swf",
+            "url": "/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+            "bytes": 1026,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sha256": "38909234b4d5789df3096c617f3f414d6daa047fc3c55156b85916e660cfd08b",
+            "bytes": 366010,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sha256": "832f66afa24dbbc419cce2d36b2bdf4422839b9551c45a5ab088e079f77fbd7d",
+            "bytes": 707259,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sha256": "ab5c5e7ceb87081037d214da8bf4254b92c2239b1637eebd5087540f19158a32",
+            "bytes": 246068,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sha256": "e2ed333cb6fc6aa595dfb8d523665b6ae08637ecef34894a935af4918d2c05ce",
+            "bytes": 109453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sha256": "0efafdcaaff3826e750963909ad2b921832c952ce34fa7cb6f6ad45204e10fd3",
+            "bytes": 251501,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sha256": "cecd060a608d3ee21efc5e77e3776c3b72b08179dce71631423f72ae5b113605",
+            "bytes": 67344,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sha256": "eace551f4fb15cee86ae9eb05f3ac3e01f621ed0beb002f322c4e4a7afc8dd74",
+            "bytes": 6228,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/leiqie.swf",
+            "url": "/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sha256": "33b7356783ec8e32a9ce56cc7ba25668f2e35802547990fb39ff513ae5b88756",
+            "bytes": 246072,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow02.swf",
+            "url": "/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+            "bytes": 33170,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/birth/birth01.swf",
+            "url": "/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sha256": "2f4fb62c0c4a4536654e560ca0ac56782b26ecb7a4bfa3c80d34233fe2f72d7e",
+            "bytes": 27362,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/mutou_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sha256": "5e7e88c96289394276d2285f9ad90739df1a97c82d5a16a5966a2baff5d08401",
+            "bytes": 36491,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/kakaxi03_body.png",
+            "url": "/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+            "sha256": "e429a927fa82a55699589f6f4c4c2fe0639a1b947946096161213ed64917125b",
+            "bytes": 42424,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/mutou_body.png",
+            "url": "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
+            "bytes": 141959,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/kakaxi.png",
+            "url": "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sha256": "d988fa51a32abc89df4b21139ae9115b5d431cbd9f4c09e22c4e848cadaef182",
+            "bytes": 15990,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/kakaxi03_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png",
+            "sha256": "e5ab2c6800e15db412db3f040294e6ed63f53fb1e482a71453dfdb001f6797d9",
+            "bytes": 2745,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 37,
+          "source_missing": 1
+        },
+        "decodedImageBytes": 75326996,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    },
+    {
+      "externalId": "384",
+      "kind": "skin",
+      "manifest": {
+        "tankId": 10000055,
+        "externalId": 384,
+        "kind": "skin",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            330100,
+            330101,
+            330141,
+            330201,
+            330301,
+            330311,
+            330401,
+            330411
+          ],
+          "buff": [
+            50353,
+            305201,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330122,
+            330131,
+            330132,
+            330133,
+            330135,
+            330143,
+            330145,
+            330202,
+            330203,
+            330304,
+            330305,
+            330307,
+            330308,
+            330310,
+            330402,
+            330403,
+            330412
+          ],
+          "effect": [
+            330100,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330121,
+            330122,
+            330131,
+            330132,
+            330133,
+            330134,
+            330135,
+            330141,
+            330142,
+            330143,
+            330144,
+            330145,
+            330146,
+            330161,
+            330201,
+            330202,
+            330203,
+            330301,
+            330302,
+            330303,
+            330304,
+            330305,
+            330306,
+            330309,
+            330310,
+            330311,
+            330312,
+            330313,
+            330401,
+            330402,
+            330411,
+            330412,
+            330413
+          ],
+          "prop": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303
+          ],
+          "scene": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303
+          ],
+          "npc": [
+            20003
+          ],
+          "arms": [
+            9000003
+          ],
+          "mapNpc": [],
+          "appearance": [
+            384,
+            1255
+          ],
+          "exhibit": [
+            559,
+            560,
+            561,
+            563
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/kakaxi_small.png",
+          "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+          "zh_CN/icon/buff/buff_heianqishi2.jpg",
+          "zh_CN/icon/buff/buff_leiqie.jpg",
+          "zh_CN/icon/buff/buff_tishenshu.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/icon/scene/kongbai.png",
+          "zh_CN/sound/bullet/kakaxi2.mp3",
+          "zh_CN/sound/bullet/kakaxi4.mp3",
+          "zh_CN/sound/bullet/routibaozha2.mp3",
+          "zh_CN/sound/bullet/xuanwo1.mp3",
+          "zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/sound/death/routibaozha2.mp3",
+          "zh_CN/sound/tank/hitbody.mp3",
+          "zh_CN/swf/buff/buff_leiqie.swf",
+          "zh_CN/swf/buff/buff_tishenshu.swf",
+          "zh_CN/swf/buff/buff_xielunyan.swf",
+          "zh_CN/swf/buff/protect_time.swf",
+          "zh_CN/swf/buff/slow.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+          "zh_CN/swf/skills/fxstart_tishenshu.swf",
+          "zh_CN/swf/skills/fxstart_xielunyan.swf",
+          "zh_CN/swf/skills/leiqie.swf",
+          "zh_CN/swf/skills/normal_bullet_blow02.swf",
+          "zh_CN/swf/tank/birth/birth01.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/swf/tank/death/mutou_death.swf",
+          "zh_CN/tank/body/kakaxi04_body.png",
+          "zh_CN/tank/body/mutou_body.png",
+          "zh_CN/tank/bullet/kakaxi.png",
+          "zh_CN/tank/cannon/kakaxi04_cannon.png"
+        ],
+        "missing": [
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "reason": "source_missing"
+          }
+        ],
+        "presentationRemap": {},
+        "source": {
+          "tankModule": "kakashi_actions",
+          "externalOrdinal": 1096,
+          "skinOrdinal": null,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 2,
+        "assetUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3",
+          "/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/kakaxi_small.png",
+            "url": "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sha256": "0e2f468d8b52c84d149f1f31fde359514e86e701b65a038b64d143d09ec07a93",
+            "bytes": 1402,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+            "url": "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sha256": "9b774b503eafed167ff9c75cc1238a77888d8d865f27988accb919a36f716a85",
+            "bytes": 15299,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_heianqishi2.jpg",
+            "url": "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sha256": "2d1c1900b11231848d157cabd62626190d4fca50762982551da04fcfc804f4cc",
+            "bytes": 841,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_leiqie.jpg",
+            "url": "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sha256": "0f569822a641a505a0f6ac6f4fce8dee718f6c94b9ce6b836ceb4d0c4b4afe1b",
+            "bytes": 9435,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_tishenshu.jpg",
+            "url": "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sha256": "7aa33c98fe2775e5a1771fcb282f8951884508f262d688393c8721c3b09d10ff",
+            "bytes": 9505,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/scene/kongbai.png",
+            "url": "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sourcePath": "www/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sha256": "79509f8121bf5e194dbfdffcc890e3da4d8f2ae0f22d260ec28abc32faf3931d",
+            "bytes": 2814,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sha256": "9e80fc09ad3ce53c79a2ab146e9be4219cf7e3282c15853a47a12fb575bf062b",
+            "bytes": 13135,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi4.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sha256": "5555ae9a17e16a3ef83bda3ebd9c7b5dbfcfbe8581aadda656afbf4e8808fdbf",
+            "bytes": 16060,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sha256": "fcb10b1db1030c21792fab5d0473d6f145d320143381f8e0e2147db622e5d1aa",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/xuanwo1.mp3",
+            "url": "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sha256": "31899092efa0105afd25c317bf8488798d37562e36f428d1ac454149d98fa5fb",
+            "bytes": 12561,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "url": "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sha256": "50976345e7e058fd0e55238cbc05a7effa3f125019d8b0dbce785b4b9afa1bef",
+            "bytes": 33880,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sha256": "8576b667f2a69ea78931aceb1d1e49c75c048b73e2b65552dbd51c37a9954639",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "url": "/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sha256": null,
+            "bytes": null,
+            "status": "source_missing"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_leiqie.swf",
+            "url": "/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sha256": "27d8b914dfc0b2e07ff9accb9cb3275dbe04686ade21e1e453610ec561381b25",
+            "bytes": 71241,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sha256": "cff2733835c5176dfb839c645857ac5aef5fc99e138833c6855cb420c09b75c6",
+            "bytes": 102486,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sha256": "601eddaab124c69e0a684c7dafe5b3217840a8f730d4e5e41d0ad818c6c79094",
+            "bytes": 6119,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/protect_time.swf",
+            "url": "/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sha256": "6702210bc6c0262e89414e2b3b892e0f2fb349f9fdee9d58264fe252d4f8916e",
+            "bytes": 51245,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow.swf",
+            "url": "/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+            "bytes": 1026,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sha256": "38909234b4d5789df3096c617f3f414d6daa047fc3c55156b85916e660cfd08b",
+            "bytes": 366010,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sha256": "832f66afa24dbbc419cce2d36b2bdf4422839b9551c45a5ab088e079f77fbd7d",
+            "bytes": 707259,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sha256": "ab5c5e7ceb87081037d214da8bf4254b92c2239b1637eebd5087540f19158a32",
+            "bytes": 246068,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sha256": "e2ed333cb6fc6aa595dfb8d523665b6ae08637ecef34894a935af4918d2c05ce",
+            "bytes": 109453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sha256": "0efafdcaaff3826e750963909ad2b921832c952ce34fa7cb6f6ad45204e10fd3",
+            "bytes": 251501,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sha256": "cecd060a608d3ee21efc5e77e3776c3b72b08179dce71631423f72ae5b113605",
+            "bytes": 67344,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sha256": "eace551f4fb15cee86ae9eb05f3ac3e01f621ed0beb002f322c4e4a7afc8dd74",
+            "bytes": 6228,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/leiqie.swf",
+            "url": "/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sha256": "33b7356783ec8e32a9ce56cc7ba25668f2e35802547990fb39ff513ae5b88756",
+            "bytes": 246072,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow02.swf",
+            "url": "/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+            "bytes": 33170,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/birth/birth01.swf",
+            "url": "/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sha256": "2f4fb62c0c4a4536654e560ca0ac56782b26ecb7a4bfa3c80d34233fe2f72d7e",
+            "bytes": 27362,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/mutou_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sha256": "5e7e88c96289394276d2285f9ad90739df1a97c82d5a16a5966a2baff5d08401",
+            "bytes": 36491,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/kakaxi04_body.png",
+            "url": "/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+            "sha256": "76ebd5db395e5b4d8150f14a332c6661b4cf26a9136044026ee385a442bbf49b",
+            "bytes": 52668,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/mutou_body.png",
+            "url": "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
+            "bytes": 141959,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/kakaxi.png",
+            "url": "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sha256": "d988fa51a32abc89df4b21139ae9115b5d431cbd9f4c09e22c4e848cadaef182",
+            "bytes": 15990,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/kakaxi04_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png",
+            "sha256": "7d5ff748de731150d361466399e9a875937c7fd7a5b52169cf8b73da3dcb2aa3",
+            "bytes": 2822,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 37,
+          "source_missing": 1
+        },
+        "decodedImageBytes": 75326996,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    },
+    {
+      "externalId": "385",
+      "kind": "skin",
+      "manifest": {
+        "tankId": 10000055,
+        "externalId": 385,
+        "kind": "skin",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            330100,
+            330101,
+            330141,
+            330201,
+            330301,
+            330311,
+            330401,
+            330411
+          ],
+          "buff": [
+            50353,
+            305201,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330122,
+            330131,
+            330132,
+            330133,
+            330135,
+            330143,
+            330145,
+            330202,
+            330203,
+            330304,
+            330305,
+            330307,
+            330308,
+            330310,
+            330402,
+            330403,
+            330412
+          ],
+          "effect": [
+            330100,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330121,
+            330122,
+            330131,
+            330132,
+            330133,
+            330134,
+            330135,
+            330141,
+            330142,
+            330143,
+            330144,
+            330145,
+            330146,
+            330161,
+            330201,
+            330202,
+            330203,
+            330301,
+            330302,
+            330303,
+            330304,
+            330305,
+            330306,
+            330309,
+            330310,
+            330311,
+            330312,
+            330313,
+            330401,
+            330402,
+            330411,
+            330412,
+            330413
+          ],
+          "prop": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303
+          ],
+          "scene": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303
+          ],
+          "npc": [
+            20003
+          ],
+          "arms": [
+            9000003
+          ],
+          "mapNpc": [],
+          "appearance": [
+            385,
+            1255
+          ],
+          "exhibit": [
+            559,
+            560,
+            561,
+            563
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/kakaxi_small.png",
+          "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+          "zh_CN/icon/buff/buff_heianqishi2.jpg",
+          "zh_CN/icon/buff/buff_leiqie.jpg",
+          "zh_CN/icon/buff/buff_tishenshu.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/icon/scene/kongbai.png",
+          "zh_CN/sound/bullet/kakaxi2.mp3",
+          "zh_CN/sound/bullet/kakaxi4.mp3",
+          "zh_CN/sound/bullet/routibaozha2.mp3",
+          "zh_CN/sound/bullet/xuanwo1.mp3",
+          "zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/sound/death/routibaozha2.mp3",
+          "zh_CN/sound/tank/hitbody.mp3",
+          "zh_CN/swf/buff/buff_leiqie.swf",
+          "zh_CN/swf/buff/buff_tishenshu.swf",
+          "zh_CN/swf/buff/buff_xielunyan.swf",
+          "zh_CN/swf/buff/protect_time.swf",
+          "zh_CN/swf/buff/slow.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+          "zh_CN/swf/skills/fxstart_tishenshu.swf",
+          "zh_CN/swf/skills/fxstart_xielunyan.swf",
+          "zh_CN/swf/skills/leiqie.swf",
+          "zh_CN/swf/skills/normal_bullet_blow02.swf",
+          "zh_CN/swf/tank/birth/birth01.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/swf/tank/death/mutou_death.swf",
+          "zh_CN/tank/body/kakaxi05_body.png",
+          "zh_CN/tank/body/mutou_body.png",
+          "zh_CN/tank/bullet/kakaxi.png",
+          "zh_CN/tank/cannon/kakaxi05_cannon.png"
+        ],
+        "missing": [
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "reason": "source_missing"
+          }
+        ],
+        "presentationRemap": {},
+        "source": {
+          "tankModule": "kakashi_actions",
+          "externalOrdinal": 1097,
+          "skinOrdinal": null,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 2,
+        "assetUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3",
+          "/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/kakaxi_small.png",
+            "url": "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sha256": "0e2f468d8b52c84d149f1f31fde359514e86e701b65a038b64d143d09ec07a93",
+            "bytes": 1402,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+            "url": "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sha256": "9b774b503eafed167ff9c75cc1238a77888d8d865f27988accb919a36f716a85",
+            "bytes": 15299,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_heianqishi2.jpg",
+            "url": "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sha256": "2d1c1900b11231848d157cabd62626190d4fca50762982551da04fcfc804f4cc",
+            "bytes": 841,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_leiqie.jpg",
+            "url": "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sha256": "0f569822a641a505a0f6ac6f4fce8dee718f6c94b9ce6b836ceb4d0c4b4afe1b",
+            "bytes": 9435,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_tishenshu.jpg",
+            "url": "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sha256": "7aa33c98fe2775e5a1771fcb282f8951884508f262d688393c8721c3b09d10ff",
+            "bytes": 9505,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/scene/kongbai.png",
+            "url": "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sourcePath": "www/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sha256": "79509f8121bf5e194dbfdffcc890e3da4d8f2ae0f22d260ec28abc32faf3931d",
+            "bytes": 2814,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sha256": "9e80fc09ad3ce53c79a2ab146e9be4219cf7e3282c15853a47a12fb575bf062b",
+            "bytes": 13135,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi4.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sha256": "5555ae9a17e16a3ef83bda3ebd9c7b5dbfcfbe8581aadda656afbf4e8808fdbf",
+            "bytes": 16060,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sha256": "fcb10b1db1030c21792fab5d0473d6f145d320143381f8e0e2147db622e5d1aa",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/xuanwo1.mp3",
+            "url": "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sha256": "31899092efa0105afd25c317bf8488798d37562e36f428d1ac454149d98fa5fb",
+            "bytes": 12561,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "url": "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sha256": "50976345e7e058fd0e55238cbc05a7effa3f125019d8b0dbce785b4b9afa1bef",
+            "bytes": 33880,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sha256": "8576b667f2a69ea78931aceb1d1e49c75c048b73e2b65552dbd51c37a9954639",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "url": "/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sha256": null,
+            "bytes": null,
+            "status": "source_missing"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_leiqie.swf",
+            "url": "/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sha256": "27d8b914dfc0b2e07ff9accb9cb3275dbe04686ade21e1e453610ec561381b25",
+            "bytes": 71241,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sha256": "cff2733835c5176dfb839c645857ac5aef5fc99e138833c6855cb420c09b75c6",
+            "bytes": 102486,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sha256": "601eddaab124c69e0a684c7dafe5b3217840a8f730d4e5e41d0ad818c6c79094",
+            "bytes": 6119,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/protect_time.swf",
+            "url": "/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sha256": "6702210bc6c0262e89414e2b3b892e0f2fb349f9fdee9d58264fe252d4f8916e",
+            "bytes": 51245,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow.swf",
+            "url": "/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+            "bytes": 1026,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sha256": "38909234b4d5789df3096c617f3f414d6daa047fc3c55156b85916e660cfd08b",
+            "bytes": 366010,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sha256": "832f66afa24dbbc419cce2d36b2bdf4422839b9551c45a5ab088e079f77fbd7d",
+            "bytes": 707259,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sha256": "ab5c5e7ceb87081037d214da8bf4254b92c2239b1637eebd5087540f19158a32",
+            "bytes": 246068,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sha256": "e2ed333cb6fc6aa595dfb8d523665b6ae08637ecef34894a935af4918d2c05ce",
+            "bytes": 109453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sha256": "0efafdcaaff3826e750963909ad2b921832c952ce34fa7cb6f6ad45204e10fd3",
+            "bytes": 251501,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sha256": "cecd060a608d3ee21efc5e77e3776c3b72b08179dce71631423f72ae5b113605",
+            "bytes": 67344,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sha256": "eace551f4fb15cee86ae9eb05f3ac3e01f621ed0beb002f322c4e4a7afc8dd74",
+            "bytes": 6228,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/leiqie.swf",
+            "url": "/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sha256": "33b7356783ec8e32a9ce56cc7ba25668f2e35802547990fb39ff513ae5b88756",
+            "bytes": 246072,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow02.swf",
+            "url": "/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+            "bytes": 33170,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/birth/birth01.swf",
+            "url": "/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sha256": "2f4fb62c0c4a4536654e560ca0ac56782b26ecb7a4bfa3c80d34233fe2f72d7e",
+            "bytes": 27362,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/mutou_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sha256": "5e7e88c96289394276d2285f9ad90739df1a97c82d5a16a5966a2baff5d08401",
+            "bytes": 36491,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/kakaxi05_body.png",
+            "url": "/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+            "sha256": "92c9f5072f6e51a494421ef8e8fa85e4b9f216509318c52269422a17bbf4aa18",
+            "bytes": 59495,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/mutou_body.png",
+            "url": "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
+            "bytes": 141959,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/kakaxi.png",
+            "url": "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sha256": "d988fa51a32abc89df4b21139ae9115b5d431cbd9f4c09e22c4e848cadaef182",
+            "bytes": 15990,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/kakaxi05_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png",
+            "sha256": "db9aa25201fe6e9cb4cdda0cc690944cc797154f5a78fdb1c5de263d03144d53",
+            "bytes": 3031,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 37,
+          "source_missing": 1
+        },
+        "decodedImageBytes": 75326996,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    },
+    {
+      "externalId": "10644",
+      "kind": "skin",
+      "manifest": {
+        "tankId": 10000055,
+        "externalId": 10644,
+        "kind": "skin",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            330100,
+            330101,
+            330141,
+            330201,
+            330301,
+            330311,
+            330401,
+            330411,
+            470100,
+            470101,
+            470141,
+            470201,
+            470301,
+            470311,
+            470401,
+            470411
+          ],
+          "buff": [
+            50353,
+            305201,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330122,
+            330131,
+            330132,
+            330133,
+            330135,
+            330143,
+            330145,
+            330202,
+            330203,
+            330304,
+            330305,
+            330307,
+            330308,
+            330310,
+            330402,
+            330403,
+            330412,
+            470101,
+            470102,
+            470103,
+            470104,
+            470111,
+            470122,
+            470131,
+            470132,
+            470133,
+            470135,
+            470143,
+            470145,
+            470202,
+            470203,
+            470304,
+            470305,
+            470307,
+            470308,
+            470310,
+            470402,
+            470403,
+            470412
+          ],
+          "effect": [
+            330100,
+            330101,
+            330102,
+            330103,
+            330104,
+            330111,
+            330121,
+            330122,
+            330131,
+            330132,
+            330133,
+            330134,
+            330135,
+            330141,
+            330142,
+            330143,
+            330144,
+            330145,
+            330146,
+            330161,
+            330201,
+            330202,
+            330203,
+            330301,
+            330302,
+            330303,
+            330304,
+            330305,
+            330306,
+            330309,
+            330310,
+            330311,
+            330312,
+            330313,
+            330401,
+            330402,
+            330411,
+            330412,
+            330413,
+            470100,
+            470101,
+            470102,
+            470103,
+            470104,
+            470111,
+            470121,
+            470122,
+            470131,
+            470132,
+            470133,
+            470134,
+            470135,
+            470141,
+            470142,
+            470143,
+            470144,
+            470145,
+            470146,
+            470161,
+            470201,
+            470202,
+            470203,
+            470301,
+            470302,
+            470303,
+            470304,
+            470305,
+            470306,
+            470309,
+            470310,
+            470311,
+            470312,
+            470313,
+            470401,
+            470402,
+            470411,
+            470412,
+            470413
+          ],
+          "prop": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303,
+            470142,
+            470144,
+            470151,
+            470301,
+            470302,
+            470303
+          ],
+          "scene": [
+            330142,
+            330144,
+            330151,
+            330301,
+            330302,
+            330303,
+            470142,
+            470144,
+            470151,
+            470301,
+            470302,
+            470303
+          ],
+          "npc": [
+            20003,
+            20013
+          ],
+          "arms": [
+            9000003,
+            9000017
+          ],
+          "mapNpc": [],
+          "appearance": [
+            1255,
+            1272,
+            10644
+          ],
+          "exhibit": [
+            559,
+            560,
+            561,
+            563,
+            58301,
+            58302,
+            58303,
+            58305
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/kakaxi_small.png",
+          "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+          "zh_CN/icon/buff/buff_fuzhirenzhe_k_pf01.jpg",
+          "zh_CN/icon/buff/buff_heianqishi2.jpg",
+          "zh_CN/icon/buff/buff_leiqie.jpg",
+          "zh_CN/icon/buff/buff_leiqie011.jpg",
+          "zh_CN/icon/buff/buff_tishenshu.jpg",
+          "zh_CN/icon/buff/buff_tishenshu011.jpg",
+          "zh_CN/icon/buff/buff_wanhuatong011.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/icon/scene/kongbai.png",
+          "zh_CN/sound/bullet/kakaxi2.mp3",
+          "zh_CN/sound/bullet/kakaxi4.mp3",
+          "zh_CN/sound/bullet/routibaozha2.mp3",
+          "zh_CN/sound/bullet/xuanwo1.mp3",
+          "zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/sound/death/routibaozha2.mp3",
+          "zh_CN/sound/tank/hitbody.mp3",
+          "zh_CN/swf/buff/buff_leiqie.swf",
+          "zh_CN/swf/buff/buff_leiqie011.swf",
+          "zh_CN/swf/buff/buff_tishenshu.swf",
+          "zh_CN/swf/buff/buff_tishenshu011.swf",
+          "zh_CN/swf/buff/buff_xielunyan.swf",
+          "zh_CN/swf/buff/buff_xielunyan011.swf",
+          "zh_CN/swf/buff/protect_time.swf",
+          "zh_CN/swf/buff/slow.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01_pf01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02_pf01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03_pf01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01_pf01.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+          "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02_pf01.swf",
+          "zh_CN/swf/skills/fxstart_tishenshu.swf",
+          "zh_CN/swf/skills/fxstart_tishenshu011.swf",
+          "zh_CN/swf/skills/fxstart_xielunyan.swf",
+          "zh_CN/swf/skills/fxstart_xielunyan011.swf",
+          "zh_CN/swf/skills/leiqie.swf",
+          "zh_CN/swf/skills/leiqie011.swf",
+          "zh_CN/swf/skills/normal_bullet_blow02.swf",
+          "zh_CN/swf/tank/birth/birth01.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/swf/tank/death/mutou_death.swf",
+          "zh_CN/swf/tank/death/mutou_death011.swf",
+          "zh_CN/tank/body/kakaxi12_body.png",
+          "zh_CN/tank/body/mutou_body.png",
+          "zh_CN/tank/body/mutou_body011.png",
+          "zh_CN/tank/bullet/kakaxi.png",
+          "zh_CN/tank/bullet/kakaxi011.png",
+          "zh_CN/tank/cannon/kakaxi12_cannon.png"
+        ],
+        "missing": [
+          {
+            "kind": "effect",
+            "id": 470402,
+            "reason": "template_row_missing",
+            "tableReferences": [
+              {
+                "kind": "effect",
+                "id": 470401,
+                "table": "client_EffectTemplate_table",
+                "ordinal": 7619,
+                "field": "nNextId",
+                "value": 470402
+              }
+            ]
+          },
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "reason": "source_missing"
+          }
+        ],
+        "presentationRemap": {
+          "tank": 10000055,
+          "skill": {
+            "330100": 470100,
+            "330101": 470101,
+            "330141": 470141,
+            "330201": 470201,
+            "330301": 470301,
+            "330311": 470311,
+            "330401": 470401,
+            "330411": 470411
+          },
+          "buff": {
+            "330101": 470101,
+            "330102": 470102,
+            "330103": 470103,
+            "330104": 470104,
+            "330111": 470111,
+            "330122": 470122,
+            "330131": 470131,
+            "330132": 470132,
+            "330133": 470133,
+            "330135": 470135,
+            "330143": 470143,
+            "330145": 470145,
+            "330202": 470202,
+            "330203": 470203,
+            "330304": 470304,
+            "330305": 470305,
+            "330307": 470307,
+            "330308": 470308,
+            "330310": 470310,
+            "330402": 470402,
+            "330403": 470403,
+            "330412": 470412
+          },
+          "scene": {
+            "330151": 470151,
+            "330144": 470144,
+            "330142": 470142,
+            "330301": 470301,
+            "330302": 470302,
+            "330303": 470303
+          },
+          "npc": {
+            "20003": 20013
+          }
+        },
+        "source": {
+          "tankModule": "kakashi_actions",
+          "externalOrdinal": 1338,
+          "skinOrdinal": 152,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 2,
+        "assetUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/html5/assets_m6/14c8267e52e26647a57c_root_0.png",
+          "/html5/assets_m6/21eb4afdcf4508c6090d_root_0.png",
+          "/html5/assets_m6/4372aa747719647fe1ae_root_0.png",
+          "/html5/assets_m6/82824c1d0df7a3bda164_root_0.png",
+          "/html5/assets_m6/876c922bf26fd852f96b_root_0.png",
+          "/html5/assets_m6/a21de502b613b3837c0c_root_0.png",
+          "/html5/assets_m6/ba3756508e99a64e3155_root_0.png",
+          "/html5/assets_m6/c01c2373527e68c33538_root_0.png",
+          "/html5/assets_m6/c094397c89790b3c8665_root_0.png",
+          "/html5/assets_m6/ce499a1386501094e9fa_root_0.png",
+          "/html5/assets_m6/f3863c439b4f61239ff8_root_0.png",
+          "/html5/assets_m6/f8cbe50fa647e17b426b_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+          "/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+          "/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/kakaxi_small.png",
+            "url": "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+            "sha256": "0e2f468d8b52c84d149f1f31fde359514e86e701b65a038b64d143d09ec07a93",
+            "bytes": 1402,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+            "url": "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+            "sha256": "9b774b503eafed167ff9c75cc1238a77888d8d865f27988accb919a36f716a85",
+            "bytes": 15299,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k_pf01.jpg",
+            "url": "/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+            "sha256": "13300afd7ba8cf789aa2727028b9ead68fa7f78f265ca01fc34587cef47e9daa",
+            "bytes": 21808,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_heianqishi2.jpg",
+            "url": "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+            "sha256": "2d1c1900b11231848d157cabd62626190d4fca50762982551da04fcfc804f4cc",
+            "bytes": 841,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_leiqie.jpg",
+            "url": "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+            "sha256": "0f569822a641a505a0f6ac6f4fce8dee718f6c94b9ce6b836ceb4d0c4b4afe1b",
+            "bytes": 9435,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_leiqie011.jpg",
+            "url": "/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+            "sha256": "9818eef3af13bfc236a3b972af7636ee7c1dbcdebf3c77414bd343fca8560b1e",
+            "bytes": 1873,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_tishenshu.jpg",
+            "url": "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+            "sha256": "7aa33c98fe2775e5a1771fcb282f8951884508f262d688393c8721c3b09d10ff",
+            "bytes": 9505,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_tishenshu011.jpg",
+            "url": "/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+            "sha256": "0a3834f76a4eb62856eb5994b63f1bef181f816e1917c80d27b3cc18090983cc",
+            "bytes": 1858,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_wanhuatong011.jpg",
+            "url": "/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+            "sha256": "188fed0bdc08ae669a7e940fe631fe4e7df71db3833dd7f9dc5a8e77ff5e6f53",
+            "bytes": 1459,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/scene/kongbai.png",
+            "url": "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sourcePath": "www/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+            "sha256": "79509f8121bf5e194dbfdffcc890e3da4d8f2ae0f22d260ec28abc32faf3931d",
+            "bytes": 2814,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+            "sha256": "9e80fc09ad3ce53c79a2ab146e9be4219cf7e3282c15853a47a12fb575bf062b",
+            "bytes": 13135,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/kakaxi4.mp3",
+            "url": "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+            "sha256": "5555ae9a17e16a3ef83bda3ebd9c7b5dbfcfbe8581aadda656afbf4e8808fdbf",
+            "bytes": 16060,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+            "sha256": "fcb10b1db1030c21792fab5d0473d6f145d320143381f8e0e2147db622e5d1aa",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/xuanwo1.mp3",
+            "url": "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+            "sha256": "31899092efa0105afd25c317bf8488798d37562e36f428d1ac454149d98fa5fb",
+            "bytes": 12561,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "url": "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+            "sha256": "50976345e7e058fd0e55238cbc05a7effa3f125019d8b0dbce785b4b9afa1bef",
+            "bytes": 33880,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/routibaozha2.mp3",
+            "url": "/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/routibaozha2.mp3",
+            "sha256": "8576b667f2a69ea78931aceb1d1e49c75c048b73e2b65552dbd51c37a9954639",
+            "bytes": 8537,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/tank/hitbody.mp3",
+            "url": "/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/tank/hitbody.mp3",
+            "sha256": null,
+            "bytes": null,
+            "status": "source_missing"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_leiqie.swf",
+            "url": "/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+            "sha256": "27d8b914dfc0b2e07ff9accb9cb3275dbe04686ade21e1e453610ec561381b25",
+            "bytes": 71241,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_leiqie011.swf",
+            "url": "/rez/zh_CN/swf/buff/19e0da12ae68ffb7734113035d49c052.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/19e0da12ae68ffb7734113035d49c052.swf",
+            "sha256": "a21de502b613b3837c0c14bb2c242d5e9e138c87440c793ffe9a5387316bd0d2",
+            "bytes": 136804,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+            "sha256": "cff2733835c5176dfb839c645857ac5aef5fc99e138833c6855cb420c09b75c6",
+            "bytes": 102486,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_tishenshu011.swf",
+            "url": "/rez/zh_CN/swf/buff/bce0c426b284a1c83a9a890a55f0694a.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/bce0c426b284a1c83a9a890a55f0694a.swf",
+            "sha256": "f8cbe50fa647e17b426b9ac3de4ebb2a4348afc42e6ea72650a9dceb5a35dd3f",
+            "bytes": 84898,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+            "sha256": "601eddaab124c69e0a684c7dafe5b3217840a8f730d4e5e41d0ad818c6c79094",
+            "bytes": 6119,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_xielunyan011.swf",
+            "url": "/rez/zh_CN/swf/buff/5e084bab71c6f1e9a708f48876a80d59.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/5e084bab71c6f1e9a708f48876a80d59.swf",
+            "sha256": "14c8267e52e26647a57cb9582186e44bcab861e3bf211d3c987ae23767482b6c",
+            "bytes": 49399,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/protect_time.swf",
+            "url": "/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+            "sha256": "6702210bc6c0262e89414e2b3b892e0f2fb349f9fdee9d58264fe252d4f8916e",
+            "bytes": 51245,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow.swf",
+            "url": "/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+            "sha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+            "bytes": 1026,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+            "sha256": "38909234b4d5789df3096c617f3f414d6daa047fc3c55156b85916e660cfd08b",
+            "bytes": 366010,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01_pf01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/9c592153e783515589ae39826c3eaea5.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/9c592153e783515589ae39826c3eaea5.swf",
+            "sha256": "82824c1d0df7a3bda164fa7a4a66981293fc3d93a6159016f34868bf87280c05",
+            "bytes": 389511,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+            "sha256": "832f66afa24dbbc419cce2d36b2bdf4422839b9551c45a5ab088e079f77fbd7d",
+            "bytes": 707259,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02_pf01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/cd720786e66ef1c0dd15371e40694811.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/cd720786e66ef1c0dd15371e40694811.swf",
+            "sha256": "4372aa747719647fe1aea962b919305a09fae64a7515513f47dbf635284e13ec",
+            "bytes": 713750,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+            "sha256": "ab5c5e7ceb87081037d214da8bf4254b92c2239b1637eebd5087540f19158a32",
+            "bytes": 246068,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03_pf01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/15a3bf06afda13a8d393e46d0e2c4141.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/15a3bf06afda13a8d393e46d0e2c4141.swf",
+            "sha256": "ce499a1386501094e9fad6b17cf448122f7e87827568b3122862f31b4d9a734b",
+            "bytes": 253355,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+            "sha256": "e2ed333cb6fc6aa595dfb8d523665b6ae08637ecef34894a935af4918d2c05ce",
+            "bytes": 109453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01_pf01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/a3b9d60ca99417cd17d09bbbf1db959e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/a3b9d60ca99417cd17d09bbbf1db959e.swf",
+            "sha256": "ba3756508e99a64e31550896c971393fce3086407f37774eb45174527b339232",
+            "bytes": 107598,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+            "sha256": "0efafdcaaff3826e750963909ad2b921832c952ce34fa7cb6f6ad45204e10fd3",
+            "bytes": 251501,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02_pf01.swf",
+            "url": "/rez/zh_CN/swf/sceneItem/6b883e545e850b386b4ddff876fc9718.swf",
+            "sourcePath": "www/rez/zh_CN/swf/sceneItem/6b883e545e850b386b4ddff876fc9718.swf",
+            "sha256": "21eb4afdcf4508c6090d8dd665e5ee94538d147a14947e1f85338ec6bd488e53",
+            "bytes": 255326,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_tishenshu.swf",
+            "url": "/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+            "sha256": "cecd060a608d3ee21efc5e77e3776c3b72b08179dce71631423f72ae5b113605",
+            "bytes": 67344,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_tishenshu011.swf",
+            "url": "/rez/zh_CN/swf/skills/a6283569e0bb832978063f63135916ee.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/a6283569e0bb832978063f63135916ee.swf",
+            "sha256": "f3863c439b4f61239ff8dfdfd40e6e74eb105cd558d7feb47fac452d82c2e36e",
+            "bytes": 67393,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_xielunyan.swf",
+            "url": "/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+            "sha256": "eace551f4fb15cee86ae9eb05f3ac3e01f621ed0beb002f322c4e4a7afc8dd74",
+            "bytes": 6228,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/fxstart_xielunyan011.swf",
+            "url": "/rez/zh_CN/swf/skills/0ce11d0b705c185afe3202dfabf939a0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/0ce11d0b705c185afe3202dfabf939a0.swf",
+            "sha256": "876c922bf26fd852f96b3c185ba04b202a7468e98305f84ec255415a9da1e346",
+            "bytes": 89879,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/leiqie.swf",
+            "url": "/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+            "sha256": "33b7356783ec8e32a9ce56cc7ba25668f2e35802547990fb39ff513ae5b88756",
+            "bytes": 246072,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/leiqie011.swf",
+            "url": "/rez/zh_CN/swf/skills/c6b90a5ab346118592c2db633eb669ae.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c6b90a5ab346118592c2db633eb669ae.swf",
+            "sha256": "c01c2373527e68c335381aff7541583d1daa5d57db31f70a37c2bf0700ecae90",
+            "bytes": 167838,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow02.swf",
+            "url": "/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+            "sha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+            "bytes": 33170,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/birth/birth01.swf",
+            "url": "/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+            "sha256": "2f4fb62c0c4a4536654e560ca0ac56782b26ecb7a4bfa3c80d34233fe2f72d7e",
+            "bytes": 27362,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/mutou_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+            "sha256": "5e7e88c96289394276d2285f9ad90739df1a97c82d5a16a5966a2baff5d08401",
+            "bytes": 36491,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/mutou_death011.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9150a295ce54ed4d7d15e96d2515e9ba.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9150a295ce54ed4d7d15e96d2515e9ba.swf",
+            "sha256": "c094397c89790b3c86654fbfd752dce67663b75af72d770e31c571de7312da26",
+            "bytes": 36558,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/kakaxi12_body.png",
+            "url": "/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+            "sha256": "f6245f39a7bf572519c6e1255dde011ac46e34597de6be7cd071130b8a3407a8",
+            "bytes": 293525,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/mutou_body.png",
+            "url": "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+            "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
+            "bytes": 141959,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/mutou_body011.png",
+            "url": "/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+            "sha256": "cf5df74d5cea11e64e8e897147302abfea21e0cfdbfd415d1e4266e32fe80424",
+            "bytes": 88143,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/kakaxi.png",
+            "url": "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+            "sha256": "d988fa51a32abc89df4b21139ae9115b5d431cbd9f4c09e22c4e848cadaef182",
+            "bytes": 15990,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/kakaxi011.png",
+            "url": "/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+            "sha256": "4594c716fcf9d5c808409b52b7560b0a2880b559b5a2914ecb6f7353d0d897a4",
+            "bytes": 14320,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/kakaxi12_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png",
+            "sha256": "416748b2ce2e37ce7148aadd874fde07ab97d8b5a4bdb3c3571d4ab919dbf4a3",
+            "bytes": 20091,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 55,
+          "source_missing": 1
+        },
+        "decodedImageBytes": 158585108,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+          "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+          "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+          "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+          "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/sound/death/routibaozha2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+          "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+          "/html5/assets_m4/863cf34641756e051898_root_0.png",
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+          "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+          "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+          "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+          "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+          "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+          "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+          "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+          "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+          "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+          "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+          "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+          "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+          "/html5/assets_m6/14c8267e52e26647a57c_root_0.png",
+          "/html5/assets_m6/21eb4afdcf4508c6090d_root_0.png",
+          "/html5/assets_m6/4372aa747719647fe1ae_root_0.png",
+          "/html5/assets_m6/82824c1d0df7a3bda164_root_0.png",
+          "/html5/assets_m6/876c922bf26fd852f96b_root_0.png",
+          "/html5/assets_m6/a21de502b613b3837c0c_root_0.png",
+          "/html5/assets_m6/ba3756508e99a64e3155_root_0.png",
+          "/html5/assets_m6/c01c2373527e68c33538_root_0.png",
+          "/html5/assets_m6/c094397c89790b3c8665_root_0.png",
+          "/html5/assets_m6/ce499a1386501094e9fa_root_0.png",
+          "/html5/assets_m6/f3863c439b4f61239ff8_root_0.png",
+          "/html5/assets_m6/f8cbe50fa647e17b426b_root_0.png",
+          "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+          "/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+          "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+          "/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+          "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+          "/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+          "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+          "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+          "/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+          "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+          "/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+          "/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+          "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+          "/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+          "/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "logical": "zh_CN/avatar/micro/kakaxi_small.png",
+      "sourcePath": "www/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+      "sourceUrl": "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/avatar/micro/kakaxi_small.png",
+      "sha256": "0e2f468d8b52c84d149f1f31fde359514e86e701b65a038b64d143d09ec07a93",
+      "bytes": 1402
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_fuzhirenzhe_k.jpg",
+      "sha256": "9b774b503eafed167ff9c75cc1238a77888d8d865f27988accb919a36f716a85",
+      "bytes": 15299
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_heianqishi2.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_heianqishi2.jpg",
+      "sha256": "2d1c1900b11231848d157cabd62626190d4fca50762982551da04fcfc804f4cc",
+      "bytes": 841
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_leiqie.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_leiqie.jpg",
+      "sha256": "0f569822a641a505a0f6ac6f4fce8dee718f6c94b9ce6b836ceb4d0c4b4afe1b",
+      "bytes": 9435
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_tishenshu.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_tishenshu.jpg",
+      "sha256": "7aa33c98fe2775e5a1771fcb282f8951884508f262d688393c8721c3b09d10ff",
+      "bytes": 9505
+    },
+    {
+      "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+      "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "sourceUrl": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/offline_empty_buff.png",
+      "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+      "bytes": 68
+    },
+    {
+      "logical": "zh_CN/icon/scene/kongbai.png",
+      "sourcePath": "www/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+      "sourceUrl": "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/scene/kongbai.png",
+      "sha256": "79509f8121bf5e194dbfdffcc890e3da4d8f2ae0f22d260ec28abc32faf3931d",
+      "bytes": 2814
+    },
+    {
+      "logical": "zh_CN/sound/bullet/kakaxi2.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/kakaxi2.mp3",
+      "sha256": "9e80fc09ad3ce53c79a2ab146e9be4219cf7e3282c15853a47a12fb575bf062b",
+      "bytes": 13135
+    },
+    {
+      "logical": "zh_CN/sound/bullet/kakaxi4.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/kakaxi4.mp3",
+      "sha256": "5555ae9a17e16a3ef83bda3ebd9c7b5dbfcfbe8581aadda656afbf4e8808fdbf",
+      "bytes": 16060
+    },
+    {
+      "logical": "zh_CN/sound/bullet/routibaozha2.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/routibaozha2.mp3",
+      "sha256": "fcb10b1db1030c21792fab5d0473d6f145d320143381f8e0e2147db622e5d1aa",
+      "bytes": 8537
+    },
+    {
+      "logical": "zh_CN/sound/bullet/xuanwo1.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/xuanwo1.mp3",
+      "sha256": "31899092efa0105afd25c317bf8488798d37562e36f428d1ac454149d98fa5fb",
+      "bytes": 12561
+    },
+    {
+      "logical": "zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "sha256": "50976345e7e058fd0e55238cbc05a7effa3f125019d8b0dbce785b4b9afa1bef",
+      "bytes": 33880
+    },
+    {
+      "logical": "zh_CN/sound/death/deadtank2.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/death/deadtank2.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/death/deadtank2.mp3",
+      "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+      "bytes": 9373
+    },
+    {
+      "logical": "zh_CN/sound/death/routibaozha2.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/death/routibaozha2.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/death/routibaozha2.mp3",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/death/routibaozha2.mp3",
+      "sha256": "8576b667f2a69ea78931aceb1d1e49c75c048b73e2b65552dbd51c37a9954639",
+      "bytes": 8537
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_leiqie.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/8acb6a43895864eb4566e4e806edc0ae.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_leiqie.swf",
+      "sha256": "27d8b914dfc0b2e07ff9accb9cb3275dbe04686ade21e1e453610ec561381b25",
+      "bytes": 71241
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_tishenshu.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/47b1d6ee241bd8f302410bd50df5b62c.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_tishenshu.swf",
+      "sha256": "cff2733835c5176dfb839c645857ac5aef5fc99e138833c6855cb420c09b75c6",
+      "bytes": 102486
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_xielunyan.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/cc0018f59ced1a941e8b634df7020920.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_xielunyan.swf",
+      "sha256": "601eddaab124c69e0a684c7dafe5b3217840a8f730d4e5e41d0ad818c6c79094",
+      "bytes": 6119
+    },
+    {
+      "logical": "zh_CN/swf/buff/protect_time.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/e62cdf756eb8c4237cf592e461573d0b.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/protect_time.swf",
+      "sha256": "6702210bc6c0262e89414e2b3b892e0f2fb349f9fdee9d58264fe252d4f8916e",
+      "bytes": 51245
+    },
+    {
+      "logical": "zh_CN/swf/buff/slow.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/e6a3a7fa0939bba2ae45223db53cbf00.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/slow.swf",
+      "sha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+      "bytes": 1026
+    },
+    {
+      "logical": "zh_CN/swf/buff/slow01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/slow01.swf",
+      "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+      "bytes": 151952
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/6c56949493435cd2e63b9fc257a1c380.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_k01.swf",
+      "sha256": "38909234b4d5789df3096c617f3f414d6daa047fc3c55156b85916e660cfd08b",
+      "bytes": 366010
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/9579132cfa0061549a03039751159612.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_k02.swf",
+      "sha256": "832f66afa24dbbc419cce2d36b2bdf4422839b9551c45a5ab088e079f77fbd7d",
+      "bytes": 707259
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/48ba940bc22382acdba7ab0bff8622b1.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_k03.swf",
+      "sha256": "ab5c5e7ceb87081037d214da8bf4254b92c2239b1637eebd5087540f19158a32",
+      "bytes": 246068
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/856f7df445c93e94a1fd8edda35a3adf.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_r01.swf",
+      "sha256": "e2ed333cb6fc6aa595dfb8d523665b6ae08637ecef34894a935af4918d2c05ce",
+      "bytes": 109453
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/d88a8329a5571032d4a2478de6a7293e.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_r02.swf",
+      "sha256": "0efafdcaaff3826e750963909ad2b921832c952ce34fa7cb6f6ad45204e10fd3",
+      "bytes": 251501
+    },
+    {
+      "logical": "zh_CN/swf/skills/fxstart_tishenshu.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/b68f3b25b5cabe6ae92399190717a45d.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/fxstart_tishenshu.swf",
+      "sha256": "cecd060a608d3ee21efc5e77e3776c3b72b08179dce71631423f72ae5b113605",
+      "bytes": 67344
+    },
+    {
+      "logical": "zh_CN/swf/skills/fxstart_xielunyan.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/42b8a66ff8f3ae6f841099c4bbfc49fc.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/fxstart_xielunyan.swf",
+      "sha256": "eace551f4fb15cee86ae9eb05f3ac3e01f621ed0beb002f322c4e4a7afc8dd74",
+      "bytes": 6228
+    },
+    {
+      "logical": "zh_CN/swf/skills/leiqie.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/f238c9b8dbb33bd7e051516787d0cfed.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/leiqie.swf",
+      "sha256": "33b7356783ec8e32a9ce56cc7ba25668f2e35802547990fb39ff513ae5b88756",
+      "bytes": 246072
+    },
+    {
+      "logical": "zh_CN/swf/skills/normal_bullet_blow02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/d61e09020413621f4c5658ac5a73e256.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/normal_bullet_blow02.swf",
+      "sha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+      "bytes": 33170
+    },
+    {
+      "logical": "zh_CN/swf/tank/birth/birth01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/birth/27ed193c3b8cb22e7791e0baa8c9d5e8.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/birth/birth01.swf",
+      "sha256": "2f4fb62c0c4a4536654e560ca0ac56782b26ecb7a4bfa3c80d34233fe2f72d7e",
+      "bytes": 27362
+    },
+    {
+      "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/blow/tank_blow.swf",
+      "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+      "bytes": 34933
+    },
+    {
+      "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/death/gaoda05_death.swf",
+      "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+      "bytes": 44457
+    },
+    {
+      "logical": "zh_CN/swf/tank/death/mutou_death.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/death/e54255f5dbf53a6258d17ef3cecb8182.swf",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/death/mutou_death.swf",
+      "sha256": "5e7e88c96289394276d2285f9ad90739df1a97c82d5a16a5966a2baff5d08401",
+      "bytes": 36491
+    },
+    {
+      "logical": "zh_CN/tank/body/kakaxi03_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+      "externalIds": [
+        "383"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/kakaxi03_body.png",
+      "sha256": "e429a927fa82a55699589f6f4c4c2fe0639a1b947946096161213ed64917125b",
+      "bytes": 42424
+    },
+    {
+      "logical": "zh_CN/tank/body/mutou_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/mutou_body.png",
+      "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
+      "bytes": 141959
+    },
+    {
+      "logical": "zh_CN/tank/bullet/kakaxi.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+      "externalIds": [
+        "10644",
+        "383",
+        "384",
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/kakaxi.png",
+      "sha256": "d988fa51a32abc89df4b21139ae9115b5d431cbd9f4c09e22c4e848cadaef182",
+      "bytes": 15990
+    },
+    {
+      "logical": "zh_CN/tank/cannon/kakaxi03_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png",
+      "externalIds": [
+        "383"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/kakaxi03_cannon.png",
+      "sha256": "e5ab2c6800e15db412db3f040294e6ed63f53fb1e482a71453dfdb001f6797d9",
+      "bytes": 2745
+    },
+    {
+      "logical": "zh_CN/tank/body/kakaxi04_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+      "externalIds": [
+        "384"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/kakaxi04_body.png",
+      "sha256": "76ebd5db395e5b4d8150f14a332c6661b4cf26a9136044026ee385a442bbf49b",
+      "bytes": 52668
+    },
+    {
+      "logical": "zh_CN/tank/cannon/kakaxi04_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png",
+      "externalIds": [
+        "384"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/kakaxi04_cannon.png",
+      "sha256": "7d5ff748de731150d361466399e9a875937c7fd7a5b52169cf8b73da3dcb2aa3",
+      "bytes": 2822
+    },
+    {
+      "logical": "zh_CN/tank/body/kakaxi05_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+      "externalIds": [
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/kakaxi05_body.png",
+      "sha256": "92c9f5072f6e51a494421ef8e8fa85e4b9f216509318c52269422a17bbf4aa18",
+      "bytes": 59495
+    },
+    {
+      "logical": "zh_CN/tank/cannon/kakaxi05_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png",
+      "externalIds": [
+        "385"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/kakaxi05_cannon.png",
+      "sha256": "db9aa25201fe6e9cb4cdda0cc690944cc797154f5a78fdb1c5de263d03144d53",
+      "bytes": 3031
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_fuzhirenzhe_k_pf01.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_fuzhirenzhe_k_pf01.jpg",
+      "sha256": "13300afd7ba8cf789aa2727028b9ead68fa7f78f265ca01fc34587cef47e9daa",
+      "bytes": 21808
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_leiqie011.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_leiqie011.jpg",
+      "sha256": "9818eef3af13bfc236a3b972af7636ee7c1dbcdebf3c77414bd343fca8560b1e",
+      "bytes": 1873
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_tishenshu011.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_tishenshu011.jpg",
+      "sha256": "0a3834f76a4eb62856eb5994b63f1bef181f816e1917c80d27b3cc18090983cc",
+      "bytes": 1858
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_wanhuatong011.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_wanhuatong011.jpg",
+      "sha256": "188fed0bdc08ae669a7e940fe631fe4e7df71db3833dd7f9dc5a8e77ff5e6f53",
+      "bytes": 1459
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_leiqie011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/19e0da12ae68ffb7734113035d49c052.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/19e0da12ae68ffb7734113035d49c052.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_leiqie011.swf",
+      "sha256": "a21de502b613b3837c0c14bb2c242d5e9e138c87440c793ffe9a5387316bd0d2",
+      "bytes": 136804
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_tishenshu011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/bce0c426b284a1c83a9a890a55f0694a.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/bce0c426b284a1c83a9a890a55f0694a.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_tishenshu011.swf",
+      "sha256": "f8cbe50fa647e17b426b9ac3de4ebb2a4348afc42e6ea72650a9dceb5a35dd3f",
+      "bytes": 84898
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_xielunyan011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/5e084bab71c6f1e9a708f48876a80d59.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/5e084bab71c6f1e9a708f48876a80d59.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_xielunyan011.swf",
+      "sha256": "14c8267e52e26647a57cb9582186e44bcab861e3bf211d3c987ae23767482b6c",
+      "bytes": 49399
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k01_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/9c592153e783515589ae39826c3eaea5.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/9c592153e783515589ae39826c3eaea5.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_k01_pf01.swf",
+      "sha256": "82824c1d0df7a3bda164fa7a4a66981293fc3d93a6159016f34868bf87280c05",
+      "bytes": 389511
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k02_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/cd720786e66ef1c0dd15371e40694811.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/cd720786e66ef1c0dd15371e40694811.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_k02_pf01.swf",
+      "sha256": "4372aa747719647fe1aea962b919305a09fae64a7515513f47dbf635284e13ec",
+      "bytes": 713750
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_k03_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/15a3bf06afda13a8d393e46d0e2c4141.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/15a3bf06afda13a8d393e46d0e2c4141.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_k03_pf01.swf",
+      "sha256": "ce499a1386501094e9fad6b17cf448122f7e87827568b3122862f31b4d9a734b",
+      "bytes": 253355
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r01_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/a3b9d60ca99417cd17d09bbbf1db959e.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/a3b9d60ca99417cd17d09bbbf1db959e.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_r01_pf01.swf",
+      "sha256": "ba3756508e99a64e31550896c971393fce3086407f37774eb45174527b339232",
+      "bytes": 107598
+    },
+    {
+      "logical": "zh_CN/swf/sceneItem/si_fuzhirenzhe_r02_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/sceneItem/6b883e545e850b386b4ddff876fc9718.swf",
+      "sourceUrl": "/rez/zh_CN/swf/sceneItem/6b883e545e850b386b4ddff876fc9718.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/sceneItem/si_fuzhirenzhe_r02_pf01.swf",
+      "sha256": "21eb4afdcf4508c6090d8dd665e5ee94538d147a14947e1f85338ec6bd488e53",
+      "bytes": 255326
+    },
+    {
+      "logical": "zh_CN/swf/skills/fxstart_tishenshu011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/a6283569e0bb832978063f63135916ee.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/a6283569e0bb832978063f63135916ee.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/fxstart_tishenshu011.swf",
+      "sha256": "f3863c439b4f61239ff8dfdfd40e6e74eb105cd558d7feb47fac452d82c2e36e",
+      "bytes": 67393
+    },
+    {
+      "logical": "zh_CN/swf/skills/fxstart_xielunyan011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/0ce11d0b705c185afe3202dfabf939a0.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/0ce11d0b705c185afe3202dfabf939a0.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/fxstart_xielunyan011.swf",
+      "sha256": "876c922bf26fd852f96b3c185ba04b202a7468e98305f84ec255415a9da1e346",
+      "bytes": 89879
+    },
+    {
+      "logical": "zh_CN/swf/skills/leiqie011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/c6b90a5ab346118592c2db633eb669ae.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/c6b90a5ab346118592c2db633eb669ae.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/leiqie011.swf",
+      "sha256": "c01c2373527e68c335381aff7541583d1daa5d57db31f70a37c2bf0700ecae90",
+      "bytes": 167838
+    },
+    {
+      "logical": "zh_CN/swf/tank/death/mutou_death011.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/death/9150a295ce54ed4d7d15e96d2515e9ba.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/death/9150a295ce54ed4d7d15e96d2515e9ba.swf",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/death/mutou_death011.swf",
+      "sha256": "c094397c89790b3c86654fbfd752dce67663b75af72d770e31c571de7312da26",
+      "bytes": 36558
+    },
+    {
+      "logical": "zh_CN/tank/body/kakaxi12_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/kakaxi12_body.png",
+      "sha256": "f6245f39a7bf572519c6e1255dde011ac46e34597de6be7cd071130b8a3407a8",
+      "bytes": 293525
+    },
+    {
+      "logical": "zh_CN/tank/body/mutou_body011.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/mutou_body011.png",
+      "sha256": "cf5df74d5cea11e64e8e897147302abfea21e0cfdbfd415d1e4266e32fe80424",
+      "bytes": 88143
+    },
+    {
+      "logical": "zh_CN/tank/bullet/kakaxi011.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/kakaxi011.png",
+      "sha256": "4594c716fcf9d5c808409b52b7560b0a2880b559b5a2914ecb6f7353d0d897a4",
+      "bytes": 14320
+    },
+    {
+      "logical": "zh_CN/tank/cannon/kakaxi12_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png",
+      "externalIds": [
+        "10644"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/kakaxi12_cannon.png",
+      "sha256": "416748b2ce2e37ce7148aadd874fde07ab97d8b5a4bdb3c3571d4ab919dbf4a3",
+      "bytes": 20091
+    }
+  ],
+  "runtimeFiles": [
+    {
+      "url": "/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/2f4fb62c0c4a4536654e_root_0.png",
+      "sha256": "27bd6a849ee908365ce8c3a389ab2bcf6c8875de68c4c4adee247c6de2f185bc",
+      "bytes": 94342
+    },
+    {
+      "url": "/html5/assets_m4/616537436f486c458a3a_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png",
+      "sha256": "731e1b77f130ba38969aa417ff9d7986f10bc36f3348d9fe1522cca7bdd91ac0",
+      "bytes": 123067
+    },
+    {
+      "url": "/html5/assets_m4/863cf34641756e051898_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/863cf34641756e051898_root_0.png",
+      "sha256": "f34a82f538d94f8ea81773917280837690b83842f29759161b2118c035ac9dee",
+      "bytes": 19719
+    },
+    {
+      "url": "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+      "sha256": "bcbcf367ebd1197884bc718e36e5b4c79b78530753b6e8102a9488bed8c8d81f",
+      "bytes": 104822
+    },
+    {
+      "url": "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+      "sha256": "2957404d0411a46377bfee14b4a166718631821a59a709a481c3d00036edb3c1",
+      "bytes": 119491
+    },
+    {
+      "url": "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+      "sha256": "e09173461efc1568cf80c5a67a19f11f73eb5590f38419f768a968d3a248c163",
+      "bytes": 535510
+    },
+    {
+      "url": "/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/0efafdcaaff3826e7509_root_0.png",
+      "sha256": "1edac95dbb4fe0ea1145490db382d1cc59cee8d56fb78b5ca65b36d6500dfb55",
+      "bytes": 758621
+    },
+    {
+      "url": "/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/27d8b914dfc0b2e07ff9_root_0.png",
+      "sha256": "7c9bb5e8e05c71be1967723cb8f495fb42467ced33d663ed369abbbad1fda8be",
+      "bytes": 328665
+    },
+    {
+      "url": "/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/33b7356783ec8e32a9ce_root_0.png",
+      "sha256": "a986d25a3ea9f3d663df91e23769b734b57634ef4179e3464bd0d0bc72762d51",
+      "bytes": 1228146
+    },
+    {
+      "url": "/html5/assets_m5/38909234b4d5789df309_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/38909234b4d5789df309_root_0.png",
+      "sha256": "9be5a71fe155921fd98508fc2ad836553f37ee60d4dabac7d1f5b8078a5b501a",
+      "bytes": 1327576
+    },
+    {
+      "url": "/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/5e7e88c96289394276d2_root_0.png",
+      "sha256": "c2c2468f9121f62309f5440cabb87842537419a1aea576461e11ea34f2f58738",
+      "bytes": 75080
+    },
+    {
+      "url": "/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/601eddaab124c69e0a68_root_0.png",
+      "sha256": "6c07fa9a23affd9059fe581e9a70029f35bdda39c0fae9993476f212107baf64",
+      "bytes": 24272
+    },
+    {
+      "url": "/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/6702210bc6c0262e8941_root_0.png",
+      "sha256": "b4146359c6cfc0edcd65bdc8635593b3b403482f14f38e3e9f05002bf115cf22",
+      "bytes": 75167
+    },
+    {
+      "url": "/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/832f66afa24dbbc419cc_root_0.png",
+      "sha256": "ffdb9130a87069f2e32f05c8975b0d96c49de3e7ccdce70c7e59a130169120fc",
+      "bytes": 2670611
+    },
+    {
+      "url": "/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/ab5c5e7ceb87081037d2_root_0.png",
+      "sha256": "078c3b69aa76c51ca56f13c26e4d1f14abfd306bda6635f9efcd6eda4f20fa75",
+      "bytes": 983528
+    },
+    {
+      "url": "/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/cecd060a608d3ee21efc_root_0.png",
+      "sha256": "843a3eb9f03e80a684b1dc05a1cdcacbbb9f0a5f042f8ebab4a4aabf82f80c1f",
+      "bytes": 137713
+    },
+    {
+      "url": "/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/cff2733835c5176dfb83_root_0.png",
+      "sha256": "4eb806d23586c4de6584b98596e99fa82e1591d1b7a1dd7e97495b9ee26806f0",
+      "bytes": 364501
+    },
+    {
+      "url": "/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/e2ed333cb6fc6aa595df_root_0.png",
+      "sha256": "d1d7877034d1daf374f2476355555e551631bc3ff3d0213d42af57a9479428b0",
+      "bytes": 363796
+    },
+    {
+      "url": "/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+      "sha256": "38961510336d64906128184cb99d55030aa629e7fba72c72a962ad857c861124",
+      "bytes": 65715
+    },
+    {
+      "url": "/html5/assets_m6/14c8267e52e26647a57c_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/14c8267e52e26647a57c_root_0.png",
+      "sha256": "b0a3cde1f51d8f46924b1b82c97567ce8d50c2001327ccf283cb45c237e5b540",
+      "bytes": 137110
+    },
+    {
+      "url": "/html5/assets_m6/21eb4afdcf4508c6090d_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/21eb4afdcf4508c6090d_root_0.png",
+      "sha256": "6756ecec715a7d8a1c4ced3c6022ba967cc826b77aa0e4d87fefc5b3de01adf0",
+      "bytes": 795428
+    },
+    {
+      "url": "/html5/assets_m6/4372aa747719647fe1ae_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/4372aa747719647fe1ae_root_0.png",
+      "sha256": "3d64a633ebffd1260720009b5e2a921f241197424c8fbf5b9d0bc58160bee65b",
+      "bytes": 2648081
+    },
+    {
+      "url": "/html5/assets_m6/82824c1d0df7a3bda164_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/82824c1d0df7a3bda164_root_0.png",
+      "sha256": "fbf312aa3efc7ce78ac7ca1d92508a3cccb1d6297f76a93399ef555a41cd1397",
+      "bytes": 1407214
+    },
+    {
+      "url": "/html5/assets_m6/876c922bf26fd852f96b_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/876c922bf26fd852f96b_root_0.png",
+      "sha256": "b0f19c2de1553ff799b23ac4f2f146dbc88ad49eff9426eb03982c0ac690ad42",
+      "bytes": 327014
+    },
+    {
+      "url": "/html5/assets_m6/a21de502b613b3837c0c_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/a21de502b613b3837c0c_root_0.png",
+      "sha256": "1a0f4c3329219f6714d1cac9144e0c63c38c7cc8be8834c6196f33e20920f4aa",
+      "bytes": 494617
+    },
+    {
+      "url": "/html5/assets_m6/ba3756508e99a64e3155_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/ba3756508e99a64e3155_root_0.png",
+      "sha256": "f5ff1b5ee95bdd74a7e36aa8ba70f4cd8c1c603727c56f645a0751e593d70202",
+      "bytes": 301165
+    },
+    {
+      "url": "/html5/assets_m6/c01c2373527e68c33538_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/c01c2373527e68c33538_root_0.png",
+      "sha256": "6549434856c2ca6d770ec3c0b117c2f6711aab38e8b74eeb911ee9a4d0b3efa3",
+      "bytes": 693864
+    },
+    {
+      "url": "/html5/assets_m6/c094397c89790b3c8665_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/c094397c89790b3c8665_root_0.png",
+      "sha256": "ecd5808efefd867ab483a10e87d29421d1803a83acf108c8449f066028bd5216",
+      "bytes": 70165
+    },
+    {
+      "url": "/html5/assets_m6/ce499a1386501094e9fa_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/ce499a1386501094e9fa_root_0.png",
+      "sha256": "6ca5cbeef3e672306e9a3d22f278bdbfe81edf4eddd009d291cf74cee2f48bcd",
+      "bytes": 1000886
+    },
+    {
+      "url": "/html5/assets_m6/f3863c439b4f61239ff8_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/f3863c439b4f61239ff8_root_0.png",
+      "sha256": "843a3eb9f03e80a684b1dc05a1cdcacbbb9f0a5f042f8ebab4a4aabf82f80c1f",
+      "bytes": 137713
+    },
+    {
+      "url": "/html5/assets_m6/f8cbe50fa647e17b426b_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/f8cbe50fa647e17b426b_root_0.png",
+      "sha256": "e92368b2a5553ba318491ed7a71fd764ab606fe0a91d684bd53a489f12c63ab8",
+      "bytes": 239061
+    },
+    {
+      "url": "/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+      "packagePath": "assets/runtime/rez/zh_CN/avatar/micro/a1598edbe702d23a003abf1d67f5fe58.png",
+      "sha256": "0e2f468d8b52c84d149f1f31fde359514e86e701b65a038b64d143d09ec07a93",
+      "bytes": 1402
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/021e7c3c2a94ec4ae0ffda3c46a810a3.jpg",
+      "sha256": "0a3834f76a4eb62856eb5994b63f1bef181f816e1917c80d27b3cc18090983cc",
+      "bytes": 1858
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/134b93d95599b79c58edc37bd6664aeb.jpg",
+      "sha256": "0f569822a641a505a0f6ac6f4fce8dee718f6c94b9ce6b836ceb4d0c4b4afe1b",
+      "bytes": 9435
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/1d6674fbbe1d3e6991539dc5ce268dd3.jpg",
+      "sha256": "9818eef3af13bfc236a3b972af7636ee7c1dbcdebf3c77414bd343fca8560b1e",
+      "bytes": 1873
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/2678019785b37e5df03531cc0ab8682d.jpg",
+      "sha256": "7aa33c98fe2775e5a1771fcb282f8951884508f262d688393c8721c3b09d10ff",
+      "bytes": 9505
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/437b57933623f2a33e665259b7704b00.jpg",
+      "sha256": "188fed0bdc08ae669a7e940fe631fe4e7df71db3833dd7f9dc5a8e77ff5e6f53",
+      "bytes": 1459
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/a30005dff62c5523bb30f04fd2879b96.jpg",
+      "sha256": "2d1c1900b11231848d157cabd62626190d4fca50762982551da04fcfc804f4cc",
+      "bytes": 841
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/cf80053e0ed5589636b3b94243e7981a.jpg",
+      "sha256": "9b774b503eafed167ff9c75cc1238a77888d8d865f27988accb919a36f716a85",
+      "bytes": 15299
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/f18bc8a5d8b544c6252dd14220474426.jpg",
+      "sha256": "13300afd7ba8cf789aa2727028b9ead68fa7f78f265ca01fc34587cef47e9daa",
+      "bytes": 21808
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+      "bytes": 68
+    },
+    {
+      "url": "/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/scene/2d2290e590ea2259dbb0f001ab6ee2d1.png",
+      "sha256": "79509f8121bf5e194dbfdffcc890e3da4d8f2ae0f22d260ec28abc32faf3931d",
+      "bytes": 2814
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/kakaxi2.mp3",
+      "sha256": "9e80fc09ad3ce53c79a2ab146e9be4219cf7e3282c15853a47a12fb575bf062b",
+      "bytes": 13135
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/kakaxi4.mp3",
+      "sha256": "5555ae9a17e16a3ef83bda3ebd9c7b5dbfcfbe8581aadda656afbf4e8808fdbf",
+      "bytes": 16060
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/routibaozha2.mp3",
+      "sha256": "fcb10b1db1030c21792fab5d0473d6f145d320143381f8e0e2147db622e5d1aa",
+      "bytes": 8537
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/xuanwo1.mp3",
+      "sha256": "31899092efa0105afd25c317bf8488798d37562e36f428d1ac454149d98fa5fb",
+      "bytes": 12561
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/zhuge_e_03.mp3",
+      "sha256": "50976345e7e058fd0e55238cbc05a7effa3f125019d8b0dbce785b4b9afa1bef",
+      "bytes": 33880
+    },
+    {
+      "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/death/deadtank2.mp3",
+      "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+      "bytes": 9373
+    },
+    {
+      "url": "/rez/zh_CN/sound/death/routibaozha2.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/death/routibaozha2.mp3",
+      "sha256": "8576b667f2a69ea78931aceb1d1e49c75c048b73e2b65552dbd51c37a9954639",
+      "bytes": 8537
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/1ae47677f44d2029b853dfdf87f72862.png",
+      "sha256": "76ebd5db395e5b4d8150f14a332c6661b4cf26a9136044026ee385a442bbf49b",
+      "bytes": 52668
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/2f28bc47ef0be74ee995cadce07af84e.png",
+      "sha256": "e429a927fa82a55699589f6f4c4c2fe0639a1b947946096161213ed64917125b",
+      "bytes": 42424
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/7017a8964a70ede801fa06cd66f02fa0.png",
+      "sha256": "92c9f5072f6e51a494421ef8e8fa85e4b9f216509318c52269422a17bbf4aa18",
+      "bytes": 59495
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+      "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
+      "bytes": 141959
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/a1dcc1853e7a49ecde1563c240fba6f7.png",
+      "sha256": "f6245f39a7bf572519c6e1255dde011ac46e34597de6be7cd071130b8a3407a8",
+      "bytes": 293525
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/e0e5886110e5eebf7bd5434918045662.png",
+      "sha256": "cf5df74d5cea11e64e8e897147302abfea21e0cfdbfd415d1e4266e32fe80424",
+      "bytes": 88143
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
+      "sha256": "d988fa51a32abc89df4b21139ae9115b5d431cbd9f4c09e22c4e848cadaef182",
+      "bytes": 15990
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/c99264a10eb7dd0e8cce8c7e93659505.png",
+      "sha256": "4594c716fcf9d5c808409b52b7560b0a2880b559b5a2914ecb6f7353d0d897a4",
+      "bytes": 14320
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/57ff09ef109d97a4aa8596a9f7f26131.png",
+      "sha256": "e5ab2c6800e15db412db3f040294e6ed63f53fb1e482a71453dfdb001f6797d9",
+      "bytes": 2745
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/641c05558cd1b50506f881dcd0549b95.png",
+      "sha256": "416748b2ce2e37ce7148aadd874fde07ab97d8b5a4bdb3c3571d4ab919dbf4a3",
+      "bytes": 20091
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/9fa03600cd8b045156220e51956fc34a.png",
+      "sha256": "7d5ff748de731150d361466399e9a875937c7fd7a5b52169cf8b73da3dcb2aa3",
+      "bytes": 2822
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/a87225190b300c828616228abbf33227.png",
+      "sha256": "db9aa25201fe6e9cb4cdda0cc690944cc797154f5a78fdb1c5de263d03144d53",
+      "bytes": 3031
+    }
+  ],
+  "dependencyIssues": [
+    {
+      "externalId": "383",
+      "kind": "catalog_missing",
+      "detail": {
+        "logical": "zh_CN/sound/tank/hitbody.mp3",
+        "reason": "source_missing"
+      }
+    },
+    {
+      "externalId": "384",
+      "kind": "catalog_missing",
+      "detail": {
+        "logical": "zh_CN/sound/tank/hitbody.mp3",
+        "reason": "source_missing"
+      }
+    },
+    {
+      "externalId": "385",
+      "kind": "catalog_missing",
+      "detail": {
+        "logical": "zh_CN/sound/tank/hitbody.mp3",
+        "reason": "source_missing"
+      }
+    },
+    {
+      "externalId": "10644",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "effect",
+        "id": 470402,
+        "reason": "template_row_missing",
+        "tableReferences": [
+          {
+            "kind": "effect",
+            "id": 470401,
+            "table": "client_EffectTemplate_table",
+            "ordinal": 7619,
+            "field": "nNextId",
+            "value": 470402
+          }
+        ]
+      }
+    },
+    {
+      "externalId": "10644",
+      "kind": "catalog_missing",
+      "detail": {
+        "logical": "zh_CN/sound/tank/hitbody.mp3",
+        "reason": "source_missing"
+      }
+    },
+    {
+      "kind": "source_file_missing",
+      "logical": "zh_CN/sound/tank/hitbody.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/tank/hitbody.mp3",
+      "url": "/rez/zh_CN/sound/tank/hitbody.mp3"
+    }
+  ],
+  "completeAgainstCatalog": false
+}
