@@ -576,6 +576,64 @@ export class GameRenderer {
         ctx.arc(0, 0, z.radius * 0.68, time * 2, time * 2 + Math.PI * 1.4);
         ctx.stroke();
         ctx.restore();
+      } else if (z.kind === 'sasukeSusanooRing') {
+        const fade = Math.max(0, z.life / Math.max(0.001, z.maxLife));
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.globalAlpha = fade;
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (z.kind === 'sasukeIndraCue' && !z.detonated) {
+        const prog = 1 - Math.max(0, z.delay / 0.45);
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.fillStyle = 'rgba(147, 51, 234, 0.16)';
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([12, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius, -time * 2.8, -time * 2.8 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(192, 132, 252, 0.25)';
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius * prog, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (z.kind === 'sasukeIndraCue' && z.detonated) {
+        const detProg = 1 - Math.max(0, z.life / Math.max(0.001, z.maxLife));
+        const fade = Math.max(0, 1 - detProg);
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.globalAlpha = fade;
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 4 * fade + 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, z.radius * (0.7 + detProg * 0.55), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (z.kind === 'sasukeDecoy') {
+        const ratio = Math.max(0, Math.min(1, z.life / Math.max(0.001, z.maxLife)));
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 2, 24, 0, Math.PI * 2);
+        ctx.stroke();
+        const barW = 46;
+        ctx.fillStyle = 'rgba(8, 12, 20, 0.86)';
+        ctx.fillRect(-barW * 0.5 - 1, -46, barW + 2, 7);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(-barW * 0.5, -45, barW * ratio, 5);
+        ctx.restore();
       }
     }
   }
@@ -877,7 +935,11 @@ export class GameRenderer {
     // Status ground rings for tank skills
     if (player.shield > 0) {
       ctx.strokeStyle =
-        player.shieldSource === 'pandaQ' ? 'rgba(56, 189, 248, 0.85)' : 'rgba(226, 232, 240, 0.88)';
+        player.shieldSource === 'pandaQ'
+          ? 'rgba(56, 189, 248, 0.85)'
+          : player.shieldSource === 'luffyR'
+            ? 'rgba(239, 68, 68, 0.88)'
+            : 'rgba(226, 232, 240, 0.88)';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.arc(0, 2, player.radius + 7, 0, Math.PI * 2);
@@ -951,6 +1013,45 @@ export class GameRenderer {
       ctx.arc(0, 2, player.radius + 10, 0, Math.PI * 2);
       ctx.stroke();
     }
+    if (player.luffyChannelTimer > 0) {
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 9, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (player.sasukeSusanooTimer > 0 || player.sasukeCounterStanceTimer > 0) {
+      ctx.strokeStyle = player.sasukeSusanooTimer > 0 ? '#a855f7' : '#818cf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 10, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (player.sasukeCounterMarkTimer > 0 || player.sasukeEMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(192, 132, 252, 0.95)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 12, -time * 4, -time * 4 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (player.amaterasuTimer > 0) {
+      ctx.strokeStyle = 'rgba(147, 51, 234, 0.92)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 2, player.radius + 7, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (player.sasukeWardCount > 0) {
+      for (let s = 0; s < player.sasukeWardCount; s++) {
+        const a = time * 4.5 + (s * Math.PI * 2) / Math.max(3, player.sasukeWardCount);
+        ctx.fillStyle = '#c084fc';
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * (player.radius + 10), Math.sin(a) * (player.radius + 10), 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     if (player.rootTimer > 0) {
       ctx.strokeStyle = 'rgba(34, 211, 238, 0.92)';
@@ -995,8 +1096,9 @@ export class GameRenderer {
     };
 
     drawHumanoidHero(ctx, player, time, (url) => this.tankAssets.getImage(url));
-    if (player.kakashiStealthTimer > 0) {
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+    if (player.kakashiStealthTimer > 0 || player.sasukeStealthTimer > 0) {
+      ctx.strokeStyle =
+        player.sasukeStealthTimer > 0 ? 'rgba(168, 85, 247, 0.78)' : 'rgba(56, 189, 248, 0.78)';
       ctx.lineWidth = 2;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -1073,6 +1175,22 @@ export class GameRenderer {
       ctx.arc(0, 2, enemy.radius + 11, -time * 4, -time * 4 + Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
+    }
+    if (enemy.sasukeEMarkTimer > 0) {
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.95)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 2, enemy.radius + 9, time * 3.8, time * 3.8 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (enemy.amaterasuTimer > 0) {
+      ctx.strokeStyle = 'rgba(147, 51, 234, 0.95)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 2, enemy.radius + 6, 0, Math.PI * 2);
+      ctx.stroke();
     }
 
     ctx.fillStyle = 'rgba(4, 7, 12, 0.52)';

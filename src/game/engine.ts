@@ -12,21 +12,27 @@ import { SoundFX } from './audio';
 import { GameRenderer } from './renderer';
 import { SpatialCircleGrid, type WorldBounds2D } from './collision3d';
 import {
+  activateSasukeCounter,
   advanceSpriteEffectLifetime,
+  applyAmaterasuIgnite,
   applyChestReward,
   applyDoraemonMark,
+  applyLuffyPhysicalMitigation,
   applyNarutoBasicHitPassive,
   applyNarutoCloneStack,
   applyPlayerDamageWithShield,
   applyThorMarkToEnemy,
   applyThorMarkToTarget,
+  breakSasukeStealthToWards,
   buildWorldData,
   clamp,
   computeApocMissileDamage,
   computeBlinkDestination,
+  computeLuffyPushCollisionDamage,
   computeMeleeDamage,
   computeNarutoEnhancedShotDamage,
   computeObstacleSafeDestination,
+  consumeSasukeWard,
   createInitialChests,
   createInitialPlayer,
   createPvpBot,
@@ -38,8 +44,10 @@ import {
   getKakashiSkillMultiplier,
   getNarutoBasicComboSpec,
   getPlayerPower,
-  getRpgSkillCost,
+  getRpgEffectiveSkillCost,
+  getSasukeBasicComboSpec,
   grantKakashiMasteryStack,
+  grantSasukeWards,
   isPointInCone,
   isPointInStrip,
   isTargetInMeleeArc,
@@ -54,6 +62,7 @@ import {
   triggerDoraemonDamageSpeedBoost,
   triggerDoraemonFlightPassive,
   triggerZoroOniMarkHit,
+  tryTriggerLuffyLastStandPassive,
   WORLD_HEIGHT,
   WORLD_WIDTH,
 } from './rules';
@@ -137,6 +146,15 @@ export interface ActorSnapshot {
   auraActive: boolean;
   doraemonFlightActive: boolean;
   doraemonPortalActive: boolean;
+  luffyChanneling: boolean;
+  sasukeSusanooActive: boolean;
+  sasukeStealthActive: boolean;
+  sasukeCounterStanceActive: boolean;
+  sasukeWards: number;
+  sasukeCounterTargetId: number;
+  sasukeCounterMarkTimer: number;
+  sasukeEMarkTimer: number;
+  amaterasuTimer: number;
   squashX: number;
   squashY: number;
   swordLevel: number;
@@ -166,6 +184,8 @@ export interface EnemySnapshot {
   stunTimer: number;
   rootTimer: number;
   silenceTimer: number;
+  amaterasuTimer: number;
+  sasukeEMarkTimer: number;
 }
 
 export interface ProjectileSnapshot {
@@ -236,6 +256,7 @@ export interface ZoneSnapshot {
   kind: ZoneEffect['kind'];
   x: number;
   y: number;
+  facingAngle?: number;
   radius: number;
   delay: number;
   life: number;
@@ -428,6 +449,15 @@ export class GameEngine {
     auraActive: false,
     doraemonFlightActive: false,
     doraemonPortalActive: false,
+    luffyChanneling: false,
+    sasukeSusanooActive: false,
+    sasukeStealthActive: false,
+    sasukeCounterStanceActive: false,
+    sasukeWards: 0,
+    sasukeCounterTargetId: 0,
+    sasukeCounterMarkTimer: 0,
+    sasukeEMarkTimer: 0,
+    amaterasuTimer: 0,
     squashX: 1,
     squashY: 1,
     swordLevel: 1,
@@ -465,6 +495,15 @@ export class GameEngine {
     auraActive: false,
     doraemonFlightActive: false,
     doraemonPortalActive: false,
+    luffyChanneling: false,
+    sasukeSusanooActive: false,
+    sasukeStealthActive: false,
+    sasukeCounterStanceActive: false,
+    sasukeWards: 0,
+    sasukeCounterTargetId: 0,
+    sasukeCounterMarkTimer: 0,
+    sasukeEMarkTimer: 0,
+    amaterasuTimer: 0,
     squashX: 1,
     squashY: 1,
     swordLevel: 1,
@@ -1293,6 +1332,81 @@ export class GameEngine {
         }
       }
     }
+    if (p.heroId === 'luffy') {
+      if (p.luffyPassiveCd > 0) p.luffyPassiveCd = Math.max(0, p.luffyPassiveCd - dt);
+      if (p.luffyChannelTimer > 0) {
+        if (p.stunTimer > 0 || p.silenceTimer > 0 || p.hp <= 0) {
+          p.luffyChannelTimer = 0;
+          this.delayedEvents = this.delayedEvents.filter(
+            (ev) => !(ev.kind === 'luffyGatlingWave' && (ev.owner ?? 'player') === owner)
+          );
+        } else {
+          p.luffyChannelTimer = Math.max(0, p.luffyChannelTimer - dt);
+        }
+      }
+    }
+    if (p.sasukeEMarkTimer > 0) {
+      p.sasukeEMarkTimer = Math.max(0, p.sasukeEMarkTimer - dt);
+    }
+    if (p.amaterasuTimer > 0 && p.hp > 0) {
+      p.amaterasuTimer = Math.max(0, p.amaterasuTimer - dt);
+      p.amaterasuChainEnd = Math.max(0, p.amaterasuChainEnd - dt);
+      p.amaterasuTickTimer -= dt;
+      if (p.amaterasuTickTimer <= 0) {
+        p.amaterasuTickTimer += 1.0;
+        const burnDmg = Math.max(1, Math.round(p.amaterasuPower * 0.75));
+        const opp = this.getOpponentFighter(p);
+        this.damageFighter(p, opp, burnDmg, p.x, p.y, {
+          knockback: 0,
+          isSkill: true,
+          isPeriodic: true,
+          suppressHitVfx: true,
+        });
+        this.spawnBurst(p.x, p.y, 7, '#9333ea', 30, 120, 2.6, true);
+        this.spawnFloatingText(p.x, p.y - 30, 'THIÊN CHIẾU', '#c084fc', 0.88);
+      }
+    }
+    if (p.heroId === 'sasuke') {
+      if (p.hp > 0) {
+        p.sasukeEnergyTimer -= dt;
+        if (p.sasukeEnergyTimer <= 0) {
+          p.sasukeEnergyTimer += 1.0;
+          p.mana = Math.min(p.maxMana, p.mana + 2);
+        }
+      }
+      if (p.sasukeSusanooTimer > 0) {
+        p.sasukeSusanooTimer = Math.max(0, p.sasukeSusanooTimer - dt);
+      }
+      if (p.sasukeIndraReadyTimer > 0) {
+        p.sasukeIndraReadyTimer = Math.max(0, p.sasukeIndraReadyTimer - dt);
+        if (p.sasukeIndraReadyTimer === 0) {
+          p.eCd = p.eMaxCd;
+        }
+      }
+      if (p.sasukeCounterStanceTimer > 0) {
+        p.sasukeCounterStanceTimer = Math.max(0, p.sasukeCounterStanceTimer - dt);
+      }
+      if (p.sasukeCounterMarkTimer > 0) {
+        p.sasukeCounterMarkTimer = Math.max(0, p.sasukeCounterMarkTimer - dt);
+        if (p.sasukeCounterMarkTimer === 0) {
+          p.sasukeCounterTargetId = 0;
+        }
+      }
+      if (p.sasukeStealthTimer > 0) {
+        p.sasukeStealthTimer = Math.max(0, p.sasukeStealthTimer - dt);
+        if (p.sasukeStealthTimer === 0 && p.hp > 0) {
+          grantSasukeWards(p, 3, 3.0);
+          this.spawnBurst(p.x, p.y, 14, '#a855f7', 50, 180, 3.0, true);
+          this.spawnFloatingText(p.x, p.y - 34, '3 BÙA TẢ LUÂN NHÃN!', '#c084fc', 1.02);
+        }
+      }
+      if (p.sasukeWardTimer > 0) {
+        p.sasukeWardTimer = Math.max(0, p.sasukeWardTimer - dt);
+        if (p.sasukeWardTimer === 0) {
+          p.sasukeWardCount = 0;
+        }
+      }
+    }
 
     if (p.qCd > 0) p.qCd = Math.max(0, p.qCd - dt);
     if (p.eCd > 0) p.eCd = Math.max(0, p.eCd - dt);
@@ -1310,7 +1424,7 @@ export class GameEngine {
     }
     if (p.shieldTimer > 0) {
       p.shieldTimer = Math.max(0, p.shieldTimer - dt);
-      if (p.shieldTimer === 0 && p.shieldSource === 'pandaQ') {
+      if (p.shieldTimer === 0 && (p.shieldSource === 'pandaQ' || p.shieldSource === 'luffyR')) {
         p.shield = 0;
         p.shieldSource = undefined;
       }
@@ -1445,6 +1559,8 @@ export class GameEngine {
             this.fireApocBasicBullet(actor, ang, ev.power);
           } else if (ev.kind === 'kakashiThunder') {
             this.triggerKakashiThunderStrike(actor, ev.dirX, ev.dirY, ev.power);
+          } else if (ev.kind === 'luffyGatlingWave' && actor.silenceTimer <= 0) {
+            this.fireLuffyGatlingWave(actor, ev.dirX, ev.dirY, ev.power);
           }
         }
       } else {
@@ -1452,6 +1568,61 @@ export class GameEngine {
       }
     }
     this.delayedEvents = keep;
+  }
+
+  private fireLuffyGatlingWave(actor: Player, dirX: number, dirY: number, power: number): void {
+    const owner = this.getActorOwnerKey(actor);
+    const ang = Math.atan2(dirY, dirX);
+    const aimX = actor.x + dirX * 360;
+    const aimY = actor.y + dirY * 360;
+    const dmg = Math.max(1, Math.round(power * 0.91));
+    actor.facingAngle = ang;
+    actor.attackTimer = 0.2;
+    this.spawnSpriteEffect(
+      'fxstart_xiangpijiguanqiang',
+      actor.x + dirX * 92,
+      actor.y + dirY * 92,
+      ang,
+      0.86,
+      false,
+      false,
+      '10000046',
+      undefined,
+      owner,
+      1.35
+    );
+    this.spawnBurst(actor.x + dirX * 56, actor.y + dirY * 56, 10, '#ef4444', 70, 240, 3.2, true);
+    this.spawnBurst(actor.x + dirX * 88, actor.y + dirY * 88, 6, '#facc15', 55, 200, 2.6, true);
+    this.sfx.playLuffyGatling((actor.isBot ? 0.5 : 0.82) * this.getActorSkillAudioScale(actor));
+
+    let anyHit = false;
+    if (this.mode === 'pvp') {
+      const opp = this.getOpponentFighter(actor);
+      if (opp && opp.hp > 0 && isPointInCone(opp.x, opp.y, actor.x, actor.y, aimX, aimY, 360 + opp.radius, 80)) {
+        anyHit = true;
+        this.spawnSpriteEffect('slow01', opp.x, opp.y, 0, 0.72, false, false, '10000046');
+        this.damageFighter(opp, actor, dmg, actor.x, actor.y, {
+          knockback: 45,
+          isSkill: true,
+          slowDuration: 1.0,
+          slowPct: 0.25,
+        });
+      }
+    } else if (!actor.isBot) {
+      for (const en of this.enemies) {
+        if (en.aiState === 'ko') continue;
+        if (isPointInCone(en.x, en.y, actor.x, actor.y, aimX, aimY, 360 + en.radius, 80)) {
+          anyHit = true;
+          en.slowTimer = Math.max(en.slowTimer, 1.0);
+          en.slowPct = Math.max(en.slowPct, 0.25);
+          this.spawnSpriteEffect('slow01', en.x, en.y, 0, 0.72, false, false, '10000046');
+          this.damageEnemy(en, dmg, Math.atan2(en.y - actor.y, en.x - actor.x), 45, false, true);
+        }
+      }
+    }
+    if (anyHit) {
+      this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.16);
+    }
   }
 
   private stepActorForcedMotion(p: Player, dt: number): boolean {
@@ -1702,6 +1873,161 @@ export class GameEngine {
         this.hitstopTimer = Math.max(this.hitstopTimer, 0.045);
         this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.36);
         return true;
+      }
+    } else if (fm.kind === 'luffyPush') {
+      if (Math.random() < 0.72) {
+        this.afterImages.push({
+          x: p.x,
+          y: p.y,
+          facingAngle: p.facingAngle,
+          alpha: 0.6,
+          tint: '#ef4444',
+        });
+      }
+      let slamTriggered = fm.remaining - dt <= 0;
+      if (!slamTriggered) {
+        if (this.mode === 'pvp') {
+          const opp = this.getOpponentFighter(p);
+          if (opp && opp.hp > 0 && Math.hypot(opp.x - p.x, opp.y - p.y) <= p.radius + opp.radius + 16) {
+            slamTriggered = true;
+          }
+        } else if (!p.isBot) {
+          for (const en of this.enemies) {
+            if (en.aiState === 'ko') continue;
+            if (Math.hypot(en.x - p.x, en.y - p.y) <= p.radius + en.radius + 16) {
+              slamTriggered = true;
+              break;
+            }
+          }
+        }
+      }
+
+      if (slamTriggered) {
+        const owner = this.getActorOwnerKey(p);
+        const slamDmg = Math.max(1, Math.round(fm.power * 2.35));
+        const slamRadius = 160;
+        const shieldAmt = Math.max(8, Math.round(p.maxHp * 0.15));
+        p.forcedMotion = null;
+        p.shield = Math.max(p.shield, shieldAmt);
+        p.shieldTimer = 3.0;
+        p.shieldSource = 'luffyR';
+        this.spriteEffects = this.spriteEffects.filter(
+          (fx) => !(fx.attachTag === 'luffyShield' && fx.attachOwner === owner)
+        );
+        this.spawnSpriteEffect('protect_time', p.x, p.y, 0, 0.72, true, true, '10000046', 'luffyShield', owner, 1, undefined, false, undefined, 3.0);
+        this.spawnSpriteEffect('fxstart_xiangpijuquan', p.x, p.y, p.facingAngle, 1.05, false, false, '10000046', undefined, owner, 1, undefined, true);
+        this.spawnBurst(p.x, p.y, 26, '#facc15', 85, 310, 4.4, true);
+        this.spawnBurst(p.x, p.y, 18, '#ef4444', 65, 240, 3.6, true);
+        this.spawnFloatingText(p.x, p.y - 38, `CỰ NHÂN! +${shieldAmt} KHIÊN`, '#facc15', 1.15);
+        this.sfx.playLuffyGiant((p.isBot ? 0.56 : 0.88) * this.getActorSkillAudioScale(p));
+
+        if (this.mode === 'pvp') {
+          const opp = this.getOpponentFighter(p);
+          if (opp && opp.hp > 0 && Math.hypot(opp.x - p.x, opp.y - p.y) <= slamRadius + opp.radius) {
+            this.damageFighter(opp, p, slamDmg, p.x, p.y, {
+              knockback: 220,
+              isCrit: true,
+              isSkill: true,
+              stunDuration: 1.0,
+            });
+          }
+        } else if (!p.isBot) {
+          for (const en of this.enemies) {
+            if (en.aiState === 'ko') continue;
+            if (Math.hypot(en.x - p.x, en.y - p.y) <= slamRadius + en.radius) {
+              en.stunTimer = Math.max(en.stunTimer, 1.0);
+              this.damageEnemy(en, slamDmg, Math.atan2(en.y - p.y, en.x - p.x), 220, true, true);
+            }
+          }
+        }
+        this.hitstopTimer = Math.max(this.hitstopTimer, 0.05);
+        this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.44);
+        return true;
+      }
+    } else if (fm.kind === 'sasukeDash') {
+      if (Math.random() < 0.72) {
+        this.afterImages.push({
+          x: p.x,
+          y: p.y,
+          facingAngle: p.facingAngle,
+          alpha: 0.62,
+          tint: '#6366f1',
+        });
+      }
+      const owner = this.getActorOwnerKey(p);
+      const dmg = Math.max(1, Math.round(fm.power * 2.06));
+      const susanooForm = p.sasukeSusanooTimer > 0;
+      const healAmt = Math.max(4, Math.round(fm.power * 1.0));
+
+      if (this.mode === 'pvp') {
+        const opp = this.getOpponentFighter(p);
+        if (opp && opp.hp > 0 && !fm.hitIds.has(opp.id) && Math.hypot(opp.x - p.x, opp.y - p.y) <= p.radius + opp.radius + 28) {
+          fm.hitIds.add(opp.id);
+          const hadEMark = opp.sasukeEMarkTimer > 0;
+          p.hp = Math.min(p.maxHp, p.hp + healAmt);
+          p.mana = Math.min(p.maxMana, p.mana + 20);
+          this.spawnSpriteEffect('skill_zuozhu05', opp.x, opp.y, p.facingAngle, 0.88, false, false, '10000093', undefined, owner, 1, undefined, true);
+          this.spawnSpriteEffect('buff_zuozhu03', opp.x, opp.y, 0, 0.72, false, false, '10000093', undefined, owner);
+          if (!hadEMark) {
+            this.spawnSpriteEffect('slow01', opp.x, opp.y, 0, 0.78, false, false, '10000093');
+          }
+          this.spawnFloatingText(
+            p.x,
+            p.y - 34,
+            hadEMark ? `TÊ LIỆT 1s! +${healAmt} HP · +20 MP` : `+${healAmt} HP · +20 MP`,
+            '#38bdf8',
+            1.05
+          );
+          this.damageFighter(opp, p, dmg, p.x, p.y, {
+            knockback: hadEMark ? 80 : 120,
+            isCrit: true,
+            isSkill: true,
+            stunDuration: hadEMark ? 1.0 : undefined,
+            slowDuration: hadEMark ? undefined : 1.5,
+            slowPct: hadEMark ? undefined : 0.4,
+            appliesAmaterasu: true,
+            amaterasuForm: susanooForm,
+          });
+          this.hitstopTimer = Math.max(this.hitstopTimer, 0.036);
+          this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.28);
+        }
+      } else if (!p.isBot) {
+        for (const en of this.enemies) {
+          if (en.aiState === 'ko' || fm.hitIds.has(en.id)) continue;
+          if (Math.hypot(en.x - p.x, en.y - p.y) <= p.radius + en.radius + 28) {
+            fm.hitIds.add(en.id);
+            const hadEMark = en.sasukeEMarkTimer > 0;
+            if (hadEMark) {
+              en.stunTimer = Math.max(en.stunTimer, 1.0);
+            } else {
+              en.slowTimer = Math.max(en.slowTimer, 1.5);
+              en.slowPct = Math.max(en.slowPct, 0.4);
+            }
+            if (fm.hitIds.size === 1) {
+              p.hp = Math.min(p.maxHp, p.hp + healAmt);
+              p.mana = Math.min(p.maxMana, p.mana + 20);
+              this.spawnFloatingText(
+                p.x,
+                p.y - 34,
+                hadEMark ? `TÊ LIỆT 1s! +${healAmt} HP · +20 MP` : `+${healAmt} HP · +20 MP`,
+                '#38bdf8',
+                1.05
+              );
+            }
+            this.spawnSpriteEffect('skill_zuozhu05', en.x, en.y, p.facingAngle, 0.88, false, false, '10000093', undefined, owner, 1, undefined, true);
+            this.spawnSpriteEffect('buff_zuozhu03', en.x, en.y, 0, 0.72, false, false, '10000093', undefined, owner);
+            if (!hadEMark) {
+              this.spawnSpriteEffect('slow01', en.x, en.y, 0, 0.78, false, false, '10000093');
+            }
+            this.damageEnemy(en, dmg, Math.atan2(fm.vy, fm.vx), hadEMark ? 80 : 120, true, true, {
+              appliesAmaterasu: true,
+              amaterasuForm: susanooForm,
+              amaterasuPower: fm.power,
+            });
+            this.hitstopTimer = Math.max(this.hitstopTimer, 0.036);
+            this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.24);
+          }
+        }
       }
     }
 
@@ -2367,6 +2693,37 @@ export class GameEngine {
       });
       this.playSpatialClip(cat.sounds.r, p.isBot ? 0.5 : 0.72, p);
       this.spawnBurst(muzzleX, muzzleY, 12, '#fb923c', 55, 190, 3.2, true);
+      return;
+    }
+
+    if (p.heroId === 'sasuke' && slot === 'q') {
+      const dest = this.computeWorldSafeMoveDest(
+        p.x,
+        p.y,
+        Math.cos(aimAngle),
+        Math.sin(aimAngle),
+        432,
+        p.radius
+      );
+      const dist = Math.hypot(dest.x - p.x, dest.y - p.y);
+      if (dist < 10) return;
+      p.qCd = p.qMaxCd;
+      p.facingAngle = aimAngle;
+      p.attackTimer = 0.24;
+      p.iframeTimer = Math.max(p.iframeTimer, 0.14);
+      p.forcedMotion = {
+        vx: ((dest.x - p.x) / dist) * 1020,
+        vy: ((dest.y - p.y) / dist) * 1020,
+        remaining: dist / 1020,
+        kind: 'sasukeDash',
+        power,
+        hitIds: new Set(),
+      };
+      this.spawnSpriteEffect('skill_zuozhu05', p.x, p.y, aimAngle, 0.88, false, false, '10000093', undefined, owner, 1, undefined, true);
+      this.spawnSpriteEffect('buff_speed', p.x, p.y, 0, 0.72, true, false, '10000093', undefined, owner);
+      this.spawnBurst(p.x, p.y, 16, '#38bdf8', 65, 220, 3.2, true);
+      this.spawnFloatingText(p.x, p.y - 34, 'LÔI ĐỘN · CHIDORI!', '#38bdf8', 1.08);
+      this.sfx.playSasukeChidori((p.isBot ? 0.55 : 0.88) * this.getActorSkillAudioScale(p));
     }
   }
 
@@ -3051,6 +3408,151 @@ export class GameEngine {
       return;
     }
 
+    if (p.heroId === 'luffy') {
+      p.attackCooldown = getHeroBasicAttackCooldown('luffy');
+      p.attackTimer = 0.24;
+      const cat = getTankCatalog('luffy')!;
+      const bb = cat.basicBullet;
+      const muzzleX = p.x + Math.cos(angle) * 20;
+      const muzzleY = p.y + Math.sin(angle) * 20;
+      this.projectiles.push({
+        id: this.nextId++,
+        x: muzzleX,
+        y: muzzleY,
+        startX: p.x,
+        startY: p.y,
+        vx: Math.cos(angle) * 780,
+        vy: Math.sin(angle) * 780,
+        speed: 780,
+        radius: 12,
+        damage: Math.round(power * 1.15),
+        fromPlayer,
+        life: 440 / 780,
+        maxLife: 440 / 780,
+        color: '#ef4444',
+        coreColor: '#fef08a',
+        tankId: '10000046',
+        bulletUrl: bb.url,
+        bulletCols: bb.frameCount,
+        bulletFrameWidth: bb.frameWidth,
+        bulletFrameHeight: bb.frameHeight,
+        bulletFps: bb.fps,
+        bulletRenderWidth: 44,
+        bulletRenderHeight: 44,
+        impactAnim: 'normal_bullet_blow',
+        impactAnimScale: 0.56,
+        elapsed: 0,
+      });
+      this.spawnBurst(muzzleX, muzzleY, 7, '#f97316', 40, 145, 2.5, true);
+      this.sfx.playLuffyPunch((p.isBot ? 0.5 : 0.82) * this.getActorSkillAudioScale(p));
+      return;
+    }
+
+    if (p.heroId === 'sasuke') {
+      // Sasuke basic attack: 3-hit Kusanagi & Chidori melee combo using native Sasuke atlases
+      this.handleSasukeOffensiveAction(p);
+      p.facingAngle = angle;
+      p.comboStep = (p.comboStep % 3) + 1;
+      p.comboResetTimer = 1.15;
+      const spec = getSasukeBasicComboSpec(p.comboStep);
+      const isFinisher = spec.step === 3;
+      const susanoo = p.sasukeSusanooTimer > 0;
+      const attackSpeedMultiplier = p.speedBoostTimer > 0 ? 1.5 : 1;
+      p.attackTimer = isFinisher ? 0.26 : 0.21;
+      p.attackCooldown =
+        (getHeroBasicAttackCooldown('sasuke') * (isFinisher ? 1.06 : 0.92)) / attackSpeedMultiplier;
+      this.triggerTankSpriteAttack(p);
+      p.vx += Math.cos(angle) * spec.lunge;
+      p.vy += Math.sin(angle) * spec.lunge;
+      p.squashX = isFinisher ? 1.22 : 1.15;
+      p.squashY = isFinisher ? 0.82 : 0.87;
+
+      const vfxX = p.x + Math.cos(angle) * spec.forwardOffset;
+      const vfxY = p.y + Math.sin(angle) * spec.forwardOffset;
+      this.spawnSpriteEffect(
+        spec.animation,
+        vfxX,
+        vfxY,
+        angle,
+        spec.scale * (susanoo ? 1.12 : 1),
+        false,
+        false,
+        '10000093',
+        undefined,
+        owner,
+        spec.playbackRate,
+        undefined,
+        spec.isSpherical
+      );
+      if (susanoo && isFinisher) {
+        this.spawnSpriteEffect(
+          'skill_zuozhu05',
+          vfxX,
+          vfxY,
+          angle,
+          0.9,
+          false,
+          false,
+          '10000093',
+          undefined,
+          owner,
+          1.35
+        );
+      }
+      this.spawnBurst(
+        p.x + Math.cos(angle) * 28,
+        p.y + Math.sin(angle) * 28,
+        isFinisher ? 14 : 8,
+        susanoo ? '#a855f7' : '#38bdf8',
+        45,
+        isFinisher ? 210 : 155,
+        isFinisher ? 3.4 : 2.6,
+        true
+      );
+
+      const effReach = spec.reach + (susanoo ? 20 : 0);
+      const dmg = Math.max(1, Math.round(power * spec.damageMultiplier * (susanoo ? 1.2 : 1)));
+      let anyHit = false;
+
+      if (this.mode === 'pvp') {
+        const opp = this.getOpponentFighter(p);
+        if (opp && isTargetInMeleeArc(p.x, p.y, angle, opp.x, opp.y, opp.radius, effReach, spec.arc)) {
+          anyHit = true;
+          this.damageFighter(opp, p, dmg, p.x, p.y, {
+            knockback: spec.knockback,
+            isCrit: isFinisher,
+            appliesAmaterasu: susanoo,
+            amaterasuForm: susanoo,
+            suppressHitVfx: true,
+          });
+        }
+      } else if (!p.isBot) {
+        for (const en of this.enemies) {
+          if (en.aiState === 'ko') continue;
+          if (isTargetInMeleeArc(p.x, p.y, angle, en.x, en.y, en.radius, effReach, spec.arc)) {
+            anyHit = true;
+            this.damageEnemy(en, dmg, angle, spec.knockback, isFinisher, false, {
+              appliesAmaterasu: susanoo,
+              amaterasuForm: susanoo,
+              amaterasuPower: power,
+              suppressHitVfx: true,
+            });
+          }
+        }
+      }
+
+      if (anyHit) {
+        this.hitstopTimer = Math.max(this.hitstopTimer, isFinisher ? 0.048 : 0.025);
+        this.shakeTrauma = Math.min(1, this.shakeTrauma + (isFinisher ? 0.34 : 0.16));
+        this.sfx.playHit(
+          isFinisher,
+          this.getSpatialAudioScale(p.x, p.y, SKILL_AUDIO_AUDIBLE_DISTANCE)
+        );
+      }
+      this.sfx.playSasukeChidori((p.isBot ? 0.34 : 0.56) * this.getActorSkillAudioScale(p));
+      return;
+    }
+
     // Thor basic
     p.attackCooldown = getHeroBasicAttackCooldown('thor');
     const cat = getTankCatalog('thor')!;
@@ -3097,7 +3599,11 @@ export class GameEngine {
       if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Định thân!', '#38bdf8', 0.9);
       return false;
     }
-    const cost = getRpgSkillCost(p.heroId, 'q');
+    if (p.heroId === 'sasuke' && p.rootTimer > 0) {
+      if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Định thân!', '#38bdf8', 0.9);
+      return false;
+    }
+    const cost = getRpgEffectiveSkillCost(p, 'q');
     if (p.mana < cost) {
       if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Thiếu Mana!', '#94a3b8', 0.9);
       return false;
@@ -3284,6 +3790,85 @@ export class GameEngine {
         this.sfx.playDoraemonTrap((p.isBot ? 0.55 : 0.82) * this.getActorSkillAudioScale(p));
         return true;
       }
+      case 'luffy': {
+        p.mana -= cost;
+        p.qCd = p.qMaxCd;
+        const aimAngle = Math.atan2(aimY - p.y, aimX - p.x);
+        const dirX = Math.cos(aimAngle);
+        const dirY = Math.sin(aimAngle);
+        const endX = p.x + dirX * 360;
+        const endY = p.y + dirY * 360;
+        const dmg = Math.max(1, Math.round(power * 1.24));
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        this.spawnSpriteEffect('fxstart_xiangpijuquan', p.x + dirX * 145, p.y + dirY * 145, aimAngle, 0.78, false, false, '10000046', undefined, owner);
+        for (let step = 60; step <= 340; step += 70) {
+          this.spawnBurst(p.x + dirX * step, p.y + dirY * step, 5, '#f97316', 45, 160, 2.8, true);
+        }
+        if (this.mode === 'pvp') {
+          const opp = this.getOpponentFighter(p);
+          if (opp && opp.hp > 0) {
+            const along = (opp.x - p.x) * dirX + (opp.y - p.y) * dirY;
+            if (along >= -opp.radius && isPointInStrip(opp.x, opp.y, p.x, p.y, endX, endY, 360, 44 + opp.radius)) {
+              const oldX = opp.x;
+              const oldY = opp.y;
+              const dest = this.computeWorldSafeMoveDest(opp.x, opp.y, dirX, dirY, 240, opp.radius);
+              const moved = Math.hypot(dest.x - oldX, dest.y - oldY);
+              opp.x = dest.x;
+              opp.y = dest.y;
+              const wallSlam = moved < 205;
+              const bonus = wallSlam ? computeLuffyPushCollisionDamage(opp.maxHp) : 0;
+              if (wallSlam) {
+                this.spawnBurst(opp.x, opp.y, 16, '#facc15', 60, 220, 3.4, true);
+                this.spawnFloatingText(opp.x, opp.y - 36, 'VA TƯỜNG! CHOÁNG!', '#facc15', 1.1);
+              }
+              this.damageFighter(opp, p, dmg + bonus, p.x, p.y, {
+                knockback: 90,
+                isCrit: wallSlam,
+                isSkill: true,
+                stunDuration: wallSlam ? 1.0 : 0,
+              });
+            }
+          }
+        } else if (!p.isBot) {
+          for (const en of this.enemies) {
+            if (en.aiState === 'ko') continue;
+            const along = (en.x - p.x) * dirX + (en.y - p.y) * dirY;
+            if (along >= -en.radius && isPointInStrip(en.x, en.y, p.x, p.y, endX, endY, 360, 44 + en.radius)) {
+              en.luffyPushVx = dirX * 960;
+              en.luffyPushVy = dirY * 960;
+              en.luffyPushRemaining = 240 / 960;
+              this.damageEnemy(en, dmg, aimAngle, 90, false, true);
+            }
+          }
+        }
+        this.sfx.playLuffyPunch((p.isBot ? 0.6 : 0.95) * this.getActorSkillAudioScale(p));
+        this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.24);
+        return true;
+      }
+      case 'sasuke': {
+        this.handleSasukeOffensiveAction(p);
+        const aimAngle = Math.atan2(aimY - p.y, aimX - p.x);
+        const dest = this.computeWorldSafeMoveDest(
+          p.x,
+          p.y,
+          Math.cos(aimAngle),
+          Math.sin(aimAngle),
+          432,
+          p.radius
+        );
+        if (Math.hypot(dest.x - p.x, dest.y - p.y) < 10) return false;
+        p.mana -= cost;
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        p.windupTimer = 0.1;
+        p.windupSlot = 'q';
+        p.windupAimX = aimX;
+        p.windupAimY = aimY;
+        this.spawnSpriteEffect('buff_zuozhu04', p.x, p.y, 0, 0.58, false, false, '10000093', undefined, owner, 1.5);
+        this.spawnBurst(p.x, p.y, 10, '#38bdf8', 40, 150, 2.8, true);
+        return true;
+      }
       case 'naruto':
       default: {
         const cat = getTankCatalog('naruto')!;
@@ -3310,7 +3895,7 @@ export class GameEngine {
     if (p.stunTimer > 0 || p.silenceTimer > 0 || p.windupTimer > 0 || p.forcedMotion || p.eCd > 0) {
       return false;
     }
-    const cost = getRpgSkillCost(p.heroId, 'e');
+    const cost = getRpgEffectiveSkillCost(p, 'e');
     if (p.mana < cost) {
       if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Thiếu Mana!', '#94a3b8', 0.9);
       return false;
@@ -3575,6 +4160,130 @@ export class GameEngine {
         this.sfx.playDoraemonSpace((p.isBot ? 0.5 : 0.78) * this.getActorSkillAudioScale(p));
         return true;
       }
+      case 'luffy': {
+        p.mana -= cost;
+        p.eCd = p.eMaxCd;
+        p.facingAngle = aimAngle;
+        p.luffyChannelTimer = 1.0;
+        p.luffyChannelAngle = aimAngle;
+        const dirX = Math.cos(aimAngle);
+        const dirY = Math.sin(aimAngle);
+        this.delayedEvents = this.delayedEvents.filter(
+          (ev) => !(ev.kind === 'luffyGatlingWave' && (ev.owner ?? 'player') === owner)
+        );
+        for (let i = 0; i < 5; i++) {
+          this.delayedEvents.push({
+            id: this.nextId++,
+            remaining: i * 0.2,
+            owner,
+            kind: 'luffyGatlingWave',
+            dirX,
+            dirY,
+            power,
+          });
+        }
+        this.spawnFloatingText(p.x, p.y - 34, 'CAO SU SÚNG MÁY!', '#ef4444', 1.1);
+        return true;
+      }
+      case 'sasuke': {
+        this.handleSasukeOffensiveAction(p);
+        if (p.sasukeIndraReadyTimer > 0) {
+          p.sasukeIndraReadyTimer = 0;
+          p.eCd = p.eMaxCd;
+          p.facingAngle = aimAngle;
+          p.attackTimer = 0.24;
+          const bounds = this.getActiveWorldBounds();
+          const dist = Math.min(600, Math.hypot(aimX - p.x, aimY - p.y));
+          const tx = clamp(p.x + Math.cos(aimAngle) * dist, bounds.minX + 60, bounds.maxX - 60);
+          const ty = clamp(p.y + Math.sin(aimAngle) * dist, bounds.minY + 60, bounds.maxY - 60);
+          this.zones.push({
+            id: this.nextId++,
+            kind: 'sasukeIndraCue',
+            owner,
+            x: tx,
+            y: ty,
+            radius: 192,
+            delay: 0.45,
+            life: 0.55,
+            maxLife: 0.55,
+            detonated: false,
+            damage: Math.max(1, Math.round(power * 3.87)),
+            power,
+            tickTimer: 0,
+            ticksLeft: 0,
+          });
+          this.spawnSpriteEffect('slow01', tx, ty, 0, 1.35, false, false, '10000093', undefined, owner);
+          this.spawnBurst(tx, ty, 16, '#a855f7', 55, 195, 3.2, true);
+          this.spawnFloatingText(tx, ty - 34, 'MŨI TÊN INDRA!', '#c084fc', 1.12);
+          this.sfx.playSasukeIndra((p.isBot ? 0.52 : 0.85) * this.getActorSkillAudioScale(p));
+          return true;
+        }
+        p.mana -= cost;
+        p.eCd = 0.25;
+        p.sasukeSusanooTimer = 8.0;
+        p.sasukeIndraReadyTimer = 8.0;
+        p.damageReduction = Math.max(p.damageReduction, 0.25);
+        p.damageReductionTimer = Math.max(p.damageReductionTimer, 8.0);
+        p.attackTimer = 0.24;
+        this.spriteEffects = this.spriteEffects.filter(
+          (fx) => !(fx.attachTag === 'sasukeSusanoo' && fx.attachOwner === owner)
+        );
+        this.spawnSpriteEffect('buff_zuozhu', p.x, p.y, 0, 0.96, true, true, '10000093', 'sasukeSusanoo', owner, 1, undefined, false, undefined, 8.0);
+        this.spawnSpriteEffect('buff_zuozhu5', p.x, p.y, 0, 0.82, true, true, '10000093', 'sasukeSusanoo', owner, 1, undefined, false, undefined, 8.0);
+        this.spawnSpriteEffect('buff_zuozhu02', p.x, p.y, 0, 0.72, false, false, '10000093', undefined, owner);
+        this.zones.push({
+          id: this.nextId++,
+          kind: 'sasukeSusanooRing',
+          owner,
+          x: p.x,
+          y: p.y,
+          radius: 192,
+          delay: 0,
+          life: 0.9,
+          maxLife: 0.9,
+          detonated: false,
+          damage: 0,
+          power,
+          tickTimer: 0,
+          ticksLeft: 0,
+        });
+        this.spawnBurst(p.x, p.y, 26, '#a855f7', 75, 270, 4.2, true);
+        this.spawnFloatingText(p.x, p.y - 38, 'SUSANOO!', '#c084fc', 1.18);
+        this.sfx.playSasukeSusanoo((p.isBot ? 0.56 : 0.9) * this.getActorSkillAudioScale(p));
+
+        const burstDmg = Math.max(1, Math.round(power * 2.46));
+        if (this.mode === 'pvp') {
+          const opp = this.getOpponentFighter(p);
+          if (opp && opp.hp > 0 && Math.hypot(opp.x - p.x, opp.y - p.y) <= 192 + opp.radius) {
+            opp.sasukeEMarkTimer = 3.0;
+            this.damageFighter(opp, p, burstDmg, p.x, p.y, {
+              knockback: 140,
+              isCrit: true,
+              isSkill: true,
+              slowDuration: 2.0,
+              slowPct: 0.5,
+              appliesAmaterasu: true,
+              amaterasuForm: true,
+            });
+          }
+        } else if (!p.isBot) {
+          for (const en of this.enemies) {
+            if (en.aiState === 'ko') continue;
+            if (Math.hypot(en.x - p.x, en.y - p.y) <= 192 + en.radius) {
+              en.sasukeEMarkTimer = 3.0;
+              en.slowTimer = Math.max(en.slowTimer, 2.0);
+              en.slowPct = Math.max(en.slowPct, 0.5);
+              this.damageEnemy(en, burstDmg, Math.atan2(en.y - p.y, en.x - p.x), 140, true, true, {
+                appliesAmaterasu: true,
+                amaterasuForm: true,
+                amaterasuPower: power,
+              });
+            }
+          }
+        }
+        this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.34);
+        return true;
+      }
       case 'naruto':
       default: {
         p.mana -= cost;
@@ -3594,13 +4303,13 @@ export class GameEngine {
 
   private tryActorCastR(p: Player, aimX: number, aimY: number): boolean {
     if (p.stunTimer > 0 || p.silenceTimer > 0 || p.windupTimer > 0 || p.forcedMotion) return false;
-    if ((p.heroId === 'panda' || p.heroId === 'kakashi' || p.heroId === 'naruto') && p.rootTimer > 0) {
+    if ((p.heroId === 'panda' || p.heroId === 'kakashi' || p.heroId === 'naruto' || p.heroId === 'luffy' || p.heroId === 'sasuke') && p.rootTimer > 0) {
       if (!p.isBot) this.spawnFloatingText(p.x, p.y - 30, 'Định thân!', '#38bdf8', 0.9);
       return false;
     }
     const owner = this.getActorOwnerKey(p);
     const fromPlayer = !p.isBot;
-    const cost = getRpgSkillCost(p.heroId, 'r');
+    const cost = getRpgEffectiveSkillCost(p, 'r');
     const power = getPlayerPower(p);
     const aimAngle = Math.atan2(aimY - p.y, aimX - p.x);
 
@@ -3684,6 +4393,123 @@ export class GameEngine {
       this.playSpatialClip(cat.sounds.r, 0.68, p);
       this.playActorVoice(p, 'skillR', { priority: 2, variantIndex: 0 });
       this.spawnFloatingText(p.x, p.y - 34, 'ĐỠ ĐÒN TAM ĐAO!', '#fbbf24', 1.1);
+      return true;
+    }
+
+    if (p.heroId === 'sasuke' && p.sasukeCounterMarkTimer > 0) {
+      const markedId = p.sasukeCounterTargetId;
+      p.sasukeStealthTimer = 0;
+      p.sasukeCounterMarkTimer = 0;
+      p.sasukeCounterTargetId = 0;
+      p.rCd = p.rMaxCd;
+      const startX = p.x;
+      const startY = p.y;
+
+      let markedPos: { x: number; y: number } | null = null;
+      if (this.mode === 'pvp') {
+        const opp = this.getOpponentFighter(p);
+        if (opp && opp.hp > 0 && (markedId === 0 || opp.id === markedId) && Math.hypot(opp.x - startX, opp.y - startY) <= 720) {
+          markedPos = { x: opp.x, y: opp.y };
+        }
+      } else if (!p.isBot) {
+        const directTarget = this.enemies.find(
+          (en) => en.aiState !== 'ko' && en.id === markedId && Math.hypot(en.x - startX, en.y - startY) <= 720
+        );
+        let fallbackTarget = directTarget;
+        if (!fallbackTarget) {
+          let bestDist = 720;
+          for (const en of this.enemies) {
+            if (en.aiState === 'ko') continue;
+            const d = Math.hypot(en.x - startX, en.y - startY);
+            if (d <= bestDist) {
+              bestDist = d;
+              fallbackTarget = en;
+            }
+          }
+        }
+        if (fallbackTarget) {
+          markedPos = { x: fallbackTarget.x, y: fallbackTarget.y };
+        }
+      }
+
+      let desiredX = aimX;
+      let desiredY = aimY;
+      let maxBlink = 480;
+      if (markedPos) {
+        const toTargetX = markedPos.x - startX;
+        const toTargetY = markedPos.y - startY;
+        const toTargetLen = Math.hypot(toTargetX, toTargetY);
+        const dirX = toTargetLen > 1 ? toTargetX / toTargetLen : Math.cos(aimAngle);
+        const dirY = toTargetLen > 1 ? toTargetY / toTargetLen : Math.sin(aimAngle);
+        desiredX = markedPos.x + dirX * 72;
+        desiredY = markedPos.y + dirY * 72;
+        maxBlink = 720;
+      }
+
+      const dest = this.computeWorldBlinkDest(startX, startY, desiredX, desiredY, maxBlink, p.radius);
+      const blinkAng = markedPos
+        ? Math.atan2(markedPos.y - dest.y, markedPos.x - dest.x)
+        : Math.hypot(dest.x - startX, dest.y - startY) > 1
+          ? Math.atan2(dest.y - startY, dest.x - startX)
+          : aimAngle;
+      for (let i = 0; i < 4; i++) {
+        const t = i / 4;
+        this.afterImages.push({
+          x: lerp(startX, dest.x, t),
+          y: lerp(startY, dest.y, t),
+          facingAngle: blinkAng,
+          alpha: 0.68,
+          tint: '#c084fc',
+        });
+      }
+      p.x = dest.x;
+      p.y = dest.y;
+      p.facingAngle = blinkAng;
+      p.attackTimer = 0.24;
+      p.iframeTimer = Math.max(p.iframeTimer, 0.2);
+      grantSasukeWards(p, 3, 3.0);
+      p.speedBoostPct = Math.max(p.speedBoostPct, 0.5);
+      p.speedBoostTimer = Math.max(p.speedBoostTimer, 3.0);
+      p.mana = Math.min(p.maxMana, p.mana + 30);
+
+      const slashDmg = Math.max(1, Math.round(power * 2.0));
+      const susanooForm = p.sasukeSusanooTimer > 0;
+      this.spawnSpriteEffect('skill_zuozhu01', dest.x, dest.y, blinkAng, 0.98, false, false, '10000093', undefined, owner, 1, undefined, true);
+      this.spawnSpriteEffect('skill_zuozhu05', dest.x, dest.y, blinkAng, 1.0, false, false, '10000093', undefined, owner, 1, undefined, true);
+      this.spawnSpriteEffect('buff_speed', dest.x, dest.y, 0, 0.85, false, false, '10000093', undefined, owner);
+      this.spawnBurst(dest.x, dest.y, 22, '#c084fc', 65, 240, 3.8, true);
+      this.spawnFloatingText(dest.x, dest.y - 36, 'THUẤN THÂN TRẢM! +30 MP', '#c084fc', 1.12);
+      this.sfx.playSasukeChidori((p.isBot ? 0.56 : 0.9) * this.getActorSkillAudioScale(p));
+
+      if (this.mode === 'pvp') {
+        const opp = this.getOpponentFighter(p);
+        if (opp && opp.hp > 0 && Math.hypot(opp.x - dest.x, opp.y - dest.y) <= 144 + opp.radius) {
+          this.spawnSpriteEffect('buff_zuozhu03', opp.x, opp.y, 0, 0.72, false, false, '10000093', undefined, owner);
+          this.damageFighter(opp, p, slashDmg, dest.x, dest.y, {
+            knockback: 110,
+            isCrit: true,
+            isSkill: true,
+            stunDuration: 1.0,
+            appliesAmaterasu: true,
+            amaterasuForm: susanooForm,
+          });
+        }
+      } else if (!p.isBot) {
+        for (const en of this.enemies) {
+          if (en.aiState === 'ko') continue;
+          if (Math.hypot(en.x - dest.x, en.y - dest.y) <= 144 + en.radius) {
+            en.stunTimer = Math.max(en.stunTimer, 1.0);
+            this.spawnSpriteEffect('buff_zuozhu03', en.x, en.y, 0, 0.72, false, false, '10000093', undefined, owner);
+            this.damageEnemy(en, slashDmg, Math.atan2(en.y - dest.y, en.x - dest.x), 110, true, true, {
+              appliesAmaterasu: true,
+              amaterasuForm: susanooForm,
+              amaterasuPower: power,
+            });
+          }
+        }
+      }
+      this.hitstopTimer = Math.max(this.hitstopTimer, 0.042);
+      this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.34);
       return true;
     }
 
@@ -3951,6 +4777,60 @@ export class GameEngine {
         this.sfx.playDoraemonPortal((p.isBot ? 0.5 : 0.78) * this.getActorSkillAudioScale(p));
         return true;
       }
+      case 'luffy': {
+        const dest = this.computeWorldSafeMoveDest(
+          p.x,
+          p.y,
+          Math.cos(aimAngle),
+          Math.sin(aimAngle),
+          300,
+          p.radius
+        );
+        const dist = Math.hypot(dest.x - p.x, dest.y - p.y);
+        p.mana -= cost;
+        p.rCd = p.rMaxCd;
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        if (dist >= 12) {
+          p.iframeTimer = Math.max(p.iframeTimer, dist / 860);
+          p.forcedMotion = {
+            vx: ((dest.x - p.x) / dist) * 860,
+            vy: ((dest.y - p.y) / dist) * 860,
+            remaining: dist / 860,
+            kind: 'luffyPush',
+            power,
+            hitIds: new Set(),
+          };
+        } else {
+          p.forcedMotion = {
+            vx: 0,
+            vy: 0,
+            remaining: 0.04,
+            kind: 'luffyPush',
+            power,
+            hitIds: new Set(),
+          };
+        }
+        this.spawnBurst(p.x, p.y, 12, '#facc15', 55, 185, 3.2, true);
+        this.sfx.playLuffyGiant((p.isBot ? 0.45 : 0.7) * this.getActorSkillAudioScale(p));
+        return true;
+      }
+      case 'sasuke': {
+        this.handleSasukeOffensiveAction(p);
+        p.mana -= cost;
+        p.rCd = p.rMaxCd;
+        p.facingAngle = aimAngle;
+        p.attackTimer = 0.24;
+        p.sasukeCounterStanceTimer = 4.0;
+        this.spriteEffects = this.spriteEffects.filter(
+          (fx) => !(fx.attachTag === 'sasukeCounter' && fx.attachOwner === owner)
+        );
+        this.spawnSpriteEffect('buff_zuozhu01', p.x, p.y, 0, 0.94, true, true, '10000093', 'sasukeCounter', owner, 1, undefined, false, undefined, 4.0);
+        this.spawnBurst(p.x, p.y, 16, '#c084fc', 50, 185, 3.2, true);
+        this.spawnFloatingText(p.x, p.y - 34, 'THUẤN THÂN THUẬT!', '#c084fc', 1.1);
+        this.sfx.playSasukeCounter((p.isBot ? 0.5 : 0.82) * this.getActorSkillAudioScale(p));
+        return true;
+      }
       case 'naruto':
       default: {
         const cat = getTankCatalog('naruto')!;
@@ -4198,17 +5078,21 @@ export class GameEngine {
     }
 
     const slowScale = p.slowTimer > 0 ? clamp(1 - p.slowPct, 0.25, 1) : 1;
-    const speedMult = (1 + (p.speedBoostTimer > 0 ? p.speedBoostPct : 0)) * slowScale;
+    const channelScale = p.luffyChannelTimer > 0 ? 0.55 : 1;
+    const speedMult = (1 + (p.speedBoostTimer > 0 ? p.speedBoostPct : 0)) * slowScale * channelScale;
     const moveSpeed = isRooted ? 0 : 117.5 * speedMult;
     p.vx = isRooted ? 0 : lerp(p.vx, ix * moveSpeed, clamp(dt * 15, 0, 1));
     p.vy = isRooted ? 0 : lerp(p.vy, iy * moveSpeed, clamp(dt * 15, 0, 1));
-    p.facingAngle = resolveMovementFacingAngle(
-      p.facingAngle,
-      ix,
-      iy,
-      p.attackTimer,
-      p.windupTimer
-    );
+    p.facingAngle =
+      p.luffyChannelTimer > 0
+        ? p.luffyChannelAngle
+        : resolveMovementFacingAngle(
+            p.facingAngle,
+            ix,
+            iy,
+            p.attackTimer,
+            p.windupTimer
+          );
     p.isMoving = !isRooted && (inputLen > 0 || Math.hypot(p.vx, p.vy) > 12);
     if (p.isMoving) p.moveAnimTime += dt;
 
@@ -4238,21 +5122,25 @@ export class GameEngine {
       }
     }
 
-    const attackRequested = p.attackBuffered || input.wantsBasic;
-    if (attackRequested && p.attackCooldown <= 0 && p.windupTimer <= 0) {
-      p.attackBuffered = false;
-      const aimAngle = Math.atan2(input.aimY - p.y, input.aimX - p.x);
-      this.performActorBasicAttack(p, aimAngle);
-    }
+    if (p.luffyChannelTimer <= 0) {
+      const attackRequested = p.attackBuffered || input.wantsBasic;
+      if (attackRequested && p.attackCooldown <= 0 && p.windupTimer <= 0) {
+        p.attackBuffered = false;
+        const aimAngle = Math.atan2(input.aimY - p.y, input.aimX - p.x);
+        this.performActorBasicAttack(p, aimAngle);
+      }
 
-    if (input.wantsQ) {
-      this.tryActorCastQ(p, input.aimX, input.aimY);
-    }
-    if (input.wantsE) {
-      this.tryActorCastE(p, input.aimX, input.aimY);
-    }
-    if (input.wantsR) {
-      this.tryActorCastR(p, input.aimX, input.aimY);
+      if (input.wantsQ) {
+        this.tryActorCastQ(p, input.aimX, input.aimY);
+      }
+      if (input.wantsE) {
+        this.tryActorCastE(p, input.aimX, input.aimY);
+      }
+      if (input.wantsR) {
+        this.tryActorCastR(p, input.aimX, input.aimY);
+      }
+    } else {
+      p.attackBuffered = false;
     }
   }
 
@@ -4315,6 +5203,13 @@ export class GameEngine {
     }
   }
 
+  private handleSasukeOffensiveAction(actor: Player): void {
+    if (breakSasukeStealthToWards(actor)) {
+      this.spawnBurst(actor.x, actor.y, 14, '#a855f7', 50, 180, 3.0, true);
+      this.spawnFloatingText(actor.x, actor.y - 34, '3 BÙA TẢ LUÂN NHÃN!', '#c084fc', 1.02);
+    }
+  }
+
   private damageEnemy(
     en: Enemy,
     damage: number,
@@ -4322,7 +5217,15 @@ export class GameEngine {
     knockback: number,
     isCrit: boolean,
     isSkill = false,
-    opts?: { appliesThorPassive?: boolean; lifesteal?: number; trueDmgMissingPct?: number; suppressHitVfx?: boolean }
+    opts?: {
+      appliesThorPassive?: boolean;
+      appliesAmaterasu?: boolean;
+      amaterasuForm?: boolean;
+      amaterasuPower?: number;
+      lifesteal?: number;
+      trueDmgMissingPct?: number;
+      suppressHitVfx?: boolean;
+    }
   ): void {
     const prevHp = en.hp;
     let totalDmg = damage;
@@ -4345,6 +5248,11 @@ export class GameEngine {
     if (opts?.lifesteal && hpLoss > 0) {
       const heal = Math.max(1, Math.round(hpLoss * opts.lifesteal));
       this.player.hp = Math.min(this.player.maxHp, this.player.hp + heal);
+    }
+
+    if (opts?.appliesAmaterasu && en.hp > 0) {
+      const pwr = opts.amaterasuPower ?? getPlayerPower(this.player);
+      applyAmaterasuIgnite(en, pwr, Boolean(opts.amaterasuForm));
     }
 
     if (opts?.appliesThorPassive && hpLoss > 0 && en.hp > 0) {
@@ -4450,7 +5358,10 @@ export class GameEngine {
       knockback?: number;
       isCrit?: boolean;
       isSkill?: boolean;
+      isPeriodic?: boolean;
       appliesThorPassive?: boolean;
+      appliesAmaterasu?: boolean;
+      amaterasuForm?: boolean;
       lifesteal?: number;
       trueDmgMissingPct?: number;
       stunDuration?: number;
@@ -4473,10 +5384,84 @@ export class GameEngine {
       return false;
     }
 
+    if (
+      victim.heroId === 'sasuke' &&
+      victim.sasukeCounterStanceTimer > 0 &&
+      !opts?.isPeriodic &&
+      !opts?.isSkill &&
+      activateSasukeCounter(victim, attacker?.id ?? 0)
+    ) {
+      const vOwner = this.getActorOwnerKey(victim);
+      const power = getPlayerPower(victim);
+      victim.iframeTimer = Math.max(victim.iframeTimer, 0.25);
+      this.spriteEffects = this.spriteEffects.filter(
+        (fx) => !(fx.attachTag === 'sasukeCounter' && fx.attachOwner === vOwner)
+      );
+      this.zones.push({
+        id: this.nextId++,
+        kind: 'sasukeDecoy',
+        owner: vOwner,
+        x: victim.x,
+        y: victim.y,
+        facingAngle: victim.facingAngle,
+        radius: 132,
+        delay: 3.0,
+        life: 3.0,
+        maxLife: 3.0,
+        detonated: false,
+        damage: Math.max(1, Math.round(power * 1.2)),
+        power,
+        tickTimer: 0,
+        ticksLeft: 0,
+      });
+      this.spawnSpriteEffect('buff_zuozhu06', victim.x, victim.y, 0, 0.9, false, false, '10000093', undefined, vOwner);
+      this.spawnSpriteEffect('skill_zuozhu02', victim.x, victim.y, 0, 0.88, false, false, '10000093', undefined, vOwner);
+      this.spawnBurst(victim.x, victim.y, 20, '#c084fc', 60, 220, 3.6, true);
+      this.spawnFloatingText(victim.x, victim.y - 36, 'THẾ THÂN! ẨN THÂN 3s!', '#c084fc', 1.15);
+      this.sfx.playSasukeCounter(0.92 * this.getActorSkillAudioScale(victim));
+      this.emitHud(true);
+      return false;
+    }
+
+    if (consumeSasukeWard(victim, Boolean(opts?.isPeriodic))) {
+      const vOwner = this.getActorOwnerKey(victim);
+      this.spawnSpriteEffect('buff_zuozhu06', victim.x, victim.y, 0, 0.72, false, false, '10000093', undefined, vOwner);
+      this.spawnBurst(victim.x, victim.y, 12, '#c084fc', 45, 165, 3.0, true);
+      this.spawnFloatingText(victim.x, victim.y - 32, `KHIÊN CHẶN! (${victim.sasukeWardCount})`, '#c084fc', 1.0);
+      this.sfx.playSasukeCounter(0.62 * this.getActorSkillAudioScale(victim));
+      this.emitHud(true);
+      return false;
+    }
+
     let rawDmg = amount;
     if (opts?.trueDmgMissingPct && opts.trueDmgMissingPct > 0) {
       const missingHp = Math.max(0, victim.maxHp - victim.hp);
       rawDmg += Math.max(1, Math.round(missingHp * opts.trueDmgMissingPct));
+    }
+    if (victim.heroId === 'luffy') {
+      rawDmg = applyLuffyPhysicalMitigation(rawDmg, Boolean(opts?.isSkill));
+    }
+
+    const postDrRaw =
+      victim.damageReductionTimer > 0
+        ? Math.max(1, Math.round(rawDmg * (1 - clamp(victim.damageReduction, 0, 0.85))))
+        : Math.max(1, Math.round(rawDmg));
+    const effectiveHpDmg = Math.max(0, postDrRaw - victim.shield);
+
+    if (victim.heroId === 'luffy' && tryTriggerLuffyLastStandPassive(victim, effectiveHpDmg)) {
+      const vOwner = this.getActorOwnerKey(victim);
+      if (victim.shield > 0) {
+        victim.shield = 0;
+        victim.shieldSource = undefined;
+      }
+      victim.forcedMotion = null;
+      this.spawnSpriteEffect('protect_time', victim.x, victim.y, 0, 0.88, true, false, '10000046', undefined, vOwner);
+      this.spawnBurst(victim.x, victim.y, 24, '#facc15', 75, 260, 4.0, true);
+      this.spawnBurst(victim.x, victim.y, 16, '#ef4444', 55, 200, 3.2, true);
+      this.spawnFloatingText(victim.x, victim.y - 38, 'BẤT KHUẤT! BẤT TỬ 1.5s', '#facc15', 1.15);
+      this.sfx.playLuffyGiant(0.85 * this.getActorSkillAudioScale(victim));
+      this.emitHud(true);
+      return true;
     }
 
     const { hpLoss, shieldLoss, brokeChopperShield } = applyPlayerDamageWithShield(victim, rawDmg);
@@ -4494,6 +5479,10 @@ export class GameEngine {
 
     if (brokeChopperShield) {
       this.spawnFloatingText(victim.x, victim.y - 34, 'VỠ KHIÊN!', '#fbbf24', 1);
+    }
+
+    if (opts?.appliesAmaterasu && attacker && victim.hp > 0) {
+      applyAmaterasuIgnite(victim, getPlayerPower(attacker), Boolean(opts.amaterasuForm));
     }
 
     if (opts?.lifesteal && attacker && attacker.hp > 0 && hpLoss > 0) {
@@ -4747,6 +5736,65 @@ export class GameEngine {
       }
 
       if (en.aiState !== 'ko') {
+        if (en.sasukeEMarkTimer > 0) {
+          en.sasukeEMarkTimer = Math.max(0, en.sasukeEMarkTimer - dt);
+        }
+        if (en.amaterasuTimer > 0) {
+          en.amaterasuTimer = Math.max(0, en.amaterasuTimer - dt);
+          en.amaterasuChainEnd = Math.max(0, en.amaterasuChainEnd - dt);
+          en.amaterasuTickTimer -= dt;
+          if (en.amaterasuTickTimer <= 0) {
+            en.amaterasuTickTimer += 1.0;
+            const burnDmg = Math.max(1, Math.round(en.amaterasuPower * 0.75));
+            this.spawnBurst(en.x, en.y, 6, '#9333ea', 28, 110, 2.5, true);
+            this.damageEnemy(en, burnDmg, 0, 0, false, true, { suppressHitVfx: true });
+          }
+          en.amaterasuSpreadTimer -= dt;
+          if (en.amaterasuSpreadTimer <= 0 && en.hp > 0 && en.amaterasuChainEnd > 0.5) {
+            en.amaterasuSpreadTimer += 0.9;
+            for (const other of this.enemies) {
+              if (other === en || other.aiState === 'ko' || other.amaterasuTimer > 0.4) continue;
+              if (Math.hypot(other.x - en.x, other.y - en.y) <= 144 + other.radius) {
+                applyAmaterasuIgnite(other, en.amaterasuPower, en.amaterasuForm, en.amaterasuChainEnd);
+                this.spawnBurst(other.x, other.y, 8, '#a855f7', 35, 130, 2.6, true);
+              }
+            }
+          }
+        }
+        if (en.luffyPushRemaining > 0) {
+          const pushDt = Math.min(dt, en.luffyPushRemaining);
+          const nextX = en.x + en.luffyPushVx * pushDt;
+          const nextY = en.y + en.luffyPushVy * pushDt;
+          en.x = nextX;
+          en.y = nextY;
+          this.resolveEntityWorld(en, en.radius);
+          const hitWall = Math.hypot(en.x - nextX, en.y - nextY) > 1.5;
+          let collidedEnemy: Enemy | null = null;
+          if (!hitWall) {
+            for (const other of this.enemies) {
+              if (other === en || other.aiState === 'ko') continue;
+              if (Math.hypot(other.x - en.x, other.y - en.y) <= en.radius + other.radius + 6) {
+                collidedEnemy = other;
+                break;
+              }
+            }
+          }
+          if (hitWall || collidedEnemy) {
+            en.luffyPushRemaining = 0;
+            en.luffyPushVx = 0;
+            en.luffyPushVy = 0;
+            en.stunTimer = Math.max(en.stunTimer, 1.0);
+            this.spawnBurst(en.x, en.y, 14, '#facc15', 55, 200, 3.2, true);
+            this.spawnFloatingText(en.x, en.y - 34, 'VA ĐẬP! CHOÁNG!', '#facc15', 1.08);
+            this.damageEnemy(en, computeLuffyPushCollisionDamage(en.maxHp), 0, 40, true, true);
+            if (collidedEnemy) {
+              collidedEnemy.stunTimer = Math.max(collidedEnemy.stunTimer, 1.0);
+              this.damageEnemy(collidedEnemy, computeLuffyPushCollisionDamage(collidedEnemy.maxHp), 0, 80, true, true);
+            }
+          } else {
+            en.luffyPushRemaining = Math.max(0, en.luffyPushRemaining - pushDt);
+          }
+        }
         this.resolveEntityWorld(en, en.radius);
       }
 
@@ -5235,6 +6283,100 @@ export class GameEngine {
           continue;
         }
         if (z.life > 0) keep.push(z);
+      } else if (z.kind === 'sasukeSusanooRing') {
+        z.life -= dt;
+        if (z.life > 0) keep.push(z);
+      } else if (z.kind === 'sasukeIndraCue' && !z.detonated) {
+        z.delay -= dt;
+        if (z.delay > 0 && Math.random() < 0.8) {
+          const ang = Math.random() * Math.PI * 2;
+          const r = z.radius * (0.25 + 0.75 * clamp(z.delay / 0.45, 0, 1));
+          this.spawnParticle(
+            z.x + Math.cos(ang) * r,
+            z.y + Math.sin(ang) * r,
+            -Math.cos(ang) * 90,
+            -Math.sin(ang) * 90,
+            3.5,
+            Math.random() < 0.45 ? '#38bdf8' : '#a855f7',
+            0.22,
+            true,
+            0.08
+          );
+        }
+        if (z.delay <= 0) {
+          z.detonated = true;
+          this.spawnSpriteEffect('si_zuozhu01', z.x, z.y, 0, 1.25, false, false, '10000093', undefined, z.owner);
+          this.spawnSpriteEffect('skill_zuozhu06', z.x, z.y, 0, 1.15, false, false, '10000093', undefined, z.owner);
+          this.spawnBurst(z.x, z.y, 28, '#a855f7', 90, 320, 4.5, true);
+          this.spawnBurst(z.x, z.y, 18, '#38bdf8', 70, 260, 3.6, true);
+          this.sfx.playSasukeIndra((fromBot ? 0.6 : 0.96) * this.getSpatialAudioScale(z.x, z.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
+          const ownerActor = fromBot ? this.bot : this.player;
+          if (this.mode === 'pvp') {
+            const target = fromBot ? this.player : this.bot;
+            if (target && target.hp > 0 && Math.hypot(target.x - z.x, target.y - z.y) <= z.radius + target.radius) {
+              this.damageFighter(target, ownerActor ?? null, z.damage, z.x, z.y, {
+                knockback: 180,
+                isCrit: true,
+                isSkill: true,
+                appliesAmaterasu: true,
+                amaterasuForm: true,
+              });
+            }
+          } else if (!fromBot) {
+            for (const en of this.enemies) {
+              if (en.aiState === 'ko') continue;
+              if (Math.hypot(en.x - z.x, en.y - z.y) <= z.radius + en.radius) {
+                this.damageEnemy(en, z.damage, Math.atan2(en.y - z.y, en.x - z.x), 180, true, true, {
+                  appliesAmaterasu: true,
+                  amaterasuForm: true,
+                  amaterasuPower: z.power,
+                });
+              }
+            }
+          }
+          this.hitstopTimer = Math.max(this.hitstopTimer, 0.05);
+          this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.45);
+        }
+        if (!z.detonated || z.life > 0) keep.push(z);
+      } else if (z.kind === 'sasukeIndraCue' && z.detonated) {
+        z.life -= dt;
+        if (z.life > 0) keep.push(z);
+      } else if (z.kind === 'sasukeDecoy' && !z.detonated) {
+        z.delay -= dt;
+        z.life = Math.max(0, z.delay);
+        if (z.delay <= 0) {
+          z.detonated = true;
+          const ownerActor = fromBot ? this.bot : this.player;
+          this.spawnSpriteEffect('skill_zuozhu02', z.x, z.y, 0, 1.05, false, false, '10000093', undefined, z.owner);
+          this.spawnBurst(z.x, z.y, 24, '#a855f7', 75, 270, 4.0, true);
+          this.sfx.playSasukeCounter((fromBot ? 0.55 : 0.88) * this.getSpatialAudioScale(z.x, z.y, SKILL_AUDIO_AUDIBLE_DISTANCE));
+          if (this.mode === 'pvp') {
+            const target = fromBot ? this.player : this.bot;
+            if (target && target.hp > 0 && Math.hypot(target.x - z.x, target.y - z.y) <= z.radius + target.radius) {
+              this.damageFighter(target, ownerActor ?? null, z.damage, z.x, z.y, {
+                knockback: 140,
+                isCrit: true,
+                isSkill: true,
+                appliesAmaterasu: true,
+                amaterasuForm: Boolean(ownerActor && ownerActor.sasukeSusanooTimer > 0),
+              });
+            }
+          } else if (!fromBot) {
+            for (const en of this.enemies) {
+              if (en.aiState === 'ko') continue;
+              if (Math.hypot(en.x - z.x, en.y - z.y) <= z.radius + en.radius) {
+                this.damageEnemy(en, z.damage, Math.atan2(en.y - z.y, en.x - z.x), 140, true, true, {
+                  appliesAmaterasu: true,
+                  amaterasuForm: Boolean(ownerActor && ownerActor.sasukeSusanooTimer > 0),
+                  amaterasuPower: z.power,
+                });
+              }
+            }
+          }
+          this.hitstopTimer = Math.max(this.hitstopTimer, 0.038);
+          this.shakeTrauma = Math.min(1, this.shakeTrauma + 0.3);
+        }
+        if (!z.detonated) keep.push(z);
       }
     }
     this.zones = keep;
@@ -5829,12 +6971,14 @@ export class GameEngine {
     }
 
     let landed = true;
-    if (actualDmg > 0 || (victim.heroId === 'zoro' && victim.parryTimer > 0)) {
+    if (actualDmg > 0 || (victim.heroId === 'zoro' && victim.parryTimer > 0) || (victim.heroId === 'sasuke' && (victim.sasukeCounterStanceTimer > 0 || victim.sasukeWardCount > 0))) {
       landed = this.damageFighter(victim, attacker, actualDmg, proj.x, proj.y, {
         knockback: proj.knockbackDist ? 120 : 140,
-        isSkill: Boolean(proj.appliesThorPassive || proj.appliesOniMark || proj.pierce || proj.explosionRadius),
+        isSkill: Boolean(proj.appliesThorPassive || proj.appliesOniMark || (!proj.isBasicAttack && proj.appliesAmaterasu) || proj.pierce || proj.explosionRadius),
         lifesteal: narutoLifesteal > 0 ? narutoLifesteal : undefined,
         appliesThorPassive: proj.appliesThorPassive,
+        appliesAmaterasu: proj.appliesAmaterasu,
+        amaterasuForm: proj.amaterasuForm,
         trueDmgMissingPct: proj.trueDmgMissingPct,
         stunDuration: proj.stunDuration,
         slowDuration: proj.slowDuration,
@@ -6157,9 +7301,12 @@ export class GameEngine {
                   ang,
                   proj.knockbackDist ? 120 : 140,
                   false,
-                  Boolean(proj.appliesThorPassive || proj.appliesOniMark || proj.pierce),
+                  Boolean(proj.appliesThorPassive || proj.appliesOniMark || proj.appliesAmaterasu || proj.pierce),
                   {
                     appliesThorPassive: proj.appliesThorPassive,
+                    appliesAmaterasu: proj.appliesAmaterasu,
+                    amaterasuForm: proj.amaterasuForm,
+                    amaterasuPower: proj.powerSnapshot,
                     lifesteal: narutoLifesteal > 0 ? narutoLifesteal : undefined,
                     trueDmgMissingPct: proj.trueDmgMissingPct,
                   }
@@ -6356,6 +7503,9 @@ export class GameEngine {
         if (fx.attachTag === 'kakashiEmpower' && ownerActor.kakashiEmpowerTimer <= 0) continue;
         if (fx.attachTag === 'kakashiDash' && ownerActor.forcedMotion?.kind !== 'kakashiDash') continue;
         if (fx.attachTag === 'doraemonFlight' && ownerActor.doraemonFlightTimer <= 0) continue;
+        if (fx.attachTag === 'luffyShield' && (ownerActor.shield <= 0 || ownerActor.shieldSource !== 'luffyR')) continue;
+        if (fx.attachTag === 'sasukeSusanoo' && ownerActor.sasukeSusanooTimer <= 0) continue;
+        if (fx.attachTag === 'sasukeCounter' && ownerActor.sasukeCounterStanceTimer <= 0) continue;
         fx.x = ownerActor.x;
         fx.y = ownerActor.y - (fx.attachTag === 'zoroScatter' ? ZORO_Q_VFX_Y_OFFSET : 0);
       }
@@ -6469,7 +7619,12 @@ export class GameEngine {
                 this.bot.kakashiEmpowerTimer > 0 ||
                 this.bot.kakashiQShots > 0 ||
                 this.bot.doraemonFlightTimer > 0 ||
-                this.bot.doraemonPortalTimer > 0
+                this.bot.doraemonPortalTimer > 0 ||
+                this.bot.luffyChannelTimer > 0 ||
+                this.bot.sasukeSusanooTimer > 0 ||
+                this.bot.sasukeCounterStanceTimer > 0 ||
+                this.bot.sasukeStealthTimer > 0 ||
+                this.bot.sasukeWardCount > 0
             ),
             parryActive: this.bot.parryTimer > 0,
           }
@@ -6531,7 +7686,12 @@ export class GameEngine {
           p.kakashiEmpowerTimer > 0 ||
           p.kakashiQShots > 0 ||
           p.doraemonFlightTimer > 0 ||
-          p.doraemonPortalTimer > 0
+          p.doraemonPortalTimer > 0 ||
+          p.luffyChannelTimer > 0 ||
+          p.sasukeSusanooTimer > 0 ||
+          p.sasukeCounterStanceTimer > 0 ||
+          p.sasukeStealthTimer > 0 ||
+          p.sasukeWardCount > 0
       ),
       narutoShots: p.narutoShots,
       narutoNineTailsActive: p.narutoNineTailsTimer > 0,
@@ -6541,6 +7701,13 @@ export class GameEngine {
       kakashiKamuiActive: this.zones.some((z) => z.kind === 'kakashiKamui' && z.owner === 'player' && z.life > 0),
       doraemonFlightActive: p.doraemonFlightTimer > 0,
       doraemonPortalActive: p.doraemonPortalTimer > 0,
+      luffyChanneling: p.luffyChannelTimer > 0,
+      sasukeSusanooActive: p.sasukeSusanooTimer > 0,
+      sasukeIndraReady: p.sasukeIndraReadyTimer > 0,
+      sasukeCounterStanceActive: p.sasukeCounterStanceTimer > 0,
+      sasukeCounterReady: p.sasukeCounterMarkTimer > 0,
+      sasukeStealthActive: p.sasukeStealthTimer > 0,
+      sasukeWards: p.sasukeWardCount,
       silenceActive: p.silenceTimer > 0,
       rootActive: p.rootTimer > 0,
     };
@@ -6549,7 +7716,7 @@ export class GameEngine {
       ? `${botSnapshot.heroId}|${botSnapshot.hp}|${botSnapshot.shield}|${botSnapshot.mana}|${botSnapshot.stunned}|${botSnapshot.rooted}|${botSnapshot.silenced}|${botSnapshot.auraActive}|${botSnapshot.parryActive}`
       : 'nobot';
 
-    const sig = `${hud.phase}|${hud.mode}|${hud.heroId}|${hud.zoroSkin}|${hud.botHeroId}|${botSig}|${hud.hp}|${hud.shield}|${hud.mana}|${hud.swordLevel}|${hud.wave}|${hud.enemiesRemaining}|${hud.kills}|${hud.chestsOpened}|${hud.elapsedSeconds}|${hud.muted}|${hud.bannerText}|${hud.nearbyChestLabel}|${hud.qCd}|${hud.qCharges}|${hud.eCd}|${hud.eCharges}|${hud.rCd}|${hud.rCharges}|${hud.healCd}|${hud.flashCd}|${hud.scatterShots}|${hud.parryActive}|${hud.reflectCharges}|${hud.apocBurstReady}|${hud.apocCastBurstCount}|${hud.auraActive}|${hud.narutoShots}|${hud.narutoNineTailsActive}|${hud.kakashiQShots}|${hud.kakashiEmpowerActive}|${hud.kakashiStacks}|${hud.kakashiKamuiActive}|${hud.doraemonFlightActive}|${hud.doraemonPortalActive}|${hud.silenceActive}|${hud.rootActive}`;
+    const sig = `${hud.phase}|${hud.mode}|${hud.heroId}|${hud.zoroSkin}|${hud.botHeroId}|${botSig}|${hud.hp}|${hud.shield}|${hud.mana}|${hud.swordLevel}|${hud.wave}|${hud.enemiesRemaining}|${hud.kills}|${hud.chestsOpened}|${hud.elapsedSeconds}|${hud.muted}|${hud.bannerText}|${hud.nearbyChestLabel}|${hud.qCd}|${hud.qCharges}|${hud.eCd}|${hud.eCharges}|${hud.rCd}|${hud.rCharges}|${hud.healCd}|${hud.flashCd}|${hud.scatterShots}|${hud.parryActive}|${hud.reflectCharges}|${hud.apocBurstReady}|${hud.apocCastBurstCount}|${hud.auraActive}|${hud.narutoShots}|${hud.narutoNineTailsActive}|${hud.kakashiQShots}|${hud.kakashiEmpowerActive}|${hud.kakashiStacks}|${hud.kakashiKamuiActive}|${hud.doraemonFlightActive}|${hud.doraemonPortalActive}|${hud.luffyChanneling}|${hud.sasukeSusanooActive}|${hud.sasukeIndraReady}|${hud.sasukeCounterStanceActive}|${hud.sasukeCounterReady}|${hud.sasukeStealthActive}|${hud.sasukeWards}|${hud.silenceActive}|${hud.rootActive}`;
     if (force || sig !== this.lastHudSignature) {
       this.lastHudSignature = sig;
       this.callbacks.onHudChange(hud);
@@ -6809,10 +7976,24 @@ export class GameEngine {
         src.kakashiEmpowerTimer > 0 ||
         src.kakashiQShots > 0 ||
         src.doraemonFlightTimer > 0 ||
-        src.doraemonPortalTimer > 0
+        src.doraemonPortalTimer > 0 ||
+        src.luffyChannelTimer > 0 ||
+        src.sasukeSusanooTimer > 0 ||
+        src.sasukeCounterStanceTimer > 0 ||
+        src.sasukeStealthTimer > 0 ||
+        src.sasukeWardCount > 0
     );
     dst.doraemonFlightActive = src.doraemonFlightTimer > 0;
     dst.doraemonPortalActive = src.doraemonPortalTimer > 0;
+    dst.luffyChanneling = src.luffyChannelTimer > 0;
+    dst.sasukeSusanooActive = src.sasukeSusanooTimer > 0;
+    dst.sasukeStealthActive = src.sasukeStealthTimer > 0;
+    dst.sasukeCounterStanceActive = src.sasukeCounterStanceTimer > 0;
+    dst.sasukeWards = src.sasukeWardCount;
+    dst.sasukeCounterTargetId = src.sasukeCounterTargetId;
+    dst.sasukeCounterMarkTimer = src.sasukeCounterMarkTimer;
+    dst.sasukeEMarkTimer = src.sasukeEMarkTimer;
+    dst.amaterasuTimer = src.amaterasuTimer;
     dst.squashX = src.squashX;
     dst.squashY = src.squashY;
     dst.swordLevel = src.swordLevel;
@@ -6865,6 +8046,8 @@ export class GameEngine {
           stunTimer: 0,
           rootTimer: 0,
           silenceTimer: 0,
+          amaterasuTimer: 0,
+          sasukeEMarkTimer: 0,
         };
         this.snapshotEnemyPool[i] = dst;
       }
@@ -6900,6 +8083,8 @@ export class GameEngine {
       dst.stunTimer = en.stunTimer;
       dst.rootTimer = en.rootTimer;
       dst.silenceTimer = en.silenceTimer;
+      dst.amaterasuTimer = en.amaterasuTimer;
+      dst.sasukeEMarkTimer = en.sasukeEMarkTimer;
       this.snapshotEnemiesOut.push(dst);
     }
 
@@ -7074,6 +8259,7 @@ export class GameEngine {
       dst.kind = zn.kind;
       dst.x = zn.x;
       dst.y = zn.y;
+      dst.facingAngle = zn.facingAngle;
       dst.radius = zn.radius;
       dst.delay = zn.delay;
       dst.life = zn.life;

@@ -80,10 +80,25 @@ export function getRpgSkillCost(heroId: HeroId, slot: 'q' | 'e' | 'r'): number {
       return slot === 'q' ? 25 : slot === 'e' ? 75 : 25;
     case 'doraemon':
       return slot === 'q' ? 25 : slot === 'e' ? 60 : 35;
+    case 'luffy':
+      return slot === 'q' ? 25 : slot === 'e' ? 55 : 40;
+    case 'sasuke':
+      return slot === 'e' ? 100 : 0;
     case 'naruto':
     default:
       return slot === 'q' ? 25 : slot === 'e' ? 50 : 25;
   }
+}
+
+export function getRpgEffectiveSkillCost(
+  actor: Pick<Player, 'heroId' | 'sasukeIndraReadyTimer' | 'sasukeCounterMarkTimer'>,
+  slot: 'q' | 'e' | 'r'
+): number {
+  if (actor.heroId === 'sasuke') {
+    if (slot === 'e' && actor.sasukeIndraReadyTimer > 0) return 0;
+    if (slot === 'r' && actor.sasukeCounterMarkTimer > 0) return 0;
+  }
+  return getRpgSkillCost(actor.heroId, slot);
 }
 
 export function createInitialPlayer(
@@ -93,13 +108,13 @@ export function createInitialPlayer(
 ): Player {
   const tankId = HERO_TO_TANK_ID[heroId];
   const baseMaxHp =
-    heroId === 'panda'
+    heroId === 'panda' || heroId === 'luffy'
       ? 135
       : heroId === 'zoro' || heroId === 'chopper'
         ? 120
         : heroId === 'naruto'
           ? 115
-          : heroId === 'apocalypse' || heroId === 'thor' || heroId === 'doraemon'
+          : heroId === 'apocalypse' || heroId === 'thor' || heroId === 'doraemon' || heroId === 'sasuke'
             ? 110
             : 100;
   const maxHp = mode === 'pvp' ? baseMaxHp * PVP_HP_MULTIPLIER : baseMaxHp;
@@ -108,13 +123,13 @@ export function createInitialPlayer(
       ? 150
       : heroId === 'chopper'
         ? 140
-        : heroId === 'naruto'
+        : heroId === 'naruto' || heroId === 'sasuke'
           ? 100
           : 120;
   const baseDamage =
     heroId === 'naruto'
       ? 25
-      : heroId === 'zoro' || heroId === 'panda' || heroId === 'kakashi'
+      : heroId === 'zoro' || heroId === 'panda' || heroId === 'kakashi' || heroId === 'luffy' || heroId === 'sasuke'
         ? 24
         : heroId === 'thor'
           ? 23
@@ -165,6 +180,14 @@ export function createInitialPlayer(
   } else if (heroId === 'doraemon') {
     qMaxCd = 8;
     eMaxCd = 25;
+    rMaxCd = 8;
+  } else if (heroId === 'luffy') {
+    qMaxCd = 8;
+    eMaxCd = 25;
+    rMaxCd = 10;
+  } else if (heroId === 'sasuke') {
+    qMaxCd = 6;
+    eMaxCd = 20;
     rMaxCd = 8;
   } else {
     qMaxCd = 5;
@@ -310,6 +333,28 @@ export function createInitialPlayer(
     doraemonTrapTickCd: 0,
     doraemonEMarkTimer: 0,
     doraemonSpaceMarkTimer: 0,
+
+    luffyPassiveCd: 0,
+    luffyChannelTimer: 0,
+    luffyChannelAngle: 0,
+
+    sasukeSusanooTimer: 0,
+    sasukeIndraReadyTimer: 0,
+    sasukeCounterStanceTimer: 0,
+    sasukeCounterMarkTimer: 0,
+    sasukeCounterTargetId: 0,
+    sasukeStealthTimer: 0,
+    sasukeWardCount: 0,
+    sasukeWardTimer: 0,
+    sasukeEnergyTimer: heroId === 'sasuke' ? 1.0 : 0,
+    sasukeEMarkTimer: 0,
+    amaterasuTimer: 0,
+    amaterasuTickTimer: 0,
+    amaterasuSpreadTimer: 0,
+    amaterasuChainEnd: 0,
+    amaterasuPower: 0,
+    amaterasuOwner: undefined,
+    amaterasuForm: false,
   };
 }
 
@@ -890,6 +935,66 @@ export function getKakashiBasicComboSpec(comboStep: number): KakashiMeleeComboSp
   return KAKASHI_BASIC_COMBO_SPECS[comboStep - 1] ?? KAKASHI_BASIC_COMBO_SPECS[0];
 }
 
+export interface SasukeMeleeComboSpec {
+  step: 1 | 2 | 3;
+  animation: 'normal_bullet_blow02' | 'buff_zuozhu03' | 'skill_zuozhu01';
+  scale: number;
+  forwardOffset: number;
+  playbackRate: number;
+  isSpherical: boolean;
+  reach: number;
+  arc: number;
+  damageMultiplier: number;
+  knockback: number;
+  lunge: number;
+}
+
+export const SASUKE_BASIC_COMBO_SPECS: readonly SasukeMeleeComboSpec[] = [
+  {
+    step: 1,
+    animation: 'normal_bullet_blow02',
+    scale: 0.92,
+    forwardOffset: 38,
+    playbackRate: 1.55,
+    isSpherical: true,
+    reach: 96,
+    arc: Math.PI * 0.96,
+    damageMultiplier: 1.0,
+    knockback: 90,
+    lunge: 140,
+  },
+  {
+    step: 2,
+    animation: 'buff_zuozhu03',
+    scale: 0.56,
+    forwardOffset: 42,
+    playbackRate: 1.65,
+    isSpherical: true,
+    reach: 106,
+    arc: Math.PI * 0.94,
+    damageMultiplier: 1.18,
+    knockback: 120,
+    lunge: 160,
+  },
+  {
+    step: 3,
+    animation: 'skill_zuozhu01',
+    scale: 0.78,
+    forwardOffset: 46,
+    playbackRate: 1.5,
+    isSpherical: true,
+    reach: 118,
+    arc: Math.PI * 1.16,
+    damageMultiplier: 1.45,
+    knockback: 185,
+    lunge: 190,
+  },
+];
+
+export function getSasukeBasicComboSpec(comboStep: number): SasukeMeleeComboSpec {
+  return SASUKE_BASIC_COMBO_SPECS[comboStep - 1] ?? SASUKE_BASIC_COMBO_SPECS[0];
+}
+
 export function getKakashiSkillMultiplier(stacks: number): number {
   return 1 + 0.1 * clamp(stacks, 0, 5);
 }
@@ -1028,6 +1133,103 @@ export function applyNarutoCloneStack(
   };
 }
 
+export function applyLuffyPhysicalMitigation(amount: number, isSkill: boolean): number {
+  if (isSkill || amount <= 0) return amount;
+  return Math.max(1, Math.round(amount * 0.82));
+}
+
+export function tryTriggerLuffyLastStandPassive(
+  victim: Player,
+  incomingDamage: number
+): boolean {
+  if (
+    victim.heroId !== 'luffy' ||
+    victim.luffyPassiveCd > 0 ||
+    victim.hp <= 0 ||
+    incomingDamage <= 0
+  ) {
+    return false;
+  }
+  const threshold = victim.maxHp * 0.4;
+  if (victim.hp - incomingDamage >= threshold) {
+    return false;
+  }
+  victim.luffyPassiveCd = 30;
+  victim.hp = Math.max(1, Math.min(victim.hp, Math.ceil(threshold)));
+  victim.iframeTimer = Math.max(victim.iframeTimer, 1.5);
+  victim.stunTimer = 0;
+  victim.rootTimer = 0;
+  victim.silenceTimer = 0;
+  victim.slowTimer = 0;
+  victim.slowPct = 0;
+  victim.speedBoostTimer = Math.max(victim.speedBoostTimer, 1.5);
+  victim.speedBoostPct = Math.max(victim.speedBoostPct, 0.35);
+  return true;
+}
+
+export function computeLuffyPushCollisionDamage(targetMaxHp: number): number {
+  return Math.max(4, Math.round(targetMaxHp * 0.05));
+}
+
+export interface AmaterasuTarget {
+  amaterasuTimer: number;
+  amaterasuTickTimer: number;
+  amaterasuSpreadTimer: number;
+  amaterasuChainEnd: number;
+  amaterasuPower: number;
+  amaterasuForm: boolean;
+}
+
+export function applyAmaterasuIgnite(
+  target: AmaterasuTarget,
+  power: number,
+  form: boolean,
+  remainingChain = 12.0
+): number {
+  const duration = Math.min(4.0, Math.max(0.5, remainingChain));
+  target.amaterasuTimer = duration;
+  target.amaterasuTickTimer = 1.0;
+  target.amaterasuSpreadTimer = 0.9;
+  target.amaterasuChainEnd = Math.max(target.amaterasuChainEnd, remainingChain);
+  target.amaterasuPower = power;
+  target.amaterasuForm = form;
+  return Math.max(1, Math.round(power * 0.75));
+}
+
+export function activateSasukeCounter(defender: Player, attackerId: number): boolean {
+  if (defender.heroId !== 'sasuke' || defender.sasukeCounterStanceTimer <= 0) return false;
+  defender.sasukeCounterStanceTimer = 0;
+  defender.sasukeStealthTimer = 3.0;
+  defender.sasukeCounterMarkTimer = 3.0;
+  defender.sasukeCounterTargetId = attackerId;
+  defender.qCd = Number((defender.qCd * 0.25).toFixed(3));
+  defender.rCd = 0;
+  return true;
+}
+
+export function grantSasukeWards(sasuke: Player, count = 3, duration = 3.0): void {
+  if (sasuke.heroId !== 'sasuke') return;
+  sasuke.sasukeWardCount = count;
+  sasuke.sasukeWardTimer = duration;
+}
+
+export function breakSasukeStealthToWards(sasuke: Player): boolean {
+  if (sasuke.heroId !== 'sasuke' || sasuke.sasukeStealthTimer <= 0) return false;
+  sasuke.sasukeStealthTimer = 0;
+  sasuke.sasukeWardCount = 3;
+  sasuke.sasukeWardTimer = 3.0;
+  return true;
+}
+
+export function consumeSasukeWard(defender: Player, isPeriodic = false): boolean {
+  if (isPeriodic || defender.heroId !== 'sasuke' || defender.sasukeWardCount <= 0) return false;
+  defender.sasukeWardCount = Math.max(0, defender.sasukeWardCount - 1);
+  if (defender.sasukeWardCount === 0) {
+    defender.sasukeWardTimer = 0;
+  }
+  return true;
+}
+
 export const DEFAULT_ATTACK_SPEED_MULT = 0.6;
 
 export function scaleAttackCooldown(baseCooldown: number): number {
@@ -1049,6 +1251,10 @@ export function getHeroBasicAttackCooldown(heroId: HeroId, apocBoosted = false):
     case 'kakashi':
       return scaleAttackCooldown(apocBoosted ? 0.36 : 0.45);
     case 'doraemon':
+      return scaleAttackCooldown(0.45);
+    case 'luffy':
+      return scaleAttackCooldown(0.45);
+    case 'sasuke':
       return scaleAttackCooldown(0.45);
     case 'naruto':
     default:
@@ -1182,6 +1388,16 @@ export function spawnEnemy(
     doraemonTrapTickCd: 0,
     doraemonEMarkTimer: 0,
     doraemonSpaceMarkTimer: 0,
+    amaterasuTimer: 0,
+    amaterasuTickTimer: 0,
+    amaterasuSpreadTimer: 0,
+    amaterasuChainEnd: 0,
+    amaterasuPower: 0,
+    amaterasuForm: false,
+    sasukeEMarkTimer: 0,
+    luffyPushVx: 0,
+    luffyPushVy: 0,
+    luffyPushRemaining: 0,
   };
 
   if (kind === 'slime') {
@@ -1395,7 +1611,10 @@ export function stepEnemyAI(
   const dist = Math.hypot(dx, dy);
   const angleToPlayer = Math.atan2(dy, dx);
 
-  if (enemy.aiState === 'patrol') {
+  const playerStealthed = player.sasukeStealthTimer > 0 || player.kakashiStealthTimer > 0;
+
+  if (enemy.aiState === 'patrol' || (playerStealthed && enemy.aiState === 'chase')) {
+    enemy.aiState = 'patrol';
     enemy.patrolTimer -= dt;
     if (enemy.patrolTimer <= 0) {
       enemy.patrolAngle += Math.PI * 0.65;
@@ -1411,7 +1630,7 @@ export function stepEnemyAI(
     enemy.vy = lerp(enemy.vy, Math.sin(enemy.patrolAngle) * patrolSpeed, clamp(dt * 6, 0, 1));
     enemy.aimAngle = enemy.patrolAngle;
 
-    if (dist <= enemy.aggroRange) {
+    if (!playerStealthed && dist <= enemy.aggroRange) {
       enemy.aiState = 'chase';
       enemy.stateTimer = 0;
     }
@@ -1547,7 +1766,13 @@ export interface PvpBotDecision {
 }
 
 export function isMeleeDuelistHero(heroId: HeroId): boolean {
-  return heroId === 'zoro' || heroId === 'panda' || heroId === 'naruto' || heroId === 'kakashi';
+  return (
+    heroId === 'zoro' ||
+    heroId === 'panda' ||
+    heroId === 'naruto' ||
+    heroId === 'kakashi' ||
+    heroId === 'sasuke'
+  );
 }
 
 export function stepPvpBotDecision(
@@ -1589,10 +1814,10 @@ export function stepPvpBotDecision(
   let wantsFlash = false;
   const wantsHeal = bot.hp > 0 && bot.hp < bot.maxHp * 0.35 && bot.healCd <= 0;
 
-  // Priority 1: Dodge hostile un-detonated Thor R strike zones
+  // Priority 1: Dodge hostile un-detonated Thor R or Sasuke Indra strike zones
   let dangerZone: ZoneEffect | null = null;
   for (const z of zones) {
-    if (z.kind === 'thorStrikeCue' && !z.detonated && z.owner !== 'bot') {
+    if ((z.kind === 'thorStrikeCue' || z.kind === 'sasukeIndraCue') && !z.detonated && z.owner !== 'bot') {
       if (Math.hypot(bot.x - z.x, bot.y - z.y) <= z.radius + bot.radius + 20) {
         dangerZone = z;
         break;
@@ -1629,8 +1854,8 @@ export function stepPvpBotDecision(
         rawMoveY = perpY * 0.85 + uy * 0.25;
       }
     } else {
-      const minComfort = 185;
-      const maxComfort = 365;
+      const minComfort = bot.heroId === 'luffy' ? 160 : 185;
+      const maxComfort = bot.heroId === 'luffy' ? 320 : 365;
       if (dist < minComfort) {
         rawMoveX = -ux * 0.9 + perpX * 0.45;
         rawMoveY = -uy * 0.9 + perpY * 0.45;
@@ -1693,12 +1918,21 @@ export function stepPvpBotDecision(
               ? 540
               : bot.heroId === 'doraemon'
                 ? 460
-                : 450;
+                : bot.heroId === 'luffy'
+                  ? 440
+                  : bot.heroId === 'sasuke'
+                    ? 104
+                    : 450;
 
+  const opponentStealthed =
+    (opponent.heroId === 'sasuke' && opponent.sasukeStealthTimer > 0) ||
+    (opponent.heroId === 'kakashi' && opponent.kakashiStealthTimer > 0);
   const wantsBasic =
+    !opponentStealthed &&
     bot.stunTimer <= 0 &&
     bot.windupTimer <= 0 &&
     bot.dashTimer <= 0 &&
+    bot.luffyChannelTimer <= 0 &&
     bot.attackCooldown <= 0 &&
     dist <= basicRange + opponent.radius &&
     (isMelee || hasLineOfSight);
@@ -1712,15 +1946,16 @@ export function stepPvpBotDecision(
     bot.stunTimer <= 0 &&
     bot.silenceTimer <= 0 &&
     bot.windupTimer <= 0 &&
+    bot.luffyChannelTimer <= 0 &&
     !bot.forcedMotion &&
     brain.skillThinkTimer <= 0
   ) {
     const canMove = bot.rootTimer <= 0;
-    const canQ = bot.qCd <= 0 && bot.qCharges > 0 && bot.mana >= getRpgSkillCost(bot.heroId, 'q');
-    const canE = bot.eCd <= 0 && bot.eCharges > 0 && bot.mana >= getRpgSkillCost(bot.heroId, 'e');
+    const canQ = bot.qCd <= 0 && bot.qCharges > 0 && bot.mana >= getRpgEffectiveSkillCost(bot, 'q');
+    const canE = bot.eCd <= 0 && bot.eCharges > 0 && bot.mana >= getRpgEffectiveSkillCost(bot, 'e');
     const canR =
       (bot.heroId === 'zoro' && bot.reflectCharges > 0) ||
-      (bot.rCd <= 0 && bot.rCharges > 0 && bot.mana >= getRpgSkillCost(bot.heroId, 'r'));
+      (bot.rCd <= 0 && bot.rCharges > 0 && bot.mana >= getRpgEffectiveSkillCost(bot, 'r'));
 
     if (bot.heroId === 'zoro') {
       if (canR && bot.reflectCharges > 0 && dist <= 620) {
@@ -1786,6 +2021,31 @@ export function stepPvpBotDecision(
         wantsQ = true;
       } else if (canR && dist <= 560) {
         wantsR = true;
+      }
+    } else if (bot.heroId === 'luffy') {
+      if (canR && canMove && dist <= 360) {
+        wantsR = true;
+      } else if (canQ && dist <= 350 && hasLineOfSight) {
+        wantsQ = true;
+      } else if (canE && dist <= 350) {
+        wantsE = true;
+      }
+    } else if (bot.heroId === 'sasuke') {
+      if (canE && bot.sasukeIndraReadyTimer > 0 && dist <= 580 && !opponentStealthed) {
+        wantsE = true;
+      } else if (canR && bot.sasukeCounterMarkTimer > 0 && dist <= 710) {
+        wantsR = true;
+      } else if (
+        canR &&
+        bot.sasukeCounterStanceTimer <= 0 &&
+        dist <= 320 &&
+        (opponent.attackTimer > 0 || opponent.windupTimer > 0 || bot.hp < bot.maxHp * 0.72)
+      ) {
+        wantsR = true;
+      } else if (canE && dist <= 195 + opponent.radius) {
+        wantsE = true;
+      } else if (canQ && canMove && dist <= 420 && !opponentStealthed) {
+        wantsQ = true;
       }
     } else {
       // Naruto

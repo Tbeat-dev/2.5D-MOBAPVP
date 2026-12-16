@@ -154,6 +154,9 @@ export class SpriteAssetBank {
       TANK_CATALOG['10000039'].basicBullet.url,
       TANK_CATALOG['10000044'].basicBullet.url,
       TANK_CATALOG['10000080'].basicBullet.url,
+      TANK_CATALOG['10000046'].basicBullet.url,
+      TANK_CATALOG['10000093'].basicBullet.url,
+      ...(TANK_CATALOG['10000093'].skillBullets.e ? [TANK_CATALOG['10000093'].skillBullets.e.url] : []),
       '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/body/lanpangzi03_body.png',
       '/tanks/10000080_Doraemon/assets/source/zh_CN/tank/cannon/lanpangzi03_cannon.png',
     ];
@@ -545,7 +548,7 @@ export class SpriteAssetBank {
         heightMeters: 4.65,
       };
     }
-    if (heroId === 'naruto' || heroId === 'kakashi') {
+    if (heroId === 'naruto' || heroId === 'kakashi' || heroId === 'luffy' || heroId === 'sasuke') {
       return {
         frameCount: 4,
         anchorY: 11 / 68,
@@ -831,11 +834,15 @@ export class SpriteAssetBank {
           ? '#ea580c'
           : heroId === 'kakashi'
             ? '#1e3a5f'
-            : heroId === 'thor'
-              ? '#3b82f6'
-              : heroId === 'panda'
-                ? '#f8fafc'
-                : '#e04562';
+            : heroId === 'luffy'
+              ? '#dc2626'
+              : heroId === 'sasuke'
+                ? '#e2e8f0'
+                : heroId === 'thor'
+                  ? '#3b82f6'
+                  : heroId === 'panda'
+                    ? '#f8fafc'
+                    : '#e04562';
     const trim =
       heroId === 'doraemon'
         ? '#facc15'
@@ -843,15 +850,19 @@ export class SpriteAssetBank {
           ? '#facc15'
           : heroId === 'kakashi'
             ? '#38bdf8'
-            : heroId === 'thor'
-              ? '#93c5fd'
-              : heroId === 'panda'
-                ? '#1e293b'
-                : '#3bf0e4';
+            : heroId === 'luffy'
+              ? '#facc15'
+              : heroId === 'sasuke'
+                ? '#9333ea'
+                : heroId === 'thor'
+                  ? '#93c5fd'
+                  : heroId === 'panda'
+                    ? '#1e293b'
+                    : '#3bf0e4';
 
     ctx.translate(34, 57 + bob);
     // Legs
-    ctx.fillStyle = '#1e293b';
+    ctx.fillStyle = heroId === 'luffy' ? '#1d4ed8' : heroId === 'sasuke' ? '#1e1b4b' : '#1e293b';
     ctx.fillRect(-7 + (anim === 'running' && phase === 0 ? -2 : 0), -10, 5, 10);
     ctx.fillRect(2 + (anim === 'running' && phase === 1 ? 2 : 0), -10, 5, 10);
     // Torso
@@ -873,6 +884,28 @@ export class SpriteAssetBank {
       ctx.fillRect(-10, -29, 20, 4);
       ctx.fillStyle = '#ef4444';
       ctx.fillRect(-8, -22, 3, 3);
+    } else if (heroId === 'luffy') {
+      // Open red vest revealing chest + X-scar + yellow sash
+      ctx.fillStyle = '#f1d2b6';
+      ctx.fillRect(-5, -29, 10, 17);
+      ctx.strokeStyle = '#991b1b';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-3.5, -25);
+      ctx.lineTo(3.5, -18);
+      ctx.moveTo(3.5, -25);
+      ctx.lineTo(-3.5, -18);
+      ctx.stroke();
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-11, -13, 22, 4);
+      ctx.strokeStyle = '#0e1620';
+      ctx.lineWidth = 2.5;
+    } else if (heroId === 'sasuke') {
+      // Purple shimenawa rope belt + navy skirt apron
+      ctx.fillStyle = '#312e81';
+      ctx.fillRect(-11, -15, 22, 7);
+      ctx.fillStyle = '#9333ea';
+      ctx.fillRect(-12, -18, 24, 5);
     }
     // Head
     ctx.fillStyle = heroId === 'panda' ? '#ffffff' : '#f1d2b6';
@@ -984,6 +1017,71 @@ export class SpriteAssetBank {
       ctx.fillStyle = '#facc15';
       ctx.fillRect(-10, -50, 20, 2.5);
       ctx.fillRect(-1.5, -49, 3, 4);
+    } else if (heroId === 'luffy') {
+      // Black hair + Straw Hat with crimson band + rubber punch fist
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(0, -40, 10, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-5, -38, 2.5, 2.5);
+      ctx.fillRect(2.5, -38, 2.5, 2.5);
+      // Straw hat brim & crown
+      ctx.fillStyle = '#facc15';
+      ctx.strokeStyle = '#0e1620';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, -44, 17, 4.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -45, 9.5, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-9, -47.5, 18, 3);
+      // Rubber arm & fist
+      ctx.fillStyle = '#f1d2b6';
+      ctx.fillRect(10, -25, anim === 'attack' ? 14 : 6, 4);
+      ctx.beginPath();
+      ctx.arc(anim === 'attack' ? 24 : 16, -23, anim === 'attack' ? 5.5 : 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (heroId === 'sasuke') {
+      // Spiky dark-navy Uchiha hair + crimson Sharingan eyes + Kusanagi sword
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-11, -39);
+      ctx.lineTo(-15, -49);
+      ctx.lineTo(-7, -45);
+      ctx.lineTo(-4, -55);
+      ctx.lineTo(1, -47);
+      ctx.lineTo(7, -54);
+      ctx.lineTo(10, -45);
+      ctx.lineTo(15, -48);
+      ctx.lineTo(11, -39);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-5, -38, 2.8, 2.5);
+      ctx.fillRect(2.2, -38, 2.8, 2.5);
+      // Kusanagi sword + Chidori glow when attacking
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(11, -24, 15, 3.5);
+      if (anim === 'attack') {
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.arc(20, -22, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(20, -22, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
     } else if (heroId === 'thor') {
       ctx.fillRect(10, anim === 'attack' ? -36 : -26, 10, 12);
     } else if (heroId === 'panda') {

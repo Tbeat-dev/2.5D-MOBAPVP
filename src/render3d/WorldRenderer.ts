@@ -467,6 +467,9 @@ const DIRECTIONAL_ANIMS = new Set([
   'buff_leiqie',
   'leiqie',
   'si_lanpangzi022_beam',
+  'fxstart_xiangpijiguanqiang',
+  'fxstart_xiangpijuquan',
+  'skill_zuozhu05',
 ]);
 
 const HORIZONTAL_BEAM_ANIMS = new Set(['si_lanpangzi022_beam']);
@@ -489,6 +492,15 @@ const GROUND_SKILL_ANIMS = new Set([
   'buff_lanpangzi_b',
   'si_lanpangzi021',
   'si_lanpangzi022_beam',
+  'fxstart_xiangpijiguanqiang',
+  'fxstart_xiangpijuquan',
+  'skill_zuozhu02',
+  'skill_zuozhu05',
+  'skill_zuozhu06',
+  'buff_zuozhu',
+  'buff_zuozhu01',
+  'buff_zuozhu02',
+  'buff_zuozhu06',
 ]);
 
 function probeSoftwareWebGL(): boolean {
@@ -609,6 +621,7 @@ export class WorldRenderer {
   private shadowGeo: THREE.PlaneGeometry;
   private ringGeo: THREE.RingGeometry;
   private thinRingGeo: THREE.RingGeometry;
+  private crispRingGeo: THREE.RingGeometry;
   private discGeo: THREE.CircleGeometry;
   private slashGeo: THREE.PlaneGeometry;
   private hpGeo: THREE.PlaneGeometry;
@@ -623,6 +636,7 @@ export class WorldRenderer {
   private slashPool: SlashVisualRig[] = [];
   private afterImagePool: AfterImageVisualRig[] = [];
   private zonePool: ZoneVisualRig[] = [];
+  private sasukeDecoyPool: ActorVisualRig[] = [];
   private skillPool: SkillEffectVisualRig[] = [];
   private floatTextPool: FloatingTextVisualRig[] = [];
   private particleInstMesh: THREE.InstancedMesh;
@@ -824,6 +838,9 @@ export class WorldRenderer {
 
     this.thinRingGeo = new THREE.RingGeometry(0.93, 1.0, 36);
     this.thinRingGeo.rotateX(-Math.PI / 2);
+
+    this.crispRingGeo = new THREE.RingGeometry(0.978, 1.0, 64);
+    this.crispRingGeo.rotateX(-Math.PI / 2);
 
     this.discGeo = new THREE.CircleGeometry(1, 28);
     this.discGeo.rotateX(-Math.PI / 2);
@@ -3013,6 +3030,8 @@ export class WorldRenderer {
       rig.material.color.setHex(0x93c5fd);
     } else if (actor.rootTimer > 0) {
       rig.material.color.setHex(0x67e8f9);
+    } else if (actor.sasukeStealthActive) {
+      rig.material.color.setHex(0xc4b5fd);
     } else {
       rig.material.color.setHex(0xffffff);
     }
@@ -3020,7 +3039,12 @@ export class WorldRenderer {
       actor.heroId === 'doraemon' && actor.doraemonFlightActive
         ? 0.52 + 0.09 * Math.sin(this.simTime * 11)
         : 0;
-    rig.material.opacity = actor.heroId === 'doraemon' && actor.doraemonPortalActive ? 0.68 : 1;
+    rig.material.opacity =
+      actor.heroId === 'doraemon' && actor.doraemonPortalActive
+        ? 0.68
+        : actor.sasukeStealthActive
+          ? 0.44
+          : 1;
 
     rig.sprite.visible = true;
     rig.sprite.center.set(0.5, clip.anchorY);
@@ -3044,6 +3068,11 @@ export class WorldRenderer {
       actor.auraActive ||
       actor.doraemonFlightActive ||
       actor.doraemonPortalActive ||
+      actor.luffyChanneling ||
+      actor.sasukeSusanooActive ||
+      actor.sasukeCounterStanceActive ||
+      actor.sasukeStealthActive ||
+      actor.sasukeWards > 0 ||
       actor.rootTimer > 0 ||
       hasPortalPostIframe
     ) {
@@ -3058,6 +3087,26 @@ export class WorldRenderer {
         rig.ringMaterial.color.setHex(0x22d3ee);
         rig.ringMaterial.opacity = 0.78 + 0.16 * Math.sin(this.simTime * 12);
         rig.ring.scale.setScalar(1.42);
+      } else if (actor.heroId === 'luffy' && (actor.luffyChanneling || actor.shield > 0)) {
+        rig.ringMaterial.color.setHex(0xef4444);
+        rig.ringMaterial.opacity = 0.78 + 0.16 * Math.sin(this.simTime * 12);
+        rig.ring.scale.setScalar(1.44);
+      } else if (actor.heroId === 'sasuke' && actor.sasukeSusanooActive) {
+        rig.ringMaterial.color.setHex(0xa855f7);
+        rig.ringMaterial.opacity = 0.28 + 0.08 * Math.sin(this.simTime * 12);
+        rig.ring.scale.setScalar(1.38);
+      } else if (actor.heroId === 'sasuke' && actor.sasukeCounterStanceActive) {
+        if (!showTeamRing) {
+          rig.ring.visible = false;
+        } else {
+          rig.ringMaterial.color.setHex(0x818cf8);
+          rig.ringMaterial.opacity = 0.22;
+          rig.ring.scale.setScalar(1.18);
+        }
+      } else if (actor.heroId === 'sasuke' && (actor.sasukeStealthActive || actor.sasukeWards > 0)) {
+        rig.ringMaterial.color.setHex(0xc084fc);
+        rig.ringMaterial.opacity = 0.68 + 0.15 * Math.sin(this.simTime * 10);
+        rig.ring.scale.setScalar(1.4);
       } else if (actor.shield > 0) {
         rig.ringMaterial.color.setHex(0xe2e8f0);
         rig.ringMaterial.opacity = 0.72;
@@ -3680,12 +3729,19 @@ export class WorldRenderer {
       rig.innerMesh.position.set(this.tmp3D.x, groundY + 0.12, this.tmp3D.z);
       rig.pulseMesh.position.set(this.tmp3D.x, groundY + 0.16, this.tmp3D.z);
 
+      rig.material.blending = THREE.AdditiveBlending;
       const useThinRing =
         z.kind === 'narutoVortex' ||
         z.kind === 'doraemonTrap' ||
         z.kind === 'doraemonSpaceCue' ||
-        z.kind === 'doraemonPortal';
-      rig.mesh.geometry = useThinRing ? this.thinRingGeo : this.ringGeo;
+        z.kind === 'doraemonPortal' ||
+        z.kind === 'sasukeDecoy';
+      rig.mesh.geometry =
+        z.kind === 'sasukeSusanooRing'
+          ? this.crispRingGeo
+          : useThinRing
+            ? this.thinRingGeo
+            : this.ringGeo;
       rig.pulseMesh.geometry = useThinRing ? this.thinRingGeo : this.ringGeo;
 
       if (z.kind === 'thorStrikeCue' && !z.detonated) {
@@ -3809,6 +3865,57 @@ export class WorldRenderer {
         rig.pulseMesh.scale.setScalar(r3d * (0.35 + ripple * 0.65));
         rig.pulseMat.color.setHex(0xf5d0fe);
         rig.pulseMat.opacity = (1 - ripple) * 0.48 * fade;
+      } else if (z.kind === 'sasukeIndraCue' && !z.detonated) {
+        const prog = THREE.MathUtils.clamp(1 - z.delay / 0.45, 0, 1);
+        const pulse = 0.75 + 0.25 * Math.sin(this.simTime * 24);
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(0xa855f7);
+        rig.material.opacity = 0.76 * pulse;
+
+        rig.innerMesh.scale.setScalar(Math.max(0.05, r3d * prog));
+        rig.innerMat.color.setHex(0x9333ea);
+        rig.innerMat.opacity = 0.18 + prog * 0.24;
+
+        rig.pulseMesh.scale.setScalar(r3d * (1.06 - prog * 0.52));
+        rig.pulseMat.color.setHex(0xe879f9);
+        rig.pulseMat.opacity = 0.52 + prog * 0.4;
+      } else if (z.kind === 'sasukeIndraCue' && z.detonated) {
+        const detProg = THREE.MathUtils.clamp(1 - z.life / Math.max(0.001, z.maxLife), 0, 1);
+        const fade = Math.pow(1 - detProg, 1.4);
+        rig.mesh.scale.setScalar(r3d * (1 + detProg * 0.22));
+        rig.material.color.setHex(0xc084fc);
+        rig.material.opacity = 0.9 * fade;
+
+        rig.innerMesh.scale.setScalar(r3d * (0.95 + detProg * 0.18));
+        rig.innerMat.color.setHex(0x7e22ce);
+        rig.innerMat.opacity = 0.36 * fade;
+
+        rig.pulseMesh.scale.setScalar(r3d * (0.5 + detProg * 0.8));
+        rig.pulseMat.color.setHex(0xf5d0fe);
+        rig.pulseMat.opacity = 0.9 * fade;
+
+        const flash = 8.4 * fade;
+        if (flash > bestFlashIntensity) {
+          bestFlashIntensity = flash;
+          bestFlashX = this.tmp3D.x;
+          bestFlashY = groundY + 2.6;
+          bestFlashZ = this.tmp3D.z;
+        }
+      } else if (z.kind === 'sasukeSusanooRing') {
+        const prog = THREE.MathUtils.clamp(1 - z.life / Math.max(0.001, z.maxLife), 0, 1);
+        const fade = Math.pow(Math.max(0, 1 - prog), 0.55);
+        rig.material.blending = THREE.NormalBlending;
+        rig.mesh.scale.setScalar(r3d);
+        rig.material.color.setHex(0xf056f5);
+        rig.material.opacity = 0.96 * fade;
+
+        rig.innerMesh.visible = false;
+        rig.pulseMesh.visible = false;
+      } else if (z.kind === 'sasukeDecoy') {
+        // Decoy tank visual + subtle purple ring is rendered cleanly in updateSasukeDecoys()
+        rig.mesh.visible = false;
+        rig.innerMesh.visible = false;
+        rig.pulseMesh.visible = false;
       } else {
         const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
         const ripple = (this.simTime * 1.15) % 1;
@@ -3826,16 +3933,157 @@ export class WorldRenderer {
       }
     }
 
+    let extraZoneIdx = zones.length;
+    const renderMarkedTargetRings = (tx: number, ty: number, radius: number) => {
+      world2DTo3D(tx, ty, this.tmp3D);
+      if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, 12)) return;
+      const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
+
+      const outerRig = this.getOrCreateZoneRig(extraZoneIdx++);
+      outerRig.mesh.visible = true;
+      outerRig.innerMesh.visible = false;
+      outerRig.pulseMesh.visible = false;
+      outerRig.mesh.geometry = this.crispRingGeo;
+      outerRig.material.blending = THREE.NormalBlending;
+      outerRig.mesh.position.set(this.tmp3D.x, groundY + 0.14, this.tmp3D.z);
+      outerRig.mesh.scale.setScalar(185 / WORLD_SCALE_K);
+      outerRig.material.color.setHex(0xf056f5);
+      outerRig.material.opacity = 0.95;
+
+      const innerRig = this.getOrCreateZoneRig(extraZoneIdx++);
+      innerRig.mesh.visible = true;
+      innerRig.innerMesh.visible = true;
+      innerRig.pulseMesh.visible = true;
+      innerRig.mesh.geometry = this.ringGeo;
+      innerRig.pulseMesh.geometry = this.thinRingGeo;
+      innerRig.material.blending = THREE.AdditiveBlending;
+      const innerR = (radius + 18) / WORLD_SCALE_K;
+      innerRig.mesh.position.set(this.tmp3D.x, groundY + 0.16, this.tmp3D.z);
+      innerRig.innerMesh.position.set(this.tmp3D.x, groundY + 0.14, this.tmp3D.z);
+      innerRig.pulseMesh.position.set(this.tmp3D.x, groundY + 0.17, this.tmp3D.z);
+      innerRig.mesh.scale.setScalar(innerR);
+      innerRig.material.color.setHex(0xa855f7);
+      innerRig.material.opacity = 0.88;
+      innerRig.innerMesh.scale.setScalar(innerR * 0.92);
+      innerRig.innerMat.color.setHex(0x581c87);
+      innerRig.innerMat.opacity = 0.22;
+      innerRig.pulseMesh.scale.setScalar(innerR * (1.16 + 0.06 * Math.sin(this.simTime * 10)));
+      innerRig.pulseMat.color.setHex(0xf97316);
+      innerRig.pulseMat.opacity = 0.92;
+    };
+
+    const collectCounterTargets = (caster: ActorSnapshot | null) => {
+      if (!caster || caster.hp <= 0 || caster.sasukeCounterMarkTimer <= 0) return;
+      if (snap.mode === 'pvp') {
+        const opp = caster.isBot ? snap.player : snap.bot;
+        if (opp && opp.hp > 0 && (caster.sasukeCounterTargetId === 0 || opp.id === caster.sasukeCounterTargetId)) {
+          renderMarkedTargetRings(opp.x, opp.y, opp.radius);
+        }
+      } else if (!caster.isBot) {
+        let target = snap.enemies.find((e) => e.animState !== 'ko' && e.id === caster.sasukeCounterTargetId);
+        if (!target) {
+          let bestDist = 720;
+          for (const en of snap.enemies) {
+            if (en.animState === 'ko') continue;
+            const d = Math.hypot(en.x - caster.x, en.y - caster.y);
+            if (d <= bestDist) {
+              bestDist = d;
+              target = en;
+            }
+          }
+        }
+        if (target) {
+          renderMarkedTargetRings(target.x, target.y, target.radius);
+        }
+      }
+    };
+    collectCounterTargets(snap.player);
+    collectCounterTargets(snap.bot);
+
     this.pendingFlashIntensity = bestFlashIntensity;
     this.pendingFlashX = bestFlashX;
     this.pendingFlashY = bestFlashY;
     this.pendingFlashZ = bestFlashZ;
     this.pendingFlashColor = 0xbae6fd;
 
-    for (let i = zones.length; i < this.zonePool.length; i++) {
+    for (let i = extraZoneIdx; i < this.zonePool.length; i++) {
       this.zonePool[i].mesh.visible = false;
       this.zonePool[i].innerMesh.visible = false;
       this.zonePool[i].pulseMesh.visible = false;
+    }
+  }
+
+  private updateSasukeDecoys(snap: GameWorldSnapshot, camYaw: number): void {
+    let decoyIdx = 0;
+    const clipInfo = this.spriteBank.getHeroSpriteClipInfo('sasuke', 'idle');
+    const frameIndex = Math.floor(this.simTime * 6) % clipInfo.frameCount;
+
+    for (let i = 0; i < snap.zones.length; i++) {
+      const z = snap.zones[i];
+      if (z.kind !== 'sasukeDecoy' || z.detonated) continue;
+      let rig = this.sasukeDecoyPool[decoyIdx];
+      if (!rig) {
+        rig = this.createActorRig(true);
+        this.sasukeDecoyPool[decoyIdx] = rig;
+      }
+      decoyIdx++;
+
+      world2DTo3D(z.x, z.y, this.tmp3D);
+      if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, 10)) {
+        rig.sprite.visible = false;
+        rig.shadow.visible = false;
+        rig.ring.visible = false;
+        if (rig.hpBg) rig.hpBg.visible = false;
+        if (rig.hpFill) rig.hpFill.visible = false;
+        continue;
+      }
+
+      const groundY = this.resolveWalkableGroundY(this.tmp3D.x, this.tmp3D.z);
+      const dir = angleToDir8((z.facingAngle ?? 0) - camYaw);
+      const tex = this.spriteBank.getHeroTexture('sasuke', '593', 'idle', dir, frameIndex);
+
+      rig.material.map = tex;
+      rig.material.color.setHex(0xffffff);
+      rig.material.opacity = 1;
+      rig.sprite.visible = true;
+      rig.sprite.center.set(0.5, clipInfo.anchorY);
+      rig.sprite.position.set(this.tmp3D.x, groundY, this.tmp3D.z);
+      rig.sprite.scale.set(clipInfo.heightMeters, clipInfo.heightMeters, 1);
+
+      rig.shadow.visible = true;
+      rig.shadow.position.set(this.tmp3D.x, groundY + 0.02, this.tmp3D.z);
+
+      rig.ring.visible = true;
+      rig.ring.position.set(this.tmp3D.x, groundY + 0.04, this.tmp3D.z);
+      rig.ringMaterial.color.setHex(0xa855f7);
+      rig.ringMaterial.opacity = 0.55;
+      rig.ring.scale.setScalar(1.38);
+
+      if (rig.hpBg && rig.hpFill && rig.hpFillMat) {
+        const ratio = THREE.MathUtils.clamp(z.life / Math.max(0.001, z.maxLife), 0, 1);
+        rig.hpBg.visible = true;
+        rig.hpFill.visible = true;
+        rig.hpBg.position.set(this.tmp3D.x, groundY + clipInfo.heightMeters * 0.92, this.tmp3D.z);
+        rig.hpBg.quaternion.copy(this.camera.quaternion);
+        rig.hpFillMat.color.setHex(0x38bdf8);
+        const fillW = 1.82 * ratio;
+        rig.hpFill.position.set(
+          this.tmp3D.x - (1.82 - fillW) * 0.5,
+          groundY + clipInfo.heightMeters * 0.92,
+          this.tmp3D.z
+        );
+        rig.hpFill.quaternion.copy(this.camera.quaternion);
+        rig.hpFill.scale.set(Math.max(0.01, fillW), 0.11, 1);
+      }
+    }
+
+    for (let i = decoyIdx; i < this.sasukeDecoyPool.length; i++) {
+      const rig = this.sasukeDecoyPool[i];
+      rig.sprite.visible = false;
+      rig.shadow.visible = false;
+      rig.ring.visible = false;
+      if (rig.hpBg) rig.hpBg.visible = false;
+      if (rig.hpFill) rig.hpFill.visible = false;
     }
   }
 
@@ -3890,13 +4138,21 @@ export class WorldRenderer {
       if (!def || def.frames.length === 0) continue;
 
       const isNarutoQBuffRing = fx.tankId === '10000044' && fx.anim === 'xuanwo_buff' && fx.loop;
-      const effectiveLen = isNarutoQBuffRing
-        ? Math.min(def.frames.length, NARUTO_Q_RING_LOOP_FRAMES)
-        : def.frames.length;
+      const isSasukeCounterRing = fx.tankId === '10000093' && fx.anim === 'buff_zuozhu01' && fx.loop;
+      const isSasukeSusanooSpirit = fx.tankId === '10000093' && fx.anim === 'buff_zuozhu5';
       const rawIdx = Math.floor(fx.elapsed * def.fps);
-      const idx = fx.loop
-        ? rawIdx % effectiveLen
-        : Math.min(def.frames.length - 1, Math.max(0, rawIdx));
+      let idx: number;
+      if (isNarutoQBuffRing) {
+        const effectiveLen = Math.min(def.frames.length, NARUTO_Q_RING_LOOP_FRAMES);
+        idx = rawIdx % effectiveLen;
+      } else if (isSasukeCounterRing && def.frames.length >= 97) {
+        // Start immediately in the formed 2-arc phase and smoothly loop the rotating Sharingan arcs (frames 54..91)
+        idx = rawIdx < 16 ? 38 + rawIdx : 54 + ((rawIdx - 16) % 38);
+      } else {
+        idx = fx.loop
+          ? rawIdx % def.frames.length
+          : Math.min(def.frames.length - 1, Math.max(0, rawIdx));
+      }
       const frame = def.frames[idx];
       if (!frame || frame.empty) continue;
 
@@ -3946,6 +4202,12 @@ export class WorldRenderer {
         fx.tankId === '10000080' &&
         (fx.anim === 'si_lanpangzi021' || fx.anim === 'buff_lanpangzi01' || fx.anim === 'si_lanpangzi022_beam');
       const isDoraemonDoor = fx.tankId === '10000080' && fx.anim === 'si_lanpangzi01';
+      const isLuffyBig =
+        fx.tankId === '10000046' &&
+        (fx.anim === 'fxstart_xiangpijuquan' || fx.anim === 'fxstart_xiangpijiguanqiang');
+      const isSasukeStrike =
+        fx.tankId === '10000093' &&
+        (fx.anim === 'si_zuozhu01' || fx.anim === 'skill_zuozhu06' || fx.anim === 'skill_zuozhu05' || fx.anim === 'skill_zuozhu01');
       const scale3dBoost =
         fx.tankId === '10000039'
           ? isThorAoe
@@ -3981,7 +4243,19 @@ export class WorldRenderer {
                         : isDoraemonDoor
                           ? 1.02
                           : 1.18
-                    : 1.0;
+                    : fx.tankId === '10000046'
+                      ? isLuffyBig
+                        ? 1.32
+                        : 1.15
+                      : fx.tankId === '10000093'
+                        ? isSasukeStrike
+                          ? 1.45
+                          : isSasukeSusanooSpirit
+                            ? 1.28
+                            : isSasukeCounterRing
+                              ? 1.36
+                              : 1.22
+                        : 1.0;
       const effScale = fx.scale * scale3dBoost;
       const wM = frame.w * effScale * VFX_PX_TO_3D;
       const hM = frame.h * effScale * VFX_PX_TO_3D;
@@ -4026,13 +4300,21 @@ export class WorldRenderer {
       const isKakashiGlowSprite = fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu';
       const isDoraemonGlowSprite =
         fx.tankId === '10000080' && fx.anim !== 'si_lanpangzi01' && fx.anim !== 'buff_chenmo';
+      const isLuffyGlowSprite = fx.tankId === '10000046';
+      const isSasukeGlowSprite =
+        fx.tankId === '10000093' &&
+        fx.anim !== 'buff_zuozhu01' &&
+        fx.anim !== 'buff_zuozhu6' &&
+        fx.anim !== 'buff_zuozhu';
       rig.material.blending =
         isThorGlowSprite ||
         isApocGlowSprite ||
         isChopperGlowSprite ||
         isNarutoGlowSprite ||
         isKakashiGlowSprite ||
-        isDoraemonGlowSprite
+        isDoraemonGlowSprite ||
+        isLuffyGlowSprite ||
+        isSasukeGlowSprite
           ? THREE.AdditiveBlending
           : THREE.NormalBlending;
       setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH, false);
@@ -4109,6 +4391,34 @@ export class WorldRenderer {
                 ? 0x38bdf8
                 : 0x818cf8;
         }
+      } else if (
+        fx.tankId === '10000046' &&
+        (fx.anim === 'fxstart_xiangpijuquan' || fx.anim === 'fxstart_xiangpijiguanqiang') &&
+        fx.elapsed < 0.48
+      ) {
+        const luffyFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.48), 1.3);
+        const flash = 7.6 * luffyFade;
+        if (flash > bestFlashIntensity) {
+          bestFlashIntensity = flash;
+          bestFlashX = this.tmp3D.x;
+          bestFlashY = groundY + 2.2;
+          bestFlashZ = this.tmp3D.z;
+          bestFlashColor = 0xef4444;
+        }
+      } else if (
+        fx.tankId === '10000093' &&
+        (fx.anim === 'si_zuozhu01' || fx.anim === 'skill_zuozhu06' || fx.anim === 'skill_zuozhu05' || fx.anim === 'skill_zuozhu02') &&
+        fx.elapsed < 0.55
+      ) {
+        const sasukeFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.55), 1.3);
+        const flash = (fx.anim === 'si_zuozhu01' || fx.anim === 'skill_zuozhu06' ? 8.8 : 7.0) * sasukeFade;
+        if (flash > bestFlashIntensity) {
+          bestFlashIntensity = flash;
+          bestFlashX = this.tmp3D.x;
+          bestFlashY = groundY + 2.5;
+          bestFlashZ = this.tmp3D.z;
+          bestFlashColor = fx.anim === 'skill_zuozhu05' ? 0x38bdf8 : 0xa855f7;
+        }
       }
 
       const cxM = (frame.offsetX + frame.w * 0.5) * effScale * VFX_PX_TO_3D;
@@ -4158,7 +4468,9 @@ export class WorldRenderer {
           const isDoraemonFlightHalo = fx.tankId === '10000080' && fx.anim === 'buff_lanpangzi_b';
           const flatY = isDoraemonFlightHalo
             ? groundY + 2.85 + 0.09 * Math.sin(this.simTime * 11)
-            : groundY + (fx.tankId === '10000029' ? 0.58 : 0.38) + (fx.id % 12) * 0.005;
+            : isSasukeCounterRing
+              ? groundY + 0.14
+              : groundY + (fx.tankId === '10000029' ? 0.58 : 0.38) + (fx.id % 12) * 0.005;
           rig.mesh.position.set(this.tmp3D.x + ox, flatY, this.tmp3D.z + oz);
           rig.mesh.rotation.order = 'YXZ';
           rig.mesh.rotation.set(-Math.PI / 2, isDoraemonFlightHalo ? this.simTime * 6 : -alpha, 0);
@@ -4234,23 +4546,27 @@ export class WorldRenderer {
           bestFlashColor = 0xf97316;
         }
       } else {
-        // Anchor billboard aura/buff/explosion at torso height (or ground center for vertical sky strikes / Any-Door)
+        // Anchor billboard aura/buff/explosion at torso height (or ground center for vertical sky strikes / Any-Door / Susanoo)
         const isChopperAuraTall =
           fx.tankId === '10000029' &&
           (fx.anim === 'buff_xiaolimao02' || fx.anim === 'fxstart_huifu' || fx.anim === 'skill_xiaolimao02');
-        const basePivotY = isChopperAuraTall
-          ? groundY + 1.65
-          : isDoraemonDoor
-            ? groundY + 0.35
-            : fx.anim === 'si_leishenr' ||
-                fx.anim === 'si_leishenk' ||
-                (fx.tankId === '10000072' && fx.anim === 'skill_tianqi02')
-              ? groundY + 0.3
-              : groundY + 1.15;
+        const basePivotY = isSasukeSusanooSpirit
+          ? groundY + 1.88
+          : isSasukeCounterRing
+            ? groundY + 1.25
+            : isChopperAuraTall
+              ? groundY + 1.65
+              : isDoraemonDoor
+                ? groundY + 0.35
+                : fx.anim === 'si_leishenr' ||
+                    fx.anim === 'si_leishenk' ||
+                    (fx.tankId === '10000072' && fx.anim === 'skill_tianqi02')
+                  ? groundY + 0.3
+                  : groundY + 1.15;
         const rawCenterY = basePivotY - this.tmpVec3B.y * cyM;
         const centerY =
-          isChopperAuraTall || isDoraemonDoor
-            ? Math.max(groundY + hM * (isDoraemonDoor ? 0.45 : 0.42), rawCenterY)
+          isChopperAuraTall || isDoraemonDoor || isSasukeSusanooSpirit
+            ? Math.max(groundY + hM * (isDoraemonDoor ? 0.45 : isSasukeSusanooSpirit ? 0.48 : 0.42), rawCenterY)
             : rawCenterY;
         rig.mesh.position.set(
           this.tmp3D.x + this.tmpVec3A.x * cxM - this.tmpVec3B.x * cyM,
@@ -4258,7 +4574,7 @@ export class WorldRenderer {
           this.tmp3D.z + this.tmpVec3A.z * cxM - this.tmpVec3B.z * cyM
         );
         rig.mesh.quaternion.copy(this.camera.quaternion);
-        rig.mesh.renderOrder = fx.anim === 'si_leishenk' ? 3 : 6;
+        rig.mesh.renderOrder = fx.anim === 'si_leishenk' ? 3 : isSasukeCounterRing ? 7 : 6;
         rig.crossMeshA.visible = false;
         rig.crossMeshB.visible = false;
       }
@@ -4309,8 +4625,18 @@ export class WorldRenderer {
       }
     }
 
-    const renderSilenceIconAbove = (x2d: number, y2d: number, headOffsetY: number) => {
-      const def = resolveTankAnim('buff_chenmo', '10000080');
+    const renderStaticLoopVfx = (
+      anim: string,
+      tankId: ActorSnapshot['tankId'],
+      x2d: number,
+      y2d: number,
+      heightOffset: number,
+      scaleFactor: number,
+      additive: boolean,
+      renderOrder: number,
+      bobAmp = 0
+    ) => {
+      const def = resolveTankAnim(anim, tankId);
       if (!def || def.frames.length === 0) return;
       const frame = def.frames[Math.floor(this.simTime * def.fps) % def.frames.length];
       const tex = frame && !frame.empty ? this.spriteBank.getVfxAtlasTexture(frame.atlasUrl) : null;
@@ -4322,36 +4648,87 @@ export class WorldRenderer {
       const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
       const rig = this.getOrCreateSkillRig(poolIdx++);
       rig.material.map = tex;
-      rig.material.blending = THREE.NormalBlending;
+      rig.material.blending = additive ? THREE.AdditiveBlending : THREE.NormalBlending;
       setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, img.naturalWidth, img.naturalHeight, false);
-      const iconScale = 1.05 * VFX_PX_TO_3D;
+      const s = scaleFactor * VFX_PX_TO_3D;
       rig.mesh.visible = true;
-      rig.mesh.scale.set(frame.w * iconScale, frame.h * iconScale, 1);
+      rig.mesh.scale.set(frame.w * s, frame.h * s, 1);
       rig.mesh.position.set(
         this.tmp3D.x,
-        groundY + headOffsetY + 0.08 * Math.sin(this.simTime * 7),
+        groundY + heightOffset + (bobAmp > 0 ? bobAmp * Math.sin(this.simTime * 7) : 0),
         this.tmp3D.z
       );
       rig.mesh.quaternion.copy(this.camera.quaternion);
-      rig.mesh.renderOrder = 8;
+      rig.mesh.renderOrder = renderOrder;
       rig.crossMeshA.visible = false;
       rig.crossMeshB.visible = false;
     };
 
     if (snap.player.hp > 0 && snap.player.silenceTimer > 0) {
       const lift = snap.player.heroId === 'doraemon' && snap.player.doraemonFlightActive ? 0.55 : 0;
-      renderSilenceIconAbove(snap.player.x, snap.player.y, 2.75 + lift);
+      renderStaticLoopVfx('buff_chenmo', '10000080', snap.player.x, snap.player.y, 2.75 + lift, 1.05, false, 8, 0.08);
     }
     if (snap.bot && snap.bot.hp > 0 && snap.bot.silenceTimer > 0) {
       const lift = snap.bot.heroId === 'doraemon' && snap.bot.doraemonFlightActive ? 0.55 : 0;
-      renderSilenceIconAbove(snap.bot.x, snap.bot.y, 2.75 + lift);
+      renderStaticLoopVfx('buff_chenmo', '10000080', snap.bot.x, snap.bot.y, 2.75 + lift, 1.05, false, 8, 0.08);
     }
     for (let i = 0; i < snap.enemies.length; i++) {
       const en = snap.enemies[i];
-      if (en.animState !== 'ko' && en.silenceTimer > 0) {
-        renderSilenceIconAbove(en.x, en.y, en.kind === 'slime' ? 2.15 : 2.65);
+      if (en.animState === 'ko') continue;
+      if (en.silenceTimer > 0) {
+        renderStaticLoopVfx('buff_chenmo', '10000080', en.x, en.y, en.kind === 'slime' ? 2.15 : 2.65, 1.05, false, 8, 0.08);
+      }
+      if (en.amaterasuTimer > 0) {
+        renderStaticLoopVfx('buff_zuozhu6', '10000093', en.x, en.y, 1.15, 0.85, false, 6);
       }
     }
+
+    if (snap.player.hp > 0 && snap.player.amaterasuTimer > 0) {
+      renderStaticLoopVfx('buff_zuozhu6', '10000093', snap.player.x, snap.player.y, 1.3, 0.92, false, 6);
+    }
+    if (snap.bot && snap.bot.hp > 0 && snap.bot.amaterasuTimer > 0) {
+      renderStaticLoopVfx('buff_zuozhu6', '10000093', snap.bot.x, snap.bot.y, 1.3, 0.92, false, 6);
+    }
+
+    const renderCounterTargetOverhead = (caster: ActorSnapshot | null) => {
+      if (!caster || caster.hp <= 0 || caster.sasukeCounterMarkTimer <= 0) return;
+      let tx = 0;
+      let ty = 0;
+      let found = false;
+      if (snap.mode === 'pvp') {
+        const opp = caster.isBot ? snap.player : snap.bot;
+        if (opp && opp.hp > 0 && (caster.sasukeCounterTargetId === 0 || opp.id === caster.sasukeCounterTargetId)) {
+          tx = opp.x;
+          ty = opp.y;
+          found = true;
+        }
+      } else if (!caster.isBot) {
+        let target = snap.enemies.find((e) => e.animState !== 'ko' && e.id === caster.sasukeCounterTargetId);
+        if (!target) {
+          let bestDist = 720;
+          for (const en of snap.enemies) {
+            if (en.animState === 'ko') continue;
+            const d = Math.hypot(en.x - caster.x, en.y - caster.y);
+            if (d <= bestDist) {
+              bestDist = d;
+              target = en;
+            }
+          }
+        }
+        if (target) {
+          tx = target.x;
+          ty = target.y;
+          found = true;
+        }
+      }
+      if (!found) return;
+      // Dark purple flame wing crest behind the glowing kunai (image_8bafd509.png)
+      renderStaticLoopVfx('buff_zuozhu6', '10000093', tx, ty, 2.75, 1.02, false, 7);
+      // Glowing white-violet downward kunai above marked enemy
+      renderStaticLoopVfx('buff_zuozhu05', '10000093', tx, ty, 2.95, 1.15, true, 8, 0.06);
+    };
+    renderCounterTargetOverhead(snap.player);
+    renderCounterTargetOverhead(snap.bot);
 
     for (let i = poolIdx; i < this.skillPool.length; i++) {
       this.skillPool[i].mesh.visible = false;
@@ -4826,6 +5203,7 @@ export class WorldRenderer {
 
     this.updateActorRig(this.playerRig, snap.player, camYaw, Boolean(snap.bot));
     this.updateActorRig(this.botRig, snap.bot, camYaw, true);
+    this.updateSasukeDecoys(snap, camYaw);
     this.updateEnemies(snap.enemies);
     this.updateChests(snap);
     this.updateProjectiles(snap);
@@ -4911,6 +5289,7 @@ export class WorldRenderer {
     this.shadowGeo.dispose();
     this.ringGeo.dispose();
     this.thinRingGeo.dispose();
+    this.crispRingGeo.dispose();
     this.discGeo.dispose();
     this.slashGeo.dispose();
     this.hpGeo.dispose();

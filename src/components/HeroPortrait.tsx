@@ -152,6 +152,49 @@ export function HeroPortrait({ heroId, zoroSkin = '593', className = 'w-10 h-10'
     );
   }
 
+  if (heroId === 'luffy') {
+    return (
+      <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Luffy">
+        <rect width="48" height="48" rx="8" fill="#281014" />
+        <path d="M10 46 L14 29 L34 29 L38 46 Z" fill="#dc2626" stroke="#110b0d" strokeWidth="1.5" />
+        <path d="M19 29 L29 29 L28 46 L20 46 Z" fill="#f4cfb0" />
+        <path d="M21 33 L27 39 M27 33 L21 39" stroke="#991b1b" strokeWidth="1.8" strokeLinecap="round" />
+        <rect x="14.5" y="40" width="19" height="4" fill="#facc15" />
+        <circle cx="24" cy="22" r="8.8" fill="#f4cfb0" stroke="#110b0d" strokeWidth="1.5" />
+        <path d="M14 20 A9 9 0 0 1 34 20 Z" fill="#0f172a" />
+        <rect x="19" y="21" width="2.4" height="2.4" fill="#0f172a" />
+        <rect x="26.6" y="21" width="2.4" height="2.4" fill="#0f172a" />
+        <path d="M19.5 26 Q24 30 28.5 26" fill="none" stroke="#7f1d1d" strokeWidth="1.5" strokeLinecap="round" />
+        <ellipse cx="24" cy="17" rx="16.5" ry="4.5" fill="#facc15" stroke="#110b0d" strokeWidth="1.5" />
+        <path d="M14.5 16.5 A9.5 9.5 0 0 1 33.5 16.5 Z" fill="#facc15" stroke="#110b0d" strokeWidth="1.5" />
+        <rect x="15" y="13.8" width="18" height="3" fill="#dc2626" />
+      </svg>
+    );
+  }
+
+  if (heroId === 'sasuke') {
+    return (
+      <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Sasuke">
+        <rect width="48" height="48" rx="8" fill="#170f2b" />
+        <path d="M10 46 L14 29 L34 29 L38 46 Z" fill="#e2e8f0" stroke="#0b0e18" strokeWidth="1.5" />
+        <rect x="14" y="38" width="20" height="4.5" fill="#9333ea" />
+        <circle cx="24" cy="21" r="9.2" fill="#f4cfb0" stroke="#0b0e18" strokeWidth="1.5" />
+        <path
+          d="M13 20 L10 11 L17 14 L20 6 L24 12 L29 6 L32 14 L38 11 L35 20 Z"
+          fill="#0f172a"
+          stroke="#020617"
+          strokeWidth="1.3"
+        />
+        <circle cx="19.5" cy="21" r="2.2" fill="#dc2626" />
+        <circle cx="28.5" cy="21" r="2.2" fill="#dc2626" />
+        <circle cx="19.5" cy="21" r="0.8" fill="#0f172a" />
+        <circle cx="28.5" cy="21" r="0.8" fill="#0f172a" />
+        <circle cx="38" cy="34" r="5" fill="#a855f7" opacity="0.85" />
+        <circle cx="38" cy="34" r="2" fill="#38bdf8" />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Naruto">
       <rect width="48" height="48" rx="8" fill="#2a1507" />

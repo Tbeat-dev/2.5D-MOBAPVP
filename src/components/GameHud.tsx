@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import { formatKeyCodeLabel, type KeyBindings } from '../game/keybindings';
-import { getRpgSkillCost } from '../game/rules';
+import { getRpgEffectiveSkillCost } from '../game/rules';
 import type { HUDState } from '../game/types';
 import { getHeroSpec } from '../catalog/tanks/registry';
 import { ZORO_SKINS } from '../catalog/zoroCatalog';
@@ -38,7 +38,7 @@ export function GameHud({
   const botSpec = hud.bot ? getHeroSpec(hud.bot.heroId) : null;
 
   return (
-    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-4 md:p-5">
+    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-4 md:p-5">
       {lowHp && (
         <div
           aria-hidden="true"
@@ -50,10 +50,10 @@ export function GameHud({
       )}
 
       {/* Top Perimeter Clusters */}
-      <div className="relative z-10 flex items-start justify-between gap-4">
+      <div className="relative z-10 flex items-start justify-between gap-2 sm:gap-4 max-w-full">
         {/* Top-Left: Hero, Vitality (+Shield), Stamina, Mana & Sword Power */}
         <div
-          className="flex flex-col gap-2 px-3.5 py-3 rounded-md border border-[#3bf0e4]/25"
+          className="flex flex-col gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-3 rounded-md border border-[#3bf0e4]/25 min-w-0"
           style={{
             backgroundColor: 'rgba(13, 20, 30, 0.86)',
             boxShadow: '0 6px 20px rgba(0, 0, 0, 0.42)',
@@ -63,22 +63,22 @@ export function GameHud({
             <HeroPortrait
               heroId={hud.heroId}
               zoroSkin={hud.zoroSkin}
-              className="w-7 h-7 rounded border border-[#3bf0e4]/40 shrink-0"
+              className="w-6 h-6 sm:w-7 sm:h-7 rounded border border-[#3bf0e4]/40 shrink-0"
             />
-            <div className="leading-tight">
-              <div className="text-xs font-bold text-[#f1f6fb]">{spec.name}</div>
-              <div className="text-[10px] text-[#8fa7be]">{spec.roleLabel}</div>
+            <div className="leading-tight min-w-0">
+              <div className="text-[11px] sm:text-xs font-bold text-[#f1f6fb] truncate">{spec.name}</div>
+              <div className="text-[9px] sm:text-[10px] text-[#8fa7be] truncate">{spec.roleLabel}</div>
             </div>
             {hud.shield > 0 && (
-              <span className="ml-auto px-1.5 py-0.5 rounded bg-slate-200/15 border border-slate-200/35 text-[10px] font-bold text-slate-100 tabular-nums">
+              <span className="ml-auto px-1.5 py-0.5 rounded bg-slate-200/15 border border-slate-200/35 text-[10px] font-bold text-slate-100 tabular-nums shrink-0">
                 +{hud.shield} Khiên
               </span>
             )}
           </div>
 
           {/* HP Bar */}
-          <div className="flex items-center gap-2.5">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true">
               <path
                 d="M12 21s-7.5-4.7-9.2-9C1.5 8.7 3.6 5 7.2 5c2 0 3.7 1.1 4.8 2.8C13.1 6.1 14.8 5 16.8 5 20.4 5 22.5 8.7 21.2 12c-1.7 4.3-9.2 9-9.2 9z"
                 fill="#ff4769"
@@ -86,14 +86,14 @@ export function GameHud({
                 strokeWidth="2"
               />
             </svg>
-            <div className="w-44 md:w-52">
-              <div className="flex items-baseline justify-between text-[11px] font-semibold tracking-wider text-[#dbe6f2] mb-0.5">
+            <div className="w-32 sm:w-44 md:w-52">
+              <div className="flex items-baseline justify-between text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#dbe6f2] mb-0.5">
                 <span>MÁU (HP)</span>
-                <span className="tabular-nums text-xs" data-testid="hud-hp">
+                <span className="tabular-nums text-[11px] sm:text-xs" data-testid="hud-hp">
                   {hud.hp}/{hud.maxHp}
                 </span>
               </div>
-              <div className="relative h-2.5 bg-[#090e16] rounded-xs overflow-hidden border border-white/10">
+              <div className="relative h-2 sm:h-2.5 bg-[#090e16] rounded-xs overflow-hidden border border-white/10">
                 <div
                   ref={hpGhostRef}
                   className="absolute inset-0 bg-[#ffb3c1]/65 origin-left"
@@ -115,8 +115,8 @@ export function GameHud({
           </div>
 
           {/* Mana Bar */}
-          <div className="flex items-center gap-2.5">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true">
               <polygon
                 points="12,2 20,12 12,22 4,12"
                 fill="#3bf0e4"
@@ -125,8 +125,8 @@ export function GameHud({
                 strokeLinejoin="round"
               />
             </svg>
-            <div className="w-44 md:w-52">
-              <div className="flex items-baseline justify-between text-[10px] font-semibold tracking-wider text-[#b7c8da] mb-0.5">
+            <div className="w-32 sm:w-44 md:w-52">
+              <div className="flex items-baseline justify-between text-[9px] sm:text-[10px] font-semibold tracking-wider text-[#b7c8da] mb-0.5">
                 <span>NĂNG LƯỢNG (MP)</span>
                 <span className="tabular-nums" data-testid="hud-mana">
                   {hud.mana}/{hud.maxMana}
@@ -142,8 +142,8 @@ export function GameHud({
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-1 mt-0.5 border-t border-white/10 text-[11px] font-medium text-[#b9cadb]">
-            <span className="flex items-center gap-1.5">
+          <div className="flex items-center justify-between pt-1 mt-0.5 border-t border-white/10 text-[10px] sm:text-[11px] font-medium text-[#b9cadb]">
+            <span className="flex items-center gap-1">
               Cổ Khí Lv.<span className="tabular-nums text-[#ffd166] font-bold">{hud.swordLevel}</span>
             </span>
             <span className="tabular-nums text-[#a6fff8]">
@@ -153,10 +153,10 @@ export function GameHud({
         </div>
 
         {/* Top-Right: PvP Bot Card OR PvE Wave Status + Utility Buttons */}
-        <div className="flex items-start gap-2.5">
+        <div className="flex flex-col-reverse sm:flex-row items-end sm:items-start gap-1.5 sm:gap-2.5 shrink-0">
           {hud.mode === 'pvp' && hud.bot && botSpec ? (
             <div
-              className="flex flex-col gap-1.5 px-3.5 py-2.5 rounded-md border border-[#ff4769]/35 min-w-[215px]"
+              className="flex flex-col gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-md border border-[#ff4769]/35 min-w-[162px] sm:min-w-[215px]"
               style={{
                 backgroundColor: 'rgba(18, 14, 24, 0.88)',
                 boxShadow: '0 6px 20px rgba(0, 0, 0, 0.45)',
@@ -228,18 +228,18 @@ export function GameHud({
             </div>
           ) : (
             <div
-              className="px-3.5 py-2 rounded-md border border-[#3bf0e4]/20 text-right"
+              className="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-md border border-[#3bf0e4]/20 text-right whitespace-nowrap"
               style={{
                 backgroundColor: 'rgba(13, 20, 30, 0.84)',
                 boxShadow: '0 6px 20px rgba(0, 0, 0, 0.42)',
               }}
             >
-              <div className="text-[11px] font-semibold tracking-wider text-[#8fa7be]">
+              <div className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#8fa7be]">
                 ĐỢT <span className="tabular-nums text-[#f0f6fc]">{hud.wave}/{hud.maxWaves}</span>
                 <span className="mx-1.5 text-[#3bf0e4]/50">·</span>
                 <span className="tabular-nums">{timeLabel}</span>
               </div>
-              <div className="text-sm font-bold text-[#e6f0fa] tabular-nums" data-testid="hud-enemies">
+              <div className="text-xs sm:text-sm font-bold text-[#e6f0fa] tabular-nums" data-testid="hud-enemies">
                 Còn {hud.enemiesRemaining} quái · Hạ {hud.kills}
               </div>
             </div>
@@ -255,7 +255,7 @@ export function GameHud({
                 e.currentTarget.blur();
                 onToggleMute();
               }}
-              className="w-10 h-10 flex items-center justify-center rounded-md border border-white/15 bg-[#0e1724]/90 hover:bg-[#192638] text-[#d5e3f0] transition-colors cursor-pointer"
+              className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-md border border-white/15 bg-[#0e1724]/90 hover:bg-[#192638] text-[#d5e3f0] transition-colors cursor-pointer"
             >
               {hud.muted ? (
                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -280,7 +280,7 @@ export function GameHud({
                 e.currentTarget.blur();
                 onTogglePause();
               }}
-              className="w-10 h-10 flex items-center justify-center rounded-md border border-white/15 bg-[#0e1724]/90 hover:bg-[#192638] text-[#d5e3f0] transition-colors cursor-pointer"
+              className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-md border border-white/15 bg-[#0e1724]/90 hover:bg-[#192638] text-[#d5e3f0] transition-colors cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
                 <rect x="6" y="5" width="4" height="14" rx="1" />
@@ -297,7 +297,7 @@ export function GameHud({
                 e.currentTarget.blur();
                 onRestart();
               }}
-              className="w-10 h-10 flex items-center justify-center rounded-md border border-white/15 bg-[#0e1724]/90 hover:bg-[#192638] text-[#d5e3f0] transition-colors cursor-pointer"
+              className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-md border border-white/15 bg-[#0e1724]/90 hover:bg-[#192638] text-[#d5e3f0] transition-colors cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
@@ -309,7 +309,7 @@ export function GameHud({
       </div>
 
       {/* Bottom Ephemeral Prompts + Compact Q/E/R/Space Skill Bar */}
-      <div className="relative z-10 flex flex-col items-center gap-2 mb-0.5">
+      <div className="relative z-10 flex flex-col items-center gap-2 mb-12 sm:mb-0.5">
         {hud.bannerText && (
           <div
             className="px-4 py-1.5 rounded-md border border-[#ffd166]/40 text-xs md:text-sm font-semibold text-[#ffe8a3] tracking-wide"
@@ -341,6 +341,13 @@ export function GameHud({
           hud.kakashiKamuiActive ||
           hud.doraemonFlightActive ||
           hud.doraemonPortalActive ||
+          hud.luffyChanneling ||
+          hud.sasukeSusanooActive ||
+          hud.sasukeIndraReady ||
+          hud.sasukeCounterStanceActive ||
+          hud.sasukeCounterReady ||
+          hud.sasukeStealthActive ||
+          hud.sasukeWards > 0 ||
           hud.silenceActive ||
           hud.rootActive ||
           hud.auraActive) && (
@@ -415,12 +422,50 @@ export function GameHud({
                 Không Gian Thần Kỳ
               </span>
             )}
+            {hud.luffyChanneling && (
+              <span className="px-2 py-0.5 rounded bg-red-950/90 border border-red-400/75 text-red-200">
+                Cao Su Liên Hoàn Đấm
+              </span>
+            )}
+            {hud.sasukeSusanooActive && (
+              <span className="px-2 py-0.5 rounded bg-purple-950/90 border border-purple-400/75 text-purple-200">
+                Susanoo Huyết Nhãn
+              </span>
+            )}
+            {hud.sasukeIndraReady && (
+              <span className="px-2 py-0.5 rounded bg-indigo-950/90 border border-indigo-400/75 text-indigo-200">
+                Mũi Tên Indra ({formatKeyCodeLabel(keyBindings.skillE)} · 0 MP)
+              </span>
+            )}
+            {hud.sasukeCounterStanceActive && (
+              <span className="px-2 py-0.5 rounded bg-slate-900/90 border border-indigo-400/75 text-indigo-200">
+                Thuấn Thân (Miễn đòn)
+              </span>
+            )}
+            {hud.sasukeCounterReady && (
+              <span className="px-2 py-0.5 rounded bg-violet-950/90 border border-violet-400/75 text-violet-200">
+                Dịch Chuyển Phản Công ({formatKeyCodeLabel(keyBindings.skillR)} · 0 MP)
+              </span>
+            )}
+            {hud.sasukeStealthActive && (
+              <span className="px-2 py-0.5 rounded bg-purple-950/90 border border-fuchsia-400/70 text-fuchsia-200">
+                Ẩn Thân Phục Kích
+              </span>
+            )}
+            {hud.sasukeWards > 0 && (
+              <span className="px-2 py-0.5 rounded bg-rose-950/90 border border-rose-400/70 text-rose-200">
+                Sharingan Lưu Ảnh ×{hud.sasukeWards}
+              </span>
+            )}
             {hud.auraActive &&
               !hud.narutoNineTailsActive &&
               !hud.kakashiEmpowerActive &&
               hud.kakashiQShots === 0 &&
               !hud.doraemonFlightActive &&
-              !hud.doraemonPortalActive && (
+              !hud.doraemonPortalActive &&
+              !hud.luffyChanneling &&
+              !hud.sasukeSusanooActive &&
+              !hud.sasukeCounterStanceActive && (
               <span className="px-2 py-0.5 rounded bg-teal-950/90 border border-teal-400/70 text-teal-200">
                 Hào Quang Kích Hoạt
               </span>
@@ -430,7 +475,7 @@ export function GameHud({
 
         {/* Skill Bar + 2 Summoner Spell Slots */}
         <div
-          className="flex items-center gap-2 px-3 py-2 rounded-md border border-[#3bf0e4]/25"
+          className="flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 sm:px-3 sm:py-2 rounded-md border border-[#3bf0e4]/25"
           style={{
             backgroundColor: 'rgba(11, 18, 28, 0.88)',
             boxShadow: '0 8px 24px rgba(0, 0, 0, 0.48)',
@@ -438,7 +483,14 @@ export function GameHud({
         >
           {(['q', 'e', 'r'] as const).map((slot) => {
             const sk = spec.skills[slot];
-            const cost = getRpgSkillCost(hud.heroId, slot);
+            const cost = getRpgEffectiveSkillCost(
+              {
+                heroId: hud.heroId,
+                sasukeIndraReadyTimer: hud.sasukeIndraReady ? 1 : 0,
+                sasukeCounterMarkTimer: hud.sasukeCounterReady ? 1 : 0,
+              },
+              slot
+            );
             const cd = slot === 'q' ? hud.qCd : slot === 'e' ? hud.eCd : hud.rCd;
             const charges = slot === 'q' ? hud.qCharges : slot === 'e' ? hud.eCharges : hud.rCharges;
             const maxCharges =
@@ -470,9 +522,9 @@ export function GameHud({
             return (
               <div
                 key={slot}
-                className={`relative w-14 h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
+                className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
                   onCd || noMana
-                    ? 'border-white/15 bg-[#09101a]/90 opacity-75'
+                    ? 'border-white/15 bg-[#09101a]/90 opacity-85'
                     : 'border-[#3bf0e4]/50 bg-[#122032]/90'
                 }`}
               >
@@ -480,17 +532,21 @@ export function GameHud({
                   <img
                     src={iconUrl}
                     alt={sk.shortName}
-                    className="absolute inset-0 w-full h-full object-cover opacity-55"
+                    className={`absolute inset-0 w-full h-full object-cover ${onCd ? 'opacity-25' : 'opacity-55'}`}
                   />
                 ) : null}
-                <div className="relative z-10 flex flex-col items-center text-center px-1">
-                  <span className="text-[11px] font-extrabold text-[#f8fafc] drop-shadow">
+                <div
+                  className={`relative z-10 flex flex-col items-center text-center px-0.5 sm:px-1 ${
+                    onCd ? 'opacity-0' : ''
+                  }`}
+                >
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-[#f8fafc] drop-shadow">
                     {keyLabel}
                   </span>
-                  <span className="text-[9px] font-semibold text-[#dbeafe] leading-tight truncate max-w-[50px]">
+                  <span className="text-[8px] sm:text-[9px] font-semibold text-[#dbeafe] leading-tight truncate max-w-[44px] sm:max-w-[50px]">
                     {sk.shortName}
                   </span>
-                  <span className="text-[9px] text-[#7dd3fc] tabular-nums">{cost}MP</span>
+                  <span className="text-[8px] sm:text-[9px] text-[#7dd3fc] tabular-nums">{cost}MP</span>
                 </div>
 
                 {maxCharges > 1 && (
@@ -500,42 +556,54 @@ export function GameHud({
                 )}
 
                 {onCd && (
-                  <div className="absolute inset-0 z-20 bg-black/68 flex items-center justify-center text-xs font-extrabold text-white tabular-nums">
-                    {(cd > 0 ? cd : rechargeTimer).toFixed(1)}s
+                  <div className="absolute inset-0 z-20 bg-[#060b12]/80 flex flex-col items-center justify-center tabular-nums">
+                    <span className="text-[9px] font-bold text-[#94a3b8] leading-none mb-0.5">
+                      {keyLabel}
+                    </span>
+                    <span className="text-xs font-extrabold text-white leading-none">
+                      {(cd > 0 ? cd : rechargeTimer).toFixed(1)}s
+                    </span>
                   </div>
                 )}
               </div>
             );
           })}
 
-          <div className="w-px h-10 bg-white/15 mx-0.5" aria-hidden="true" />
+          <div className="w-px h-9 sm:h-10 bg-white/15 mx-0.5" aria-hidden="true" />
 
           {/* Summoner Spell 1: Hồi Phục (D, CD 60s) */}
           <div
             data-testid="summoner-heal-slot"
-            className={`relative w-14 h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
+            className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
               hud.healCd > 0
-                ? 'border-white/15 bg-[#09101a]/90 opacity-75'
+                ? 'border-white/15 bg-[#09101a]/90 opacity-85'
                 : 'border-emerald-400/60 bg-[#0d241c]/90'
             }`}
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true">
-              <path
-                d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"
-                fill="#4ade80"
-                stroke="#062816"
-                strokeWidth="1.5"
-              />
-            </svg>
-            <span className="text-[10px] font-extrabold text-[#86efac] leading-none">
-              {formatKeyCodeLabel(keyBindings.spellHeal)}
-            </span>
-            <span className="text-[9px] font-semibold text-[#dcfce7] leading-tight">
-              Hồi Phục
-            </span>
+            <div className={`flex flex-col items-center justify-center ${hud.healCd > 0 ? 'opacity-0' : ''}`}>
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mb-0.5 shrink-0" aria-hidden="true">
+                <path
+                  d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"
+                  fill="#4ade80"
+                  stroke="#062816"
+                  strokeWidth="1.5"
+                />
+              </svg>
+              <span className="text-[9px] sm:text-[10px] font-extrabold text-[#86efac] leading-none">
+                {formatKeyCodeLabel(keyBindings.spellHeal)}
+              </span>
+              <span className="text-[8px] sm:text-[9px] font-semibold text-[#dcfce7] leading-tight">
+                Hồi Phục
+              </span>
+            </div>
             {hud.healCd > 0 && (
-              <div className="absolute inset-0 bg-black/72 flex items-center justify-center text-xs font-extrabold text-white tabular-nums">
-                {hud.healCd >= 10 ? `${Math.ceil(hud.healCd)}s` : `${hud.healCd.toFixed(1)}s`}
+              <div className="absolute inset-0 bg-[#060b12]/82 flex flex-col items-center justify-center tabular-nums">
+                <span className="text-[9px] font-bold text-[#86efac]/75 leading-none mb-0.5">
+                  {formatKeyCodeLabel(keyBindings.spellHeal)}
+                </span>
+                <span className="text-xs font-extrabold text-white leading-none">
+                  {hud.healCd >= 10 ? `${Math.ceil(hud.healCd)}s` : `${hud.healCd.toFixed(1)}s`}
+                </span>
               </div>
             )}
           </div>
@@ -543,30 +611,37 @@ export function GameHud({
           {/* Summoner Spell 2: Tốc Biến (F, CD 120s) */}
           <div
             data-testid="summoner-flash-slot"
-            className={`relative w-14 h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
+            className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
               hud.flashCd > 0
-                ? 'border-white/15 bg-[#09101a]/90 opacity-75'
+                ? 'border-white/15 bg-[#09101a]/90 opacity-85'
                 : 'border-amber-400/60 bg-[#261e0c]/90'
             }`}
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true">
-              <path
-                d="M13 2L5 13h6l-1 9 9-12h-6l0-8z"
-                fill="#fde047"
-                stroke="#291d04"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="text-[10px] font-extrabold text-[#fde047] leading-none">
-              {formatKeyCodeLabel(keyBindings.spellFlash)}
-            </span>
-            <span className="text-[9px] font-semibold text-[#fef9c3] leading-tight">
-              Tốc Biến
-            </span>
+            <div className={`flex flex-col items-center justify-center ${hud.flashCd > 0 ? 'opacity-0' : ''}`}>
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mb-0.5 shrink-0" aria-hidden="true">
+                <path
+                  d="M13 2L5 13h6l-1 9 9-12h-6l0-8z"
+                  fill="#fde047"
+                  stroke="#291d04"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="text-[9px] sm:text-[10px] font-extrabold text-[#fde047] leading-none">
+                {formatKeyCodeLabel(keyBindings.spellFlash)}
+              </span>
+              <span className="text-[8px] sm:text-[9px] font-semibold text-[#fef9c3] leading-tight">
+                Tốc Biến
+              </span>
+            </div>
             {hud.flashCd > 0 && (
-              <div className="absolute inset-0 bg-black/72 flex items-center justify-center text-xs font-extrabold text-white tabular-nums">
-                {hud.flashCd >= 10 ? `${Math.ceil(hud.flashCd)}s` : `${hud.flashCd.toFixed(1)}s`}
+              <div className="absolute inset-0 bg-[#060b12]/82 flex flex-col items-center justify-center tabular-nums">
+                <span className="text-[9px] font-bold text-[#fde047]/75 leading-none mb-0.5">
+                  {formatKeyCodeLabel(keyBindings.spellFlash)}
+                </span>
+                <span className="text-xs font-extrabold text-white leading-none">
+                  {hud.flashCd >= 10 ? `${Math.ceil(hud.flashCd)}s` : `${hud.flashCd.toFixed(1)}s`}
+                </span>
               </div>
             )}
           </div>

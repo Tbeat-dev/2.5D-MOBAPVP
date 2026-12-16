@@ -1,8 +1,28 @@
 import { TANK_CATALOG_DATA } from './catalogData';
 import { getAllZoroSpriteUrls, ZORO_SKIN_LIST } from '../zoroCatalog';
 
-export type TankId = '10000077' | '10000072' | '10000029' | '10000003' | '10000039' | '10000044' | '10000055' | '10000080';
-export type HeroId = 'zoro' | 'apocalypse' | 'chopper' | 'panda' | 'thor' | 'naruto' | 'kakashi' | 'doraemon';
+export type TankId =
+  | '10000077'
+  | '10000072'
+  | '10000029'
+  | '10000003'
+  | '10000039'
+  | '10000044'
+  | '10000055'
+  | '10000080'
+  | '10000046'
+  | '10000093';
+export type HeroId =
+  | 'zoro'
+  | 'apocalypse'
+  | 'chopper'
+  | 'panda'
+  | 'thor'
+  | 'naruto'
+  | 'kakashi'
+  | 'doraemon'
+  | 'luffy'
+  | 'sasuke';
 
 export interface SpriteSheetFrameSpec {
   assetUrl: string;
@@ -82,6 +102,8 @@ export const HERO_TO_TANK_ID: Partial<Record<HeroId, TankId>> = {
   naruto: '10000044',
   kakashi: '10000055',
   doraemon: '10000080',
+  luffy: '10000046',
+  sasuke: '10000093',
 };
 
 export const TANK_ID_TO_HERO: Record<TankId, HeroId> = {
@@ -93,6 +115,8 @@ export const TANK_ID_TO_HERO: Record<TankId, HeroId> = {
   '10000044': 'naruto',
   '10000055': 'kakashi',
   '10000080': 'doraemon',
+  '10000046': 'luffy',
+  '10000093': 'sasuke',
 };
 
 export const TANK_CATALOG = TANK_CATALOG_DATA as unknown as Record<TankId, TankCatalogEntry>;

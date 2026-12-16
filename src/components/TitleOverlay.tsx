@@ -32,7 +32,7 @@ export function TitleOverlay({
   const botSpec = getHeroSpec(selectedBotHero);
 
   return (
-    <div className="fixed inset-0 z-10 flex flex-col justify-between p-6 md:p-10 pointer-events-none overflow-y-auto">
+    <div className="fixed inset-0 z-10 flex flex-col justify-between p-4 pb-16 sm:p-6 md:p-10 pointer-events-none overflow-y-auto">
       <div
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none"
@@ -147,7 +147,7 @@ export function TitleOverlay({
           <div className="text-[11px] font-bold uppercase tracking-widest text-[#88a4bd] mb-2">
             Chọn Chiến Binh Của Bạn ({PLAYABLE_HERO_ORDER.length} Nhân Vật Huyền Thoại)
           </div>
-          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 gap-2 max-w-4xl">
+          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2 max-w-4xl">
             {PLAYABLE_HERO_ORDER.map((id) => {
               const spec = getHeroSpec(id);
               const isSelected = id === selectedHero;
@@ -184,7 +184,7 @@ export function TitleOverlay({
             <div className="text-[11px] font-bold uppercase tracking-widest text-[#fda4af] mb-1.5">
               Chọn Đối Thủ Bot (PvP 1v1)
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-2">
               {PLAYABLE_HERO_ORDER.map((id) => {
                 const spec = getHeroSpec(id);
                 const isBotSelected = id === selectedBotHero;
@@ -307,31 +307,31 @@ export function TitleOverlay({
         </div>
       </div>
 
-      <div className="relative z-10 mt-3 text-xs md:text-sm text-[#9cb2c9] tracking-wide">
+      <div className="relative z-10 mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs md:text-sm text-[#9cb2c9] tracking-wide">
         <span>
           {formatKeyCodeLabel(keyBindings.moveUp)}/
           {formatKeyCodeLabel(keyBindings.moveDown)}/
           {formatKeyCodeLabel(keyBindings.moveLeft)}/
           {formatKeyCodeLabel(keyBindings.moveRight)} Di chuyển
         </span>
-        <span className="mx-2 text-[#3bf0e4]/60" aria-hidden="true">·</span>
+        <span className="text-[#3bf0e4]/60" aria-hidden="true">·</span>
         <span>Chuột trái / {formatKeyCodeLabel(keyBindings.basicAttack)} Đánh thường</span>
-        <span className="mx-2 text-[#3bf0e4]/60" aria-hidden="true">·</span>
+        <span className="text-[#3bf0e4]/60" aria-hidden="true">·</span>
         <span>
           {formatKeyCodeLabel(keyBindings.skillQ)} / {formatKeyCodeLabel(keyBindings.skillE)} /{' '}
           {formatKeyCodeLabel(keyBindings.skillR)} Kỹ năng
         </span>
-        <span className="mx-2 text-[#3bf0e4]/60" aria-hidden="true">·</span>
+        <span className="text-[#3bf0e4]/60" aria-hidden="true">·</span>
         <span className="text-[#86efac] font-semibold">
           {formatKeyCodeLabel(keyBindings.spellHeal)} Hồi phục
         </span>
-        <span className="mx-2 text-[#3bf0e4]/60" aria-hidden="true">·</span>
+        <span className="text-[#3bf0e4]/60" aria-hidden="true">·</span>
         <span className="text-[#fde047] font-semibold">
           {formatKeyCodeLabel(keyBindings.spellFlash)} Tốc biến
         </span>
-        <span className="mx-2 text-[#3bf0e4]/60" aria-hidden="true">·</span>
+        <span className="text-[#3bf0e4]/60" aria-hidden="true">·</span>
         <span>{formatKeyCodeLabel(keyBindings.openChest)} Mở rương</span>
-        <span className="mx-2 text-[#3bf0e4]/60" aria-hidden="true">·</span>
+        <span className="text-[#3bf0e4]/60" aria-hidden="true">·</span>
         <span>Esc Tạm dừng</span>
       </div>
     </div>

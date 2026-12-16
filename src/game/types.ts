@@ -117,10 +117,14 @@ export interface ZoneEffect {
     | 'kakashiKamui'
     | 'doraemonTrap'
     | 'doraemonSpaceCue'
-    | 'doraemonPortal';
+    | 'doraemonPortal'
+    | 'sasukeSusanooRing'
+    | 'sasukeIndraCue'
+    | 'sasukeDecoy';
   owner?: 'player' | 'bot';
   x: number;
   y: number;
+  facingAngle?: number;
   radius: number;
   delay: number;
   life: number;
@@ -136,7 +140,7 @@ export interface DelayedEvent {
   id: number;
   remaining: number;
   owner?: 'player' | 'bot';
-  kind: 'apocBurstShot' | 'kakashiThunder';
+  kind: 'apocBurstShot' | 'kakashiThunder' | 'luffyGatlingWave';
   dirX: number;
   dirY: number;
   power: number;
@@ -146,7 +150,7 @@ export interface ForcedMotion {
   vx: number;
   vy: number;
   remaining: number;
-  kind: 'pandaRoll' | 'narutoDash' | 'narutoRetreat' | 'kakashiDash';
+  kind: 'pandaRoll' | 'narutoDash' | 'narutoRetreat' | 'kakashiDash' | 'luffyPush' | 'sasukeDash';
   power: number;
   hitIds: Set<number>;
 }
@@ -199,6 +203,9 @@ export interface Projectile {
   isDoraemonSpaceOrb?: boolean;
   isDoraemonPortalShot?: boolean;
   doraemonCueZoneId?: number;
+  appliesAmaterasu?: boolean;
+  amaterasuForm?: boolean;
+  isBasicAttack?: boolean;
   zoroSkin?: ZoroSkinId;
   tankId?: TankId;
   bulletUrl?: string;
@@ -257,7 +264,7 @@ export interface Player {
   ghostHp: number;
   shield: number;
   shieldTimer: number;
-  shieldSource?: 'chopperPassive' | 'pandaQ';
+  shieldSource?: 'chopperPassive' | 'pandaQ' | 'luffyR';
   chopperShieldReturnTimer: number;
   stamina: number;
   maxStamina: number;
@@ -374,6 +381,30 @@ export interface Player {
   doraemonEMarkTimer: number;
   doraemonSpaceMarkTimer: number;
 
+  // Luffy
+  luffyPassiveCd: number;
+  luffyChannelTimer: number;
+  luffyChannelAngle: number;
+
+  // Sasuke
+  sasukeSusanooTimer: number;
+  sasukeIndraReadyTimer: number;
+  sasukeCounterStanceTimer: number;
+  sasukeCounterMarkTimer: number;
+  sasukeCounterTargetId: number;
+  sasukeStealthTimer: number;
+  sasukeWardCount: number;
+  sasukeWardTimer: number;
+  sasukeEnergyTimer: number;
+  sasukeEMarkTimer: number;
+  amaterasuTimer: number;
+  amaterasuTickTimer: number;
+  amaterasuSpreadTimer: number;
+  amaterasuChainEnd: number;
+  amaterasuPower: number;
+  amaterasuOwner?: 'player' | 'bot';
+  amaterasuForm: boolean;
+
   // PvP debuffs & marks
   stunTimer: number;
   rootTimer: number;
@@ -428,6 +459,16 @@ export interface Enemy {
   doraemonTrapTickCd: number;
   doraemonEMarkTimer: number;
   doraemonSpaceMarkTimer: number;
+  amaterasuTimer: number;
+  amaterasuTickTimer: number;
+  amaterasuSpreadTimer: number;
+  amaterasuChainEnd: number;
+  amaterasuPower: number;
+  amaterasuForm: boolean;
+  sasukeEMarkTimer: number;
+  luffyPushVx: number;
+  luffyPushVy: number;
+  luffyPushRemaining: number;
 }
 
 export interface BotHudSnapshot {
@@ -443,6 +484,8 @@ export interface BotHudSnapshot {
   silenced: boolean;
   auraActive: boolean;
   parryActive: boolean;
+  sasukeSusanoo?: boolean;
+  sasukeWards?: number;
 }
 
 export interface HUDState {
@@ -503,6 +546,13 @@ export interface HUDState {
   kakashiKamuiActive: boolean;
   doraemonFlightActive: boolean;
   doraemonPortalActive: boolean;
+  luffyChanneling: boolean;
+  sasukeSusanooActive: boolean;
+  sasukeIndraReady: boolean;
+  sasukeCounterStanceActive: boolean;
+  sasukeCounterReady: boolean;
+  sasukeStealthActive: boolean;
+  sasukeWards: number;
   silenceActive: boolean;
   rootActive: boolean;
 }

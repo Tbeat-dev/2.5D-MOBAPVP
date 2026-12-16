@@ -149,6 +149,13 @@ const INITIAL_HUD: HUDState = {
   kakashiKamuiActive: false,
   doraemonFlightActive: false,
   doraemonPortalActive: false,
+  luffyChanneling: false,
+  sasukeSusanooActive: false,
+  sasukeIndraReady: false,
+  sasukeCounterStanceActive: false,
+  sasukeCounterReady: false,
+  sasukeStealthActive: false,
+  sasukeWards: 0,
   silenceActive: false,
   rootActive: false,
 };
@@ -445,9 +452,9 @@ export default function App() {
 
       {/* Camera Presets + Graphics Settings Trigger */}
       {worldReady && (
-        <div className="fixed bottom-4 right-4 z-20 flex flex-wrap items-center justify-end gap-1.5 pointer-events-auto">
+        <div className="fixed bottom-2 inset-x-2 sm:inset-x-auto sm:bottom-4 sm:right-4 z-20 flex flex-wrap items-center justify-center sm:justify-end gap-1 sm:gap-1.5 pointer-events-auto">
           <div
-            className="flex items-center gap-1 p-1 rounded-md border border-white/15"
+            className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-md border border-white/15"
             style={{ backgroundColor: 'rgba(13, 20, 30, 0.92)' }}
           >
             {(['hd2d', 'close', 'iso'] as const).map((presetId) => (
@@ -459,7 +466,7 @@ export default function App() {
                   e.currentTarget.blur();
                   setCameraPreset(presetId);
                 }}
-                className={`px-2 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-1 rounded text-[10px] sm:text-[11px] font-semibold transition-colors cursor-pointer ${
                   cameraPreset === presetId
                     ? 'bg-[#ffd166] text-[#091018]'
                     : 'text-[#b7c8da] hover:bg-white/10'
@@ -482,14 +489,14 @@ export default function App() {
                 unlockYAxis: !prev.unlockYAxis,
               }));
             }}
-            className={`px-2.5 py-1.5 rounded-md border text-[11px] font-bold transition-colors cursor-pointer ${
+            className={`px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-md border text-[10px] sm:text-[11px] font-bold transition-colors cursor-pointer ${
               graphicsSettings.unlockYAxis
                 ? 'border-[#ffd166]/60 text-[#ffd166]'
                 : 'border-white/15 text-[#9eb4ca] hover:border-white/30'
             }`}
             style={{ backgroundColor: 'rgba(13, 20, 30, 0.92)' }}
           >
-            Camera Y: {graphicsSettings.unlockYAxis ? 'Mở' : 'Khóa'}
+            Cam Y: {graphicsSettings.unlockYAxis ? 'Mở' : 'Khóa'}
           </button>
 
           <button
@@ -500,7 +507,7 @@ export default function App() {
               e.currentTarget.blur();
               setGraphicsOpen(true);
             }}
-            className="px-3 py-1.5 rounded-md border border-[#3bf0e4]/35 text-[11px] font-bold text-[#dff8f6] hover:border-[#3bf0e4] transition-colors cursor-pointer tabular-nums"
+            className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-[#3bf0e4]/35 text-[10px] sm:text-[11px] font-bold text-[#dff8f6] hover:border-[#3bf0e4] transition-colors cursor-pointer tabular-nums"
             style={{ backgroundColor: 'rgba(13, 20, 30, 0.92)' }}
           >
             Cài Đặt · {graphicsSettings.renderDistanceMeters}m

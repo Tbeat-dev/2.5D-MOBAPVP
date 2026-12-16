@@ -50,6 +50,10 @@ export function getHeroAccentTint(player: Player): string {
       return '#38bdf8';
     case 'doraemon':
       return '#38bdf8';
+    case 'luffy':
+      return '#ef4444';
+    case 'sasuke':
+      return '#a855f7';
     default:
       return '#3bf0e4';
   }
@@ -1241,8 +1245,249 @@ export function drawHumanoidHero(
     case 'doraemon':
       drawDoraemon(ctx, player, time, getImage);
       break;
+    case 'luffy':
+      drawLuffy(ctx, player, time);
+      break;
+    case 'sasuke':
+      drawSasuke(ctx, player, time);
+      break;
     default:
       break;
   }
   ctx.restore();
 }
+
+function drawLuffy(
+  ctx: CanvasRenderingContext2D,
+  player: Player,
+  time: number
+): void {
+  const flash = player.hitFlashTimer > 0;
+  const channeling = player.luffyChannelTimer > 0;
+  const lastStand = player.hp > 0 && player.hp < player.maxHp * 0.3;
+  const bob = player.isMoving ? Math.sin(player.walkDist * 0.16) * 2.1 : Math.sin(time * 3.1) * 0.6;
+  const outline = '#120e12';
+  const facing = player.facingAngle;
+  const atkProg = player.attackTimer > 0 ? Math.min(1, player.attackTimer / 0.25) : 0;
+
+  drawGroundShadow(ctx, 14.5, 6.4, 13);
+  ctx.scale(player.squashX, player.squashY);
+
+  if ((channeling || lastStand) && !flash) {
+    ctx.save();
+    ctx.globalAlpha = 0.42 + 0.18 * Math.sin(time * 14);
+    ctx.fillStyle = lastStand ? '#ef4444' : '#f97316';
+    ctx.beginPath();
+    ctx.ellipse(0, -10 + bob, 16, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Sandals & blue denim shorts
+  drawStrideFeet(ctx, player.walkDist, player.isMoving, flash ? '#ffffff' : '#d97706', outline, 10);
+  ctx.fillStyle = flash ? '#ffffff' : '#1d4ed8';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.4;
+  ctx.fillRect(-8, 1 + bob, 16, 7);
+  ctx.strokeRect(-8, 1 + bob, 16, 7);
+
+  // Bare chest + X scar + red vest + yellow sash
+  ctx.fillStyle = flash ? '#ffffff' : '#f4cfb0';
+  ctx.fillRect(-8.5, -9 + bob, 17, 11);
+  if (!flash) {
+    ctx.strokeStyle = '#991b1b';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-3.2, -6 + bob);
+    ctx.lineTo(3.2, -1 + bob);
+    ctx.moveTo(3.2, -6 + bob);
+    ctx.lineTo(-3.2, -1 + bob);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = flash ? '#ffffff' : '#dc2626';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(-10, -9.5 + bob, 5, 11.5);
+  ctx.strokeRect(-10, -9.5 + bob, 5, 11.5);
+  ctx.fillRect(5, -9.5 + bob, 5, 11.5);
+  ctx.strokeRect(5, -9.5 + bob, 5, 11.5);
+
+  if (!flash) {
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(-9.5, 0 + bob, 19, 3);
+  }
+
+  // Head
+  ctx.fillStyle = flash ? '#ffffff' : '#f4cfb0';
+  ctx.beginPath();
+  ctx.arc(0, -15 + bob, 8.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    // Black hair tuft & confident grin
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(0, -17.5 + bob, 8.4, Math.PI, 0);
+    ctx.fill();
+
+    const ex = Math.cos(facing) * 3.0;
+    const ey = Math.sin(facing) * 1.8;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(ex - 3.4, -15.5 + ey + bob, 2.2, 2.2);
+    ctx.fillRect(ex + 1.2, -15.5 + ey + bob, 2.2, 2.2);
+    ctx.strokeStyle = '#7f1d1d';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(ex, -12.5 + ey + bob, 3.2, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+  }
+
+  // Iconic Straw Hat
+  ctx.fillStyle = flash ? '#ffffff' : '#facc15';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.ellipse(0, -21 + bob, 14.5, 4.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, -21.5 + bob, 8.2, Math.PI, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  if (!flash) {
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(-7.8, -23.4 + bob, 15.6, 2.4);
+  }
+
+  // Rubber punch / Gatling fists
+  const reach = channeling ? 14 + Math.sin(time * 38) * 5 : atkProg > 0 ? 15 : 9;
+  const fx = Math.cos(facing) * reach;
+  const fy = Math.sin(facing) * (reach * 0.78) - 2 + bob;
+  ctx.fillStyle = flash ? '#ffffff' : '#f4cfb0';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(fx, fy, channeling || atkProg > 0 ? 5 : 3.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  if (channeling) {
+    const fx2 = Math.cos(facing + 0.35) * (12 + Math.cos(time * 42) * 5);
+    const fy2 = Math.sin(facing + 0.35) * 10 - 4 + bob;
+    ctx.beginPath();
+    ctx.arc(fx2, fy2, 4.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function drawSasuke(
+  ctx: CanvasRenderingContext2D,
+  player: Player,
+  time: number
+): void {
+  const flash = player.hitFlashTimer > 0;
+  const susanoo = player.sasukeSusanooTimer > 0;
+  const stealth = player.sasukeStealthTimer > 0;
+  const bob = player.isMoving ? Math.sin(player.walkDist * 0.16) * 2.0 : Math.sin(time * 3.0) * 0.6;
+  const outline = '#0b0e18';
+  const facing = player.facingAngle;
+  const atkProg = player.attackTimer > 0 ? Math.min(1, player.attackTimer / 0.24) : 0;
+
+  drawGroundShadow(ctx, 14.5, 6.4, 13);
+  ctx.scale(player.squashX, player.squashY);
+
+  if (stealth) {
+    ctx.globalAlpha = 0.38;
+  }
+
+  // Susanoo violet chakra ribcage aura
+  if (susanoo && !flash) {
+    const pulse = 0.78 + Math.sin(time * 12) * 0.18;
+    ctx.save();
+    ctx.globalAlpha = (stealth ? 0.25 : 0.48) * pulse;
+    ctx.fillStyle = '#9333ea';
+    ctx.beginPath();
+    ctx.ellipse(0, -10 + bob, 17, 21, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#c084fc';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Shinobi boots & dark pants
+  drawStrideFeet(ctx, player.walkDist, player.isMoving, flash ? '#ffffff' : '#1e1b4b', outline, 10);
+
+  // High-collar Uchiha white-slate tunic + purple shimenawa rope sash
+  ctx.fillStyle = flash ? '#ffffff' : '#e2e8f0';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(-9.5, -9.5 + bob, 19, 18, 4.5);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    // Purple rope sash & blue waist apron
+    ctx.fillStyle = '#312e81';
+    ctx.fillRect(-9.5, 2 + bob, 19, 6.5);
+    ctx.fillStyle = '#9333ea';
+    ctx.fillRect(-10, -1 + bob, 20, 3.6);
+  }
+
+  // Head
+  ctx.fillStyle = flash ? '#ffffff' : '#f4cfb0';
+  ctx.beginPath();
+  ctx.arc(0, -15.5 + bob, 8.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    // Spiky raven Uchiha hair
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.moveTo(-9.5, -17 + bob);
+    ctx.lineTo(-12.5, -24 + bob);
+    ctx.lineTo(-6, -22 + bob);
+    ctx.lineTo(-4, -29 + bob);
+    ctx.lineTo(1, -24 + bob);
+    ctx.lineTo(6.5, -28.5 + bob);
+    ctx.lineTo(8.5, -22 + bob);
+    ctx.lineTo(12, -23.5 + bob);
+    ctx.lineTo(9.5, -16.5 + bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Sharingan crimson eyes
+    const ex = Math.cos(facing) * 3.1;
+    const ey = Math.sin(facing) * 1.9;
+    ctx.fillStyle = susanoo || player.sasukeIndraReadyTimer > 0 ? '#f43f5e' : '#dc2626';
+    ctx.fillRect(ex - 3.6, -16 + ey + bob, 2.3, 2.3);
+    ctx.fillRect(ex + 1.3, -16 + ey + bob, 2.3, 2.3);
+  }
+
+  // Kusanagi blade + Chidori lightning glow
+  const reach = atkProg > 0 ? 12 : 9;
+  const hx = Math.cos(facing) * reach;
+  const hy = Math.sin(facing) * (reach * 0.78) - 2 + bob;
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(facing);
+  ctx.fillStyle = flash ? '#ffffff' : '#cbd5e1';
+  ctx.fillRect(0, -1.8, 16, 3.6);
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.1;
+  ctx.strokeRect(0, -1.8, 16, 3.6);
+  if (!flash && (susanoo || atkProg > 0 || player.sasukeCounterStanceTimer > 0)) {
+    ctx.fillStyle = susanoo ? 'rgba(168, 85, 247, 0.7)' : 'rgba(56, 189, 248, 0.75)';
+    ctx.beginPath();
+    ctx.arc(10, 0, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+

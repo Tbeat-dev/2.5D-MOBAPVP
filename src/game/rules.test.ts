@@ -26,19 +26,25 @@ import {
   sanitizeKeyBindings,
 } from './keybindings';
 import {
+  activateSasukeCounter,
   advanceSpriteEffectLifetime,
+  applyAmaterasuIgnite,
   applyChestReward,
   applyDoraemonMark,
+  applyLuffyPhysicalMitigation,
   applyNarutoBasicHitPassive,
   applyNarutoCloneStack,
   applyPlayerDamageWithShield,
   applyThorMarkToEnemy,
+  breakSasukeStealthToWards,
   buildWorldData,
   computeApocMissileDamage,
   computeBlinkDestination,
+  computeLuffyPushCollisionDamage,
   computeMeleeDamage,
   computeNarutoEnhancedShotDamage,
   computeObstacleSafeDestination,
+  consumeSasukeWard,
   createInitialChests,
   createInitialPlayer,
   createPvpBot,
@@ -50,18 +56,23 @@ import {
   getKakashiBasicComboSpec,
   getKakashiSkillMultiplier,
   getNarutoBasicComboSpec,
+  getRpgEffectiveSkillCost,
   getRpgSkillCost,
+  getSasukeBasicComboSpec,
   grantKakashiMasteryStack,
+  grantSasukeWards,
   isMeleeDuelistHero,
   isPointInCone,
   isPointInsideObstacle,
   isPointInStrip,
   isTargetInMeleeArc,
   KAKASHI_BASIC_COMBO_SPECS,
+  tryTriggerLuffyLastStandPassive,
   NARUTO_BASIC_COMBO_SPECS,
   PVP_HP_MULTIPLIER,
   resolveCircleObstacles,
   resolveMovementFacingAngle,
+  SASUKE_BASIC_COMBO_SPECS,
   spawnEnemy,
   stepEnemyAI,
   stepPvpBotDecision,
@@ -914,4 +925,228 @@ test('Doraemon kit: stats, costs, Paired Reaction marks, Take-copter passive, Pv
     assert.ok(fs.existsSync(filePath), `Missing staged Doraemon asset: ${filePath}`);
   }
 });
+
+test('Luffy kit: stats, costs, rubber passive mitigation, last-stand save, push damage, PvP bot AI, and staged assets', () => {
+  const world = buildWorldData();
+  const luffy = createInitialPlayer('luffy');
+
+  assert.equal(luffy.tankId, '10000046');
+  assert.equal(luffy.maxHp, 135);
+  assert.equal(luffy.maxMana, 120);
+  assert.equal(luffy.baseDamage, 24);
+  assert.equal(luffy.qMaxCd, 8);
+  assert.equal(luffy.eMaxCd, 25);
+  assert.equal(luffy.rMaxCd, 10);
+  assert.equal(PLAYABLE_HERO_ORDER[8], 'luffy');
+  assert.equal(getRpgSkillCost('luffy', 'q'), 25);
+  assert.equal(getRpgSkillCost('luffy', 'e'), 55);
+  assert.equal(getRpgSkillCost('luffy', 'r'), 40);
+  assert.equal(isMeleeDuelistHero('luffy'), false);
+  assert.equal(getHeroBasicAttackCooldown('luffy'), 0.75);
+  assert.equal(getHeroAccentTint(luffy), '#ef4444');
+
+  // Rubber body reduces non-skill physical damage by 18%, leaves skill damage untouched
+  assert.equal(applyLuffyPhysicalMitigation(100, false), 82);
+  assert.equal(applyLuffyPhysicalMitigation(100, true), 100);
+  assert.equal(computeLuffyPushCollisionDamage(200), 10);
+
+  // Last-stand passive saves Luffy below 40% HP once every 30s, cleanses CC, grants 1.5s iframe + speed boost
+  luffy.hp = 60;
+  luffy.stunTimer = 1.1;
+  luffy.rootTimer = 0.9;
+  luffy.silenceTimer = 0.8;
+  assert.equal(tryTriggerLuffyLastStandPassive(luffy, 30), true);
+  assert.equal(luffy.luffyPassiveCd, 30);
+  assert.equal(luffy.hp, Math.ceil(luffy.maxHp * 0.4));
+  assert.equal(luffy.iframeTimer, 1.5);
+  assert.equal(luffy.stunTimer, 0);
+  assert.equal(luffy.rootTimer, 0);
+  assert.equal(luffy.silenceTimer, 0);
+  assert.equal(luffy.speedBoostTimer, 1.5);
+  assert.equal(luffy.speedBoostPct, 0.35);
+  assert.equal(tryTriggerLuffyLastStandPassive(luffy, 30), false);
+
+  // PvP bot AI prioritizes R/Q/E cleanly
+  const luffyBot = createPvpBot('luffy');
+  const opponent = createInitialPlayer('zoro', '593', 'pvp');
+  luffyBot.x = opponent.x + 260;
+  luffyBot.y = opponent.y;
+  const brain = { strafeSign: 1, strafeSwitchTimer: 1.0, skillThinkTimer: 0 };
+  const rDec = stepPvpBotDecision(luffyBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(rDec.wantsBasic, true);
+  assert.equal(rDec.wantsR, true);
+
+  luffyBot.rCd = 6;
+  brain.skillThinkTimer = 0;
+  const qDec = stepPvpBotDecision(luffyBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(qDec.wantsQ, true);
+
+  luffyBot.qCd = 6;
+  brain.skillThinkTimer = 0;
+  const eDec = stepPvpBotDecision(luffyBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(eDec.wantsE, true);
+
+  const sfx = new SoundFX();
+  assert.doesNotThrow(() => {
+    sfx.playLuffyPunch();
+    sfx.playLuffyGatling();
+    sfx.playLuffyGiant();
+  });
+
+  const entry = TANK_CATALOG['10000046'];
+  const spec = HERO_REGISTRY.luffy;
+  for (const animKey of ['fxstart_xiangpijiguanqiang', 'fxstart_xiangpijuquan', 'protect_time', 'normal_bullet_blow', 'slow01'] as const) {
+    assert.ok(entry.animations[animKey]?.frames.length > 0, `Missing Luffy animation: ${animKey}`);
+  }
+  const urlsToCheck = new Set<string>([
+    entry.avatarUrl,
+    entry.basicBullet.url,
+    ...Object.values(entry.sounds).filter((s): s is string => Boolean(s)),
+    ...Object.values(entry.animations).flatMap((a) => [a.atlasUrl, ...a.frames.map((f) => f.atlasUrl)]),
+    spec.skills.q.iconUrl!,
+    spec.skills.e.iconUrl!,
+    spec.skills.r.iconUrl!,
+  ]);
+  for (const url of urlsToCheck) {
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged Luffy asset: ${filePath}`);
+  }
+});
+
+test('Sasuke kit: stats, 0/100/0 MP, Amaterasu ignite, Counter -> Stealth -> 3 Wards, PvP bot AI, and staged assets', () => {
+  const world = buildWorldData();
+  const sasuke = createInitialPlayer('sasuke');
+
+  assert.equal(sasuke.tankId, '10000093');
+  assert.equal(sasuke.maxHp, 110);
+  assert.equal(sasuke.maxMana, 100);
+  assert.equal(sasuke.baseDamage, 24);
+  assert.equal(sasuke.qMaxCd, 6);
+  assert.equal(sasuke.eMaxCd, 20);
+  assert.equal(sasuke.rMaxCd, 8);
+  assert.equal(PLAYABLE_HERO_ORDER[9], 'sasuke');
+  assert.equal(getRpgSkillCost('sasuke', 'q'), 0);
+  assert.equal(getRpgSkillCost('sasuke', 'e'), 100);
+  assert.equal(getRpgSkillCost('sasuke', 'r'), 0);
+  assert.equal(getRpgEffectiveSkillCost(sasuke, 'e'), 100);
+  assert.equal(getRpgEffectiveSkillCost(sasuke, 'r'), 0);
+  sasuke.sasukeIndraReadyTimer = 2.0;
+  sasuke.sasukeCounterMarkTimer = 2.0;
+  assert.equal(getRpgEffectiveSkillCost(sasuke, 'e'), 0);
+  assert.equal(getRpgEffectiveSkillCost(sasuke, 'r'), 0);
+  assert.equal(isMeleeDuelistHero('sasuke'), true);
+  assert.equal(SASUKE_BASIC_COMBO_SPECS.length, 3);
+  assert.equal(getSasukeBasicComboSpec(1).animation, 'normal_bullet_blow02');
+  assert.equal(getSasukeBasicComboSpec(2).animation, 'buff_zuozhu03');
+  assert.equal(getSasukeBasicComboSpec(3).animation, 'skill_zuozhu01');
+  assert.ok(getSasukeBasicComboSpec(3).damageMultiplier > getSasukeBasicComboSpec(1).damageMultiplier);
+  assert.equal(getHeroBasicAttackCooldown('sasuke'), 0.75);
+  assert.equal(getHeroAccentTint(sasuke), '#a855f7');
+
+  // Amaterasu burn calculation
+  const target = createInitialPlayer('zoro', '593', 'pvp');
+  const tickDmg = applyAmaterasuIgnite(target, 40, true, 12.0);
+  assert.equal(tickDmg, 30);
+  assert.equal(target.amaterasuTimer, 4.0);
+  assert.equal(target.amaterasuForm, true);
+
+  // Counter stance -> 3s Stealth + Marked attacker -> Break stealth -> 3s / 3-hit Wards -> Block non-periodic hit
+  sasuke.sasukeIndraReadyTimer = 0;
+  sasuke.sasukeCounterMarkTimer = 0;
+  sasuke.qCd = 4;
+  sasuke.rCd = 6;
+  sasuke.sasukeCounterStanceTimer = 4.0;
+  assert.equal(activateSasukeCounter(sasuke, target.id), true);
+  assert.equal(sasuke.sasukeStealthTimer, 3.0);
+  assert.equal(sasuke.sasukeCounterMarkTimer, 3.0);
+  assert.equal(sasuke.qCd, 1);
+  assert.equal(sasuke.rCd, 0);
+
+  // Enemies chasing a stealthed Sasuke drop back to patrol
+  const chaser = spawnEnemy(999, 'slime', sasuke.x + 120, sasuke.y, 1);
+  chaser.aiState = 'chase';
+  stepEnemyAI(chaser, sasuke, 0.016, true);
+  assert.equal(chaser.aiState, 'patrol');
+
+  assert.equal(breakSasukeStealthToWards(sasuke), true);
+  assert.equal(sasuke.sasukeWardCount, 3);
+  assert.equal(sasuke.sasukeWardTimer, 3.0);
+  assert.equal(consumeSasukeWard(sasuke, true), false);
+  assert.equal(consumeSasukeWard(sasuke, false), true);
+  assert.equal(sasuke.sasukeWardCount, 2);
+  assert.equal(consumeSasukeWard(sasuke, false), true);
+  assert.equal(consumeSasukeWard(sasuke, false), true);
+  assert.equal(sasuke.sasukeWardCount, 0);
+  assert.equal(sasuke.sasukeWardTimer, 0);
+
+  grantSasukeWards(sasuke, 3, 3.0);
+  assert.equal(sasuke.sasukeWardCount, 3);
+  assert.equal(sasuke.sasukeWardTimer, 3.0);
+
+  // PvP bot AI prioritizes E Indra recast & R Counter blink recast (720px range)
+  const sasukeBot = createPvpBot('sasuke');
+  const opponent = createInitialPlayer('luffy', '593', 'pvp');
+  sasukeBot.x = opponent.x + 250;
+  sasukeBot.y = opponent.y;
+  const brain = { strafeSign: 1, strafeSwitchTimer: 1.0, skillThinkTimer: 0 };
+
+  sasukeBot.sasukeIndraReadyTimer = 2.0;
+  const indraDec = stepPvpBotDecision(sasukeBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(indraDec.wantsE, true);
+  sasukeBot.sasukeIndraReadyTimer = 0;
+
+  sasukeBot.sasukeCounterMarkTimer = 2.0;
+  brain.skillThinkTimer = 0;
+  const blinkDec = stepPvpBotDecision(sasukeBot, opponent, world.obstacles, [], brain, 0.016);
+  assert.equal(blinkDec.wantsR, true);
+  sasukeBot.sasukeCounterMarkTimer = 0;
+
+  const sfx = new SoundFX();
+  assert.doesNotThrow(() => {
+    sfx.playSasukeChidori();
+    sfx.playSasukeSusanoo();
+    sfx.playSasukeIndra();
+    sfx.playSasukeCounter();
+  });
+
+  const entry = TANK_CATALOG['10000093'];
+  const spec = HERO_REGISTRY.sasuke;
+  assert.equal(entry.animations['protect_time'], undefined);
+  assert.ok(entry.animations['buff_zuozhu01']!.frames.length >= 97, 'Expected full multi-phase Sharingan frames in buff_zuozhu01');
+  for (const animKey of [
+    'skill_zuozhu01',
+    'skill_zuozhu02',
+    'skill_zuozhu05',
+    'skill_zuozhu06',
+    'si_zuozhu01',
+    'buff_zuozhu',
+    'buff_zuozhu5',
+    'buff_zuozhu6',
+    'buff_zuozhu01',
+    'buff_zuozhu02',
+    'buff_zuozhu03',
+    'buff_zuozhu04',
+    'buff_zuozhu05',
+    'buff_zuozhu06',
+    'normal_bullet_blow02',
+    'buff_speed',
+    'slow01',
+  ] as const) {
+    assert.ok(entry.animations[animKey]?.frames.length > 0, `Missing Sasuke animation: ${animKey}`);
+  }
+  const urlsToCheck = new Set<string>([
+    entry.avatarUrl,
+    entry.basicBullet.url,
+    ...Object.values(entry.skillBullets).filter((b): b is NonNullable<typeof b> => Boolean(b)).map((b) => b.url),
+    ...Object.values(entry.animations).flatMap((a) => [a.atlasUrl, ...a.frames.map((f) => f.atlasUrl)]),
+    spec.skills.q.iconUrl!,
+    spec.skills.e.iconUrl!,
+    spec.skills.r.iconUrl!,
+  ]);
+  for (const url of urlsToCheck) {
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged Sasuke asset: ${filePath}`);
+  }
+});
+
 
