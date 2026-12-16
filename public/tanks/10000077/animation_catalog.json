@@ -1,0 +1,1139 @@
+{
+  "tankId": 10000077,
+  "name": "Zoro",
+  "source": "assets/source/zh_CN/swf",
+  "animations": {
+    "skill_suolong01": {
+      "movie": "/tanks/10000077_Zoro/assets/source/zh_CN/swf/skills/skill_suolong01.swf",
+      "sourceSha256": "9a9c300bf8b0b0442093935c2f4f3c73333f3e202d8eba6a8a695039fb8a658e",
+      "atlas": "assets/runtime/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+      "fps": 24,
+      "frameMs": 41.666666666666664,
+      "durationMs": 666.6666666666666,
+      "viewport": [
+        -79,
+        -72,
+        81,
+        135
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 118,
+          "h": 142,
+          "offsetX": -58,
+          "offsetY": -56,
+          "empty": false,
+          "sourceFrame": 1
+        },
+        {
+          "sx": 121,
+          "sy": 1,
+          "w": 118,
+          "h": 142,
+          "offsetX": -58,
+          "offsetY": -56,
+          "empty": false,
+          "sourceFrame": 2
+        },
+        {
+          "sx": 241,
+          "sy": 1,
+          "w": 128,
+          "h": 163,
+          "offsetX": -63,
+          "offsetY": -44,
+          "empty": false,
+          "sourceFrame": 3
+        },
+        {
+          "sx": 371,
+          "sy": 1,
+          "w": 128,
+          "h": 163,
+          "offsetX": -63,
+          "offsetY": -44,
+          "empty": false,
+          "sourceFrame": 4
+        },
+        {
+          "sx": 1,
+          "sy": 166,
+          "w": 116,
+          "h": 83,
+          "offsetX": -59,
+          "offsetY": -26,
+          "empty": false,
+          "sourceFrame": 5
+        },
+        {
+          "sx": 119,
+          "sy": 166,
+          "w": 116,
+          "h": 83,
+          "offsetX": -59,
+          "offsetY": -26,
+          "empty": false,
+          "sourceFrame": 6
+        },
+        {
+          "sx": 237,
+          "sy": 166,
+          "w": 95,
+          "h": 55,
+          "offsetX": -53,
+          "offsetY": 8,
+          "empty": false,
+          "sourceFrame": 7
+        },
+        {
+          "sx": 334,
+          "sy": 166,
+          "w": 95,
+          "h": 55,
+          "offsetX": -53,
+          "offsetY": 8,
+          "empty": false,
+          "sourceFrame": 8
+        },
+        {
+          "sx": 431,
+          "sy": 166,
+          "w": 9,
+          "h": 5,
+          "offsetX": 6,
+          "offsetY": 45,
+          "empty": false,
+          "sourceFrame": 9
+        },
+        {
+          "sx": 442,
+          "sy": 166,
+          "w": 9,
+          "h": 5,
+          "offsetX": 6,
+          "offsetY": 45,
+          "empty": false,
+          "sourceFrame": 10
+        },
+        {
+          "sx": 453,
+          "sy": 166,
+          "w": 1,
+          "h": 1,
+          "offsetX": -79,
+          "offsetY": -72,
+          "empty": true,
+          "sourceFrame": 11
+        },
+        {
+          "sx": 456,
+          "sy": 166,
+          "w": 1,
+          "h": 1,
+          "offsetX": -79,
+          "offsetY": -72,
+          "empty": true,
+          "sourceFrame": 12
+        },
+        {
+          "sx": 459,
+          "sy": 166,
+          "w": 1,
+          "h": 1,
+          "offsetX": -79,
+          "offsetY": -72,
+          "empty": true,
+          "sourceFrame": 13
+        },
+        {
+          "sx": 462,
+          "sy": 166,
+          "w": 1,
+          "h": 1,
+          "offsetX": -79,
+          "offsetY": -72,
+          "empty": true,
+          "sourceFrame": 14
+        },
+        {
+          "sx": 465,
+          "sy": 166,
+          "w": 1,
+          "h": 1,
+          "offsetX": -79,
+          "offsetY": -72,
+          "empty": true,
+          "sourceFrame": 15
+        },
+        {
+          "sx": 468,
+          "sy": 166,
+          "w": 1,
+          "h": 1,
+          "offsetX": -79,
+          "offsetY": -72,
+          "empty": true,
+          "sourceFrame": 16
+        }
+      ]
+    },
+    "skill_suolong02": {
+      "movie": "/tanks/10000077_Zoro/assets/source/zh_CN/swf/skills/skill_suolong02.swf",
+      "sourceSha256": "150a47279da177ea25d9d96c63eb3fc6433427d730f71d07da210a05386ca08e",
+      "atlas": "assets/runtime/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+      "fps": 24,
+      "frameMs": 41.666666666666664,
+      "durationMs": 666.6666666666666,
+      "viewport": [
+        -101,
+        -105,
+        87,
+        478
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 155,
+          "h": 259,
+          "offsetX": -85,
+          "offsetY": 202,
+          "empty": false,
+          "sourceFrame": 1
+        },
+        {
+          "sx": 158,
+          "sy": 1,
+          "w": 155,
+          "h": 259,
+          "offsetX": -85,
+          "offsetY": 202,
+          "empty": false,
+          "sourceFrame": 2
+        },
+        {
+          "sx": 315,
+          "sy": 1,
+          "w": 131,
+          "h": 469,
+          "offsetX": -70,
+          "offsetY": -27,
+          "empty": false,
+          "sourceFrame": 3
+        },
+        {
+          "sx": 448,
+          "sy": 1,
+          "w": 131,
+          "h": 469,
+          "offsetX": -70,
+          "offsetY": -27,
+          "empty": false,
+          "sourceFrame": 4
+        },
+        {
+          "sx": 581,
+          "sy": 1,
+          "w": 130,
+          "h": 391,
+          "offsetX": -60,
+          "offsetY": -62,
+          "empty": false,
+          "sourceFrame": 5
+        },
+        {
+          "sx": 713,
+          "sy": 1,
+          "w": 130,
+          "h": 391,
+          "offsetX": -60,
+          "offsetY": -62,
+          "empty": false,
+          "sourceFrame": 6
+        },
+        {
+          "sx": 845,
+          "sy": 1,
+          "w": 123,
+          "h": 301,
+          "offsetX": -64,
+          "offsetY": -84,
+          "empty": false,
+          "sourceFrame": 7
+        },
+        {
+          "sx": 1,
+          "sy": 472,
+          "w": 123,
+          "h": 301,
+          "offsetX": -64,
+          "offsetY": -84,
+          "empty": false,
+          "sourceFrame": 8
+        },
+        {
+          "sx": 126,
+          "sy": 472,
+          "w": 125,
+          "h": 249,
+          "offsetX": -64,
+          "offsetY": -58,
+          "empty": false,
+          "sourceFrame": 9
+        },
+        {
+          "sx": 253,
+          "sy": 472,
+          "w": 125,
+          "h": 249,
+          "offsetX": -64,
+          "offsetY": -58,
+          "empty": false,
+          "sourceFrame": 10
+        },
+        {
+          "sx": 380,
+          "sy": 472,
+          "w": 116,
+          "h": 248,
+          "offsetX": -60,
+          "offsetY": -61,
+          "empty": false,
+          "sourceFrame": 11
+        },
+        {
+          "sx": 498,
+          "sy": 472,
+          "w": 116,
+          "h": 248,
+          "offsetX": -60,
+          "offsetY": -61,
+          "empty": false,
+          "sourceFrame": 12
+        },
+        {
+          "sx": 616,
+          "sy": 472,
+          "w": 120,
+          "h": 260,
+          "offsetX": -64,
+          "offsetY": -77,
+          "empty": false,
+          "sourceFrame": 13
+        },
+        {
+          "sx": 738,
+          "sy": 472,
+          "w": 120,
+          "h": 260,
+          "offsetX": -64,
+          "offsetY": -77,
+          "empty": false,
+          "sourceFrame": 14
+        },
+        {
+          "sx": 860,
+          "sy": 472,
+          "w": 125,
+          "h": 273,
+          "offsetX": -64,
+          "offsetY": -88,
+          "empty": false,
+          "sourceFrame": 15
+        },
+        {
+          "sx": 1,
+          "sy": 775,
+          "w": 125,
+          "h": 273,
+          "offsetX": -64,
+          "offsetY": -88,
+          "empty": false,
+          "sourceFrame": 16
+        }
+      ]
+    },
+    "skill_suolong03": {
+      "movie": "/tanks/10000077_Zoro/assets/source/zh_CN/swf/skills/skill_suolong03.swf",
+      "sourceSha256": "46130edbee3aed984ab83ace7d0ad4d21cfa5b509e059d15bd185fb5b0125c2d",
+      "atlas": "assets/runtime/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+      "fps": 24,
+      "frameMs": 41.666666666666664,
+      "durationMs": 833.3333333333334,
+      "viewport": [
+        -160,
+        -213,
+        161,
+        202
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 102,
+          "h": 153,
+          "offsetX": -46,
+          "offsetY": 3,
+          "empty": false,
+          "sourceFrame": 1
+        },
+        {
+          "sx": 105,
+          "sy": 1,
+          "w": 86,
+          "h": 139,
+          "offsetX": -28,
+          "offsetY": -44,
+          "empty": false,
+          "sourceFrame": 2
+        },
+        {
+          "sx": 193,
+          "sy": 1,
+          "w": 100,
+          "h": 183,
+          "offsetX": -58,
+          "offsetY": 2,
+          "empty": false,
+          "sourceFrame": 3
+        },
+        {
+          "sx": 295,
+          "sy": 1,
+          "w": 100,
+          "h": 183,
+          "offsetX": -58,
+          "offsetY": 2,
+          "empty": false,
+          "sourceFrame": 4
+        },
+        {
+          "sx": 397,
+          "sy": 1,
+          "w": 85,
+          "h": 191,
+          "offsetX": -41,
+          "offsetY": -40,
+          "empty": false,
+          "sourceFrame": 5
+        },
+        {
+          "sx": 484,
+          "sy": 1,
+          "w": 85,
+          "h": 191,
+          "offsetX": -41,
+          "offsetY": -40,
+          "empty": false,
+          "sourceFrame": 6
+        },
+        {
+          "sx": 571,
+          "sy": 1,
+          "w": 65,
+          "h": 113,
+          "offsetX": 36,
+          "offsetY": 41,
+          "empty": false,
+          "sourceFrame": 7
+        },
+        {
+          "sx": 638,
+          "sy": 1,
+          "w": 65,
+          "h": 113,
+          "offsetX": 36,
+          "offsetY": 41,
+          "empty": false,
+          "sourceFrame": 8
+        },
+        {
+          "sx": 705,
+          "sy": 1,
+          "w": 269,
+          "h": 320,
+          "offsetX": -133,
+          "offsetY": -185,
+          "empty": false,
+          "sourceFrame": 9
+        },
+        {
+          "sx": 1,
+          "sy": 323,
+          "w": 269,
+          "h": 320,
+          "offsetX": -133,
+          "offsetY": -185,
+          "empty": false,
+          "sourceFrame": 10
+        },
+        {
+          "sx": 272,
+          "sy": 323,
+          "w": 270,
+          "h": 270,
+          "offsetX": -133,
+          "offsetY": -190,
+          "empty": false,
+          "sourceFrame": 11
+        },
+        {
+          "sx": 544,
+          "sy": 323,
+          "w": 270,
+          "h": 270,
+          "offsetX": -133,
+          "offsetY": -190,
+          "empty": false,
+          "sourceFrame": 12
+        },
+        {
+          "sx": 1,
+          "sy": 645,
+          "w": 281,
+          "h": 277,
+          "offsetX": -140,
+          "offsetY": -193,
+          "empty": false,
+          "sourceFrame": 13
+        },
+        {
+          "sx": 284,
+          "sy": 645,
+          "w": 281,
+          "h": 277,
+          "offsetX": -140,
+          "offsetY": -193,
+          "empty": false,
+          "sourceFrame": 14
+        },
+        {
+          "sx": 567,
+          "sy": 645,
+          "w": 289,
+          "h": 285,
+          "offsetX": -144,
+          "offsetY": -197,
+          "empty": false,
+          "sourceFrame": 15
+        },
+        {
+          "sx": 1,
+          "sy": 932,
+          "w": 289,
+          "h": 285,
+          "offsetX": -144,
+          "offsetY": -197,
+          "empty": false,
+          "sourceFrame": 16
+        },
+        {
+          "sx": 292,
+          "sy": 932,
+          "w": 94,
+          "h": 59,
+          "offsetX": -57,
+          "offsetY": -120,
+          "empty": false,
+          "sourceFrame": 17
+        },
+        {
+          "sx": 388,
+          "sy": 932,
+          "w": 94,
+          "h": 59,
+          "offsetX": -57,
+          "offsetY": -120,
+          "empty": false,
+          "sourceFrame": 18
+        },
+        {
+          "sx": 484,
+          "sy": 932,
+          "w": 97,
+          "h": 61,
+          "offsetX": -60,
+          "offsetY": -127,
+          "empty": false,
+          "sourceFrame": 19
+        },
+        {
+          "sx": 583,
+          "sy": 932,
+          "w": 97,
+          "h": 61,
+          "offsetX": -60,
+          "offsetY": -127,
+          "empty": false,
+          "sourceFrame": 20
+        }
+      ]
+    },
+    "skill_suolong04": {
+      "movie": "/tanks/10000077_Zoro/assets/source/zh_CN/swf/skills/skill_suolong04.swf",
+      "sourceSha256": "51ae92ecc6ebad6ea09d837a691e7f2f59a180ab1475969399828886368883e9",
+      "atlas": "assets/runtime/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+      "fps": 24,
+      "frameMs": 41.666666666666664,
+      "durationMs": 500,
+      "viewport": [
+        -144,
+        -152,
+        140,
+        131
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 218,
+          "h": 210,
+          "offsetX": -114,
+          "offsetY": -115,
+          "empty": false,
+          "sourceFrame": 1
+        },
+        {
+          "sx": 221,
+          "sy": 1,
+          "w": 218,
+          "h": 210,
+          "offsetX": -114,
+          "offsetY": -115,
+          "empty": false,
+          "sourceFrame": 2
+        },
+        {
+          "sx": 441,
+          "sy": 1,
+          "w": 251,
+          "h": 251,
+          "offsetX": -128,
+          "offsetY": -136,
+          "empty": false,
+          "sourceFrame": 3
+        },
+        {
+          "sx": 694,
+          "sy": 1,
+          "w": 251,
+          "h": 251,
+          "offsetX": -128,
+          "offsetY": -136,
+          "empty": false,
+          "sourceFrame": 4
+        },
+        {
+          "sx": 1,
+          "sy": 254,
+          "w": 241,
+          "h": 228,
+          "offsetX": -122,
+          "offsetY": -126,
+          "empty": false,
+          "sourceFrame": 5
+        },
+        {
+          "sx": 244,
+          "sy": 254,
+          "w": 241,
+          "h": 228,
+          "offsetX": -122,
+          "offsetY": -126,
+          "empty": false,
+          "sourceFrame": 6
+        },
+        {
+          "sx": 487,
+          "sy": 254,
+          "w": 221,
+          "h": 200,
+          "offsetX": -113,
+          "offsetY": -114,
+          "empty": false,
+          "sourceFrame": 7
+        },
+        {
+          "sx": 710,
+          "sy": 254,
+          "w": 221,
+          "h": 200,
+          "offsetX": -113,
+          "offsetY": -114,
+          "empty": false,
+          "sourceFrame": 8
+        },
+        {
+          "sx": 933,
+          "sy": 254,
+          "w": 1,
+          "h": 1,
+          "offsetX": -144,
+          "offsetY": -152,
+          "empty": true,
+          "sourceFrame": 9
+        },
+        {
+          "sx": 936,
+          "sy": 254,
+          "w": 1,
+          "h": 1,
+          "offsetX": -144,
+          "offsetY": -152,
+          "empty": true,
+          "sourceFrame": 10
+        },
+        {
+          "sx": 939,
+          "sy": 254,
+          "w": 1,
+          "h": 1,
+          "offsetX": -144,
+          "offsetY": -152,
+          "empty": true,
+          "sourceFrame": 11
+        },
+        {
+          "sx": 942,
+          "sy": 254,
+          "w": 1,
+          "h": 1,
+          "offsetX": -144,
+          "offsetY": -152,
+          "empty": true,
+          "sourceFrame": 12
+        }
+      ]
+    },
+    "skill_suolong05": {
+      "movie": "/tanks/10000077_Zoro/assets/source/zh_CN/swf/skills/skill_suolong05.swf",
+      "sourceSha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+      "atlas": "assets/runtime/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+      "fps": 24,
+      "frameMs": 41.666666666666664,
+      "durationMs": 666.6666666666666,
+      "viewport": [
+        -44,
+        -110,
+        44,
+        -18
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 55,
+          "h": 58,
+          "offsetX": -28,
+          "offsetY": -92,
+          "empty": false,
+          "sourceFrame": 1
+        },
+        {
+          "sx": 58,
+          "sy": 1,
+          "w": 55,
+          "h": 58,
+          "offsetX": -28,
+          "offsetY": -92,
+          "empty": false,
+          "sourceFrame": 2
+        },
+        {
+          "sx": 115,
+          "sy": 1,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 3
+        },
+        {
+          "sx": 172,
+          "sy": 1,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 4
+        },
+        {
+          "sx": 1,
+          "sy": 63,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 5
+        },
+        {
+          "sx": 58,
+          "sy": 63,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 6
+        },
+        {
+          "sx": 115,
+          "sy": 63,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 7
+        },
+        {
+          "sx": 172,
+          "sy": 63,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 8
+        },
+        {
+          "sx": 1,
+          "sy": 125,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 9
+        },
+        {
+          "sx": 58,
+          "sy": 125,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 10
+        },
+        {
+          "sx": 115,
+          "sy": 125,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 11
+        },
+        {
+          "sx": 172,
+          "sy": 125,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 12
+        },
+        {
+          "sx": 1,
+          "sy": 187,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 13
+        },
+        {
+          "sx": 58,
+          "sy": 187,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 14
+        },
+        {
+          "sx": 115,
+          "sy": 187,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 15
+        },
+        {
+          "sx": 172,
+          "sy": 187,
+          "w": 55,
+          "h": 60,
+          "offsetX": -28,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 16
+        }
+      ]
+    },
+    "buff_suolong01": {
+      "movie": "/tanks/10000077_Zoro/assets/source/zh_CN/swf/buff/buff_suolong01.swf",
+      "sourceSha256": "e533c2cf38338ad566231265596f7c977e93128f55d431ca73f2a8a2874b7485",
+      "atlas": "assets/runtime/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+      "fps": 24,
+      "frameMs": 41.666666666666664,
+      "durationMs": 500,
+      "viewport": [
+        -110,
+        -115,
+        109,
+        96
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 187,
+          "h": 175,
+          "offsetX": -94,
+          "offsetY": -98,
+          "empty": false,
+          "sourceFrame": 1
+        },
+        {
+          "sx": 190,
+          "sy": 1,
+          "w": 187,
+          "h": 175,
+          "offsetX": -94,
+          "offsetY": -98,
+          "empty": false,
+          "sourceFrame": 2
+        },
+        {
+          "sx": 379,
+          "sy": 1,
+          "w": 184,
+          "h": 179,
+          "offsetX": -92,
+          "offsetY": -99,
+          "empty": false,
+          "sourceFrame": 3
+        },
+        {
+          "sx": 565,
+          "sy": 1,
+          "w": 184,
+          "h": 179,
+          "offsetX": -92,
+          "offsetY": -99,
+          "empty": false,
+          "sourceFrame": 4
+        },
+        {
+          "sx": 751,
+          "sy": 1,
+          "w": 167,
+          "h": 173,
+          "offsetX": -77,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 5
+        },
+        {
+          "sx": 1,
+          "sy": 182,
+          "w": 167,
+          "h": 173,
+          "offsetX": -77,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 6
+        },
+        {
+          "sx": 170,
+          "sy": 182,
+          "w": 175,
+          "h": 162,
+          "offsetX": -86,
+          "offsetY": -91,
+          "empty": false,
+          "sourceFrame": 7
+        },
+        {
+          "sx": 347,
+          "sy": 182,
+          "w": 175,
+          "h": 162,
+          "offsetX": -86,
+          "offsetY": -91,
+          "empty": false,
+          "sourceFrame": 8
+        },
+        {
+          "sx": 524,
+          "sy": 182,
+          "w": 178,
+          "h": 165,
+          "offsetX": -88,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 9
+        },
+        {
+          "sx": 704,
+          "sy": 182,
+          "w": 178,
+          "h": 165,
+          "offsetX": -88,
+          "offsetY": -94,
+          "empty": false,
+          "sourceFrame": 10
+        },
+        {
+          "sx": 1,
+          "sy": 357,
+          "w": 152,
+          "h": 168,
+          "offsetX": -88,
+          "offsetY": -96,
+          "empty": false,
+          "sourceFrame": 11
+        },
+        {
+          "sx": 155,
+          "sy": 357,
+          "w": 152,
+          "h": 168,
+          "offsetX": -88,
+          "offsetY": -96,
+          "empty": false,
+          "sourceFrame": 12
+        }
+      ]
+    },
+    "normal_bullet_blow": {
+      "movie": "/tanks/10000077_Zoro/zh_CN/swf/skills/normal_bullet_blow.swf",
+      "sourceSha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+      "atlas": "assets/runtime/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 416.66666666666663,
+      "viewport": [
+        -66.95,
+        -73.0,
+        74.05,
+        73.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 115,
+          "h": 119,
+          "offsetX": -54,
+          "offsetY": -59,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 118,
+          "sy": 1,
+          "w": 115,
+          "h": 119,
+          "offsetX": -54,
+          "offsetY": -59,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 235,
+          "sy": 1,
+          "w": 134,
+          "h": 138,
+          "offsetX": -63,
+          "offsetY": -69,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 371,
+          "sy": 1,
+          "w": 134,
+          "h": 138,
+          "offsetX": -63,
+          "offsetY": -69,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 141,
+          "w": 141,
+          "h": 146,
+          "offsetX": -67,
+          "offsetY": -73,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 144,
+          "sy": 141,
+          "w": 141,
+          "h": 146,
+          "offsetX": -67,
+          "offsetY": -73,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 287,
+          "sy": 141,
+          "w": 133,
+          "h": 136,
+          "offsetX": -63,
+          "offsetY": -67,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 289,
+          "w": 133,
+          "h": 136,
+          "offsetX": -63,
+          "offsetY": -67,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 136,
+          "sy": 289,
+          "w": 95,
+          "h": 107,
+          "offsetX": -46,
+          "offsetY": -59,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 233,
+          "sy": 289,
+          "w": 95,
+          "h": 107,
+          "offsetX": -46,
+          "offsetY": -59,
+          "sourceFrame": 10,
+          "empty": false
+        }
+      ]
+    }
+  }
+}

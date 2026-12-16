@@ -269,10 +269,10 @@ test('Apocalypse missile scales from 203% to 518% and obstacle-safe blink/push a
   assert.equal(isPointInCone(180, 105, 100, 100, 200, 100, 168, 30), true);
 });
 
-test('Thor E/R remain silent and multi-atlas si_leishenk preserves both atlas pages', () => {
+test('Thor E/R sounds resolve and multi-atlas si_leishenk preserves both atlas pages', () => {
   const thorCat = getTankCatalog('thor')!;
-  assert.equal(thorCat.sounds.e, null);
-  assert.equal(thorCat.sounds.r, null);
+  assert.equal(thorCat.sounds.e, '/tanks/10000039/assets/source/zh_CN/sound/bullet/thor_E.mp3');
+  assert.equal(thorCat.sounds.r, '/tanks/10000039/assets/source/zh_CN/sound/bullet/thor_R.mp3');
 
   const anim = resolveTankAnim('si_leishenk', '10000039')!;
   const urls = new Set(anim.frames.map((f) => f.atlasUrl));

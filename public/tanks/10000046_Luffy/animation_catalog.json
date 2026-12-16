@@ -1,0 +1,355 @@
+{
+  "tankId": 10000046,
+  "name": "Luffy",
+  "source": "assets/source/zh_CN/swf",
+  "animations": {
+    "normal_bullet_blow": {
+      "movie": "/tanks/10000046_Luffy/zh_CN/swf/skills/normal_bullet_blow.swf",
+      "sourceSha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+      "atlas": "assets/runtime/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 416.66666666666663,
+      "viewport": [
+        -66.95,
+        -73.0,
+        74.05,
+        73.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 115,
+          "h": 119,
+          "offsetX": -54,
+          "offsetY": -59,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 118,
+          "sy": 1,
+          "w": 115,
+          "h": 119,
+          "offsetX": -54,
+          "offsetY": -59,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 235,
+          "sy": 1,
+          "w": 134,
+          "h": 138,
+          "offsetX": -63,
+          "offsetY": -69,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 371,
+          "sy": 1,
+          "w": 134,
+          "h": 138,
+          "offsetX": -63,
+          "offsetY": -69,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 141,
+          "w": 141,
+          "h": 146,
+          "offsetX": -67,
+          "offsetY": -73,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 144,
+          "sy": 141,
+          "w": 141,
+          "h": 146,
+          "offsetX": -67,
+          "offsetY": -73,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 287,
+          "sy": 141,
+          "w": 133,
+          "h": 136,
+          "offsetX": -63,
+          "offsetY": -67,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 289,
+          "w": 133,
+          "h": 136,
+          "offsetX": -63,
+          "offsetY": -67,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 136,
+          "sy": 289,
+          "w": 95,
+          "h": 107,
+          "offsetX": -46,
+          "offsetY": -59,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 233,
+          "sy": 289,
+          "w": 95,
+          "h": 107,
+          "offsetX": -46,
+          "offsetY": -59,
+          "sourceFrame": 10,
+          "empty": false
+        }
+      ]
+    },
+    "fxstart_xiangpijuquan": {
+      "movie": "/tanks/10000046_Luffy/zh_CN/swf/skills/fxstart_xiangpijuquan.swf",
+      "sourceSha256": "87aa82b44d262893103724450fcc053caffe225af543f63c00d70d2c81858c07",
+      "atlas": "assets/runtime/html5/assets_m5/87aa82b44d2628931037_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 583.3333333333333,
+      "viewport": [
+        -243.25,
+        -576.25,
+        243.890563,
+        109.69529799999998
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 49,
+          "h": 129,
+          "offsetX": -27,
+          "offsetY": -86,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 52,
+          "sy": 1,
+          "w": 65,
+          "h": 313,
+          "offsetX": -35,
+          "offsetY": -248,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 119,
+          "sy": 1,
+          "w": 81,
+          "h": 498,
+          "offsetX": -44,
+          "offsetY": -411,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 202,
+          "sy": 1,
+          "w": 190,
+          "h": 682,
+          "offsetX": -93,
+          "offsetY": -573,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 394,
+          "sy": 1,
+          "w": 215,
+          "h": 516,
+          "offsetX": -109,
+          "offsetY": -491,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 611,
+          "sy": 1,
+          "w": 453,
+          "h": 408,
+          "offsetX": -233,
+          "offsetY": -572,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1066,
+          "sy": 1,
+          "w": 382,
+          "h": 412,
+          "offsetX": -198,
+          "offsetY": -563,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 1450,
+          "sy": 1,
+          "w": 416,
+          "h": 411,
+          "offsetX": -213,
+          "offsetY": -512,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 685,
+          "w": 431,
+          "h": 420,
+          "offsetX": -208,
+          "offsetY": -478,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 434,
+          "sy": 685,
+          "w": 262,
+          "h": 258,
+          "offsetX": -142,
+          "offsetY": -422,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 698,
+          "sy": 685,
+          "w": 254,
+          "h": 258,
+          "offsetX": -140,
+          "offsetY": -422,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 954,
+          "sy": 685,
+          "w": 235,
+          "h": 258,
+          "offsetX": -131,
+          "offsetY": -422,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1191,
+          "sy": 685,
+          "w": 227,
+          "h": 255,
+          "offsetX": -123,
+          "offsetY": -421,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 1420,
+          "sy": 685,
+          "w": 227,
+          "h": 122,
+          "offsetX": -123,
+          "offsetY": -344,
+          "sourceFrame": 14,
+          "empty": false
+        }
+      ]
+    },
+    "fxstart_xiangpijiguanqiang": {
+      "movie": "/tanks/10000046_Luffy/zh_CN/swf/skills/fxstart_xiangpijiguanqiang.swf",
+      "sourceSha256": "14238d86ee593097b087208134688dc2fcd551ddb16320113f3104ee27731d94",
+      "atlas": "assets/runtime/html5/assets_m5/14238d86ee593097b087_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 250.0,
+      "viewport": [
+        -139.95,
+        -360.0,
+        159.05,
+        6.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 249,
+          "h": 319,
+          "offsetX": -139,
+          "offsetY": -319,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 252,
+          "sy": 1,
+          "w": 249,
+          "h": 319,
+          "offsetX": -139,
+          "offsetY": -319,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 503,
+          "sy": 1,
+          "w": 296,
+          "h": 334,
+          "offsetX": -137,
+          "offsetY": -360,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 337,
+          "w": 296,
+          "h": 334,
+          "offsetX": -137,
+          "offsetY": -360,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 299,
+          "sy": 337,
+          "w": 293,
+          "h": 334,
+          "offsetX": -136,
+          "offsetY": -359,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 594,
+          "sy": 337,
+          "w": 293,
+          "h": 334,
+          "offsetX": -136,
+          "offsetY": -359,
+          "sourceFrame": 6,
+          "empty": false
+        }
+      ]
+    }
+  }
+}

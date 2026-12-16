@@ -1,0 +1,3504 @@
+{
+  "schemaVersion": 1,
+  "tankId": 10000077,
+  "name": "Zoro",
+  "catalog": "m6",
+  "nativePythonModule": "zoro_actions",
+  "skillIds": [
+    351100,
+    351101,
+    351121,
+    351201,
+    351301,
+    351401,
+    351411,
+    351601
+  ],
+  "bulletExhibitIds": [
+    57001,
+    57021,
+    57022,
+    57031,
+    57041,
+    57051
+  ],
+  "supportedSkinIds": [
+    595,
+    10641,
+    10642
+  ],
+  "tankCatalogRecord": {
+    "tankId": 10000077,
+    "name": "Zoro",
+    "base": {
+      "_ordinal": 52,
+      "nAssistStars": 3,
+      "nAtkCoef": null,
+      "nAttr1": 565,
+      "nAttr2": 815,
+      "nAttr3": 625,
+      "nAttr4": 250,
+      "nAttr5": 375,
+      "nAttr6": 375,
+      "nBullet": 351100,
+      "nBulletFlag": 840,
+      "nChipId": 2003257,
+      "nClassification": 1,
+      "nConvertId": 4049,
+      "nCtsCoef": null,
+      "nDropRate": null,
+      "nEnDfCoef": null,
+      "nFireRange": null,
+      "nFireRateCoef": null,
+      "nHard": 3,
+      "nHelperRecommendType": 4,
+      "nHpCoef": null,
+      "nLvLimit": 18,
+      "nMinResearchOwnTank": 5,
+      "nMoveCoef": null,
+      "nOpposeTankId": 10000073,
+      "nOutput": 32,
+      "nOutputStars": 5,
+      "nPhDfCoef": null,
+      "nPosition": 1,
+      "nResearchDailyLimit": 3,
+      "nResearchSchedule": 2000,
+      "nRsCritBonus": 100,
+      "nSkill1": 351201,
+      "nSkill2": 351301,
+      "nSkill3": 351101,
+      "nSkill4": 351401,
+      "nSkill5": null,
+      "nSortValue": 52,
+      "nSurvivalStars": 3,
+      "nTankId": 10000077,
+      "nTankMinLv": 1,
+      "nType": 1,
+      "szAIScript": "common_ai",
+      "szCallInfo": "Zoro",
+      "szDesc": "三千世界，第一剑豪。",
+      "szDescription": "战士 反弹 爆发",
+      "szFreeEnd": "2015-01-01 00:00:00",
+      "szFreeStart": "0000-00-00 00:00:00",
+      "szKillerTips": "当海贼猎人开启【R-空手白刃】时，应停止对其进行子弹型攻击，避免反弹伤害。",
+      "szMicroHead": "suolong_small.png",
+      "szName": "Zoro",
+      "szOpposeIllustrate": "海贼猎人的【R空手白刃】无法格挡小白【空格-超能冲刺】的伤害，生存能力降低。",
+      "szRsCritEnd": "2014-02-12 00:00:00",
+      "szRsCritStart": "0000-00-00 00:00:00",
+      "szStory": "背景故事",
+      "szTips": "小技巧"
+    },
+    "botExternalByLevel": {
+      "1": 593,
+      "2": 593,
+      "3": 593,
+      "4": 593,
+      "5": 593,
+      "6": 593
+    },
+    "baseExternalByLevel": {
+      "1": 593,
+      "2": 593,
+      "3": 593,
+      "4": 593,
+      "5": 593,
+      "6": 593
+    },
+    "skillIds": [
+      351100,
+      351101,
+      351121,
+      351201,
+      351301,
+      351401,
+      351411,
+      351601
+    ],
+    "linkedResources": {
+      "Skill": [
+        351121,
+        351411,
+        351601
+      ],
+      "Buff": [],
+      "Scene": []
+    },
+    "exhibitIds": [
+      57001,
+      57021,
+      57022,
+      57031,
+      57041,
+      57051
+    ],
+    "buffIdsByExternal": {
+      "593": [
+        351112,
+        351131,
+        351202,
+        351204,
+        351205,
+        351206,
+        351303,
+        351401,
+        351402
+      ]
+    },
+    "nativeClosure": {
+      "skill": [
+        351100,
+        351101,
+        351121,
+        351201,
+        351301,
+        351401,
+        351411,
+        351601
+      ],
+      "buff": [
+        351131,
+        351202,
+        351204,
+        351205,
+        351206,
+        351303,
+        351401,
+        351402
+      ],
+      "effect": [
+        351100,
+        351121,
+        351131,
+        351201,
+        351202,
+        351203,
+        351204,
+        351205,
+        351206,
+        351301,
+        351302,
+        351303,
+        351401,
+        351402,
+        351411
+      ],
+      "prop": [],
+      "npc": [],
+      "appearance": []
+    },
+    "nativeClosureMissing": [
+      {
+        "kind": "skill",
+        "id": 351601
+      }
+    ],
+    "buffIds": [
+      351112,
+      351131,
+      351202,
+      351204,
+      351205,
+      351206,
+      351303,
+      351401,
+      351402
+    ],
+    "sceneItemIds": [],
+    "buffBindingSource": "BuffTemplate.szExtends external IDs + native typed Skill/Effect/Buff graph + TankExternalTemplate.szResource Buff + audited M4 runtime bindings; no numeric-prefix inference",
+    "hudIcon": {
+      "assetRef": "zh_CN/avatar/micro/suolong_small.png",
+      "logical": "zh_CN/avatar/micro/suolong_small.png"
+    },
+    "hudIconKind": "generic-tank-micro",
+    "hudIconLabel": "Biểu tượng tank chung; không thể hiện skin hiện tại",
+    "supportedSkinIds": [
+      595,
+      10641,
+      10642
+    ],
+    "nativePythonModule": "zoro_actions",
+    "dependencyManifestPath": "dependencyManifests.tanks.10000077"
+  },
+  "variants": [
+    {
+      "externalId": "593",
+      "kind": "base",
+      "manifest": {
+        "tankId": 10000077,
+        "externalId": 593,
+        "kind": "base",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            351100,
+            351101,
+            351121,
+            351201,
+            351301,
+            351401,
+            351411,
+            351601
+          ],
+          "buff": [
+            351101,
+            351111,
+            351112,
+            351113,
+            351131,
+            351202,
+            351204,
+            351205,
+            351206,
+            351303,
+            351401,
+            351402
+          ],
+          "effect": [
+            351100,
+            351111,
+            351112,
+            351113,
+            351121,
+            351131,
+            351201,
+            351202,
+            351203,
+            351204,
+            351205,
+            351206,
+            351301,
+            351302,
+            351303,
+            351401,
+            351402,
+            351411
+          ],
+          "prop": [],
+          "scene": [],
+          "npc": [],
+          "arms": [],
+          "mapNpc": [],
+          "appearance": [
+            593
+          ],
+          "exhibit": [
+            57001,
+            57021,
+            57022,
+            57031,
+            57041,
+            57051
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/suolong_small.png",
+          "zh_CN/icon/buff/buff_suolong01.jpg",
+          "zh_CN/icon/buff/buff_suolong03.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "zh_CN/sound/bullet/suolong_e.mp3",
+          "zh_CN/sound/bullet/suolong_k.mp3",
+          "zh_CN/sound/bullet/suolong_p_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_02.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/swf/buff/buff_speed.swf",
+          "zh_CN/swf/buff/buff_suolong01.swf",
+          "zh_CN/swf/buff/buff_suolong02.swf",
+          "zh_CN/swf/buff/buff_suolong03.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/skills/normal_bullet_blow.swf",
+          "zh_CN/swf/skills/skill_suolong01.swf",
+          "zh_CN/swf/skills/skill_suolong02.swf",
+          "zh_CN/swf/skills/skill_suolong03.swf",
+          "zh_CN/swf/skills/skill_suolong04.swf",
+          "zh_CN/swf/skills/skill_suolong05.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/tank/body/suolong03_body.png",
+          "zh_CN/tank/bullet/bullet_suolong01.png",
+          "zh_CN/tank/bullet/bullet_suolong02.png",
+          "zh_CN/tank/bullet/bullet_suolong03.png",
+          "zh_CN/tank/cannon/suolong03_cannon.png"
+        ],
+        "missing": [
+          {
+            "kind": "skill",
+            "id": 351601,
+            "reason": "template_row_missing",
+            "tableReferences": []
+          }
+        ],
+        "presentationRemap": {},
+        "source": {
+          "tankModule": "zoro_actions",
+          "externalOrdinal": 1247,
+          "skinOrdinal": null,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 0,
+        "assetUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/suolong_small.png",
+            "url": "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sha256": "39b0c982c249db1655aa7dd40affdd1f899f1a8b3be2eb40d338747749b03973",
+            "bytes": 1412,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong01.jpg",
+            "url": "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sha256": "d432c53e13a7d4cc89b58177ad853497ba3fda1365e8ea760e440da78d68f490",
+            "bytes": 1761,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong03.jpg",
+            "url": "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sha256": "e212a0971d492a6c1e48c3da85b67da39751bc269da8fa0c9c5366137d787dd2",
+            "bytes": 10263,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sha256": "d6f0f22944309e56f6c9ea7331ea07f4a926baa476049044e83712f13e6704f8",
+            "bytes": 13110,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_e.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sha256": "41a774f4dd7b9ec0d61ca56d9828fada5604dab4b198d659b6c248cc504b28bf",
+            "bytes": 16453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_k.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sha256": "05c18ac8e9e34eb2adc38aea252e7a619f909c5c272e6c7a9a8981a47bec7847",
+            "bytes": 26499,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_p_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sha256": "c5d326e6f7d8b3200a8477be6c9f6ea2eec9564d44741945bcd7d2e54416f67b",
+            "bytes": 11856,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sha256": "6d43152ecff5b61ef44ad6dcae0c7374ce1e63d556cc97d018d56e1ebf23fe84",
+            "bytes": 30664,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sha256": "ea736726c4cf93781162cb5cffe234c221733621fba2c2efecdd3fa0165aa5cb",
+            "bytes": 8109,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_speed.swf",
+            "url": "/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sha256": "a504687bc6778b3118d3d482e8999d58bbb0b46237e14e5e166c9441535342f5",
+            "bytes": 10187,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong01.swf",
+            "url": "/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sha256": "e533c2cf38338ad566231265596f7c977e93128f55d431ca73f2a8a2874b7485",
+            "bytes": 82384,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong02.swf",
+            "url": "/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sha256": "eead34a5c82218b7416f01357ccf2709331ca596e9a764e8f21a1bcecb77535a",
+            "bytes": 40088,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong03.swf",
+            "url": "/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow.swf",
+            "url": "/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+            "bytes": 31283,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong01.swf",
+            "url": "/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sha256": "9a9c300bf8b0b0442093935c2f4f3c73333f3e202d8eba6a8a695039fb8a658e",
+            "bytes": 19827,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong02.swf",
+            "url": "/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sha256": "150a47279da177ea25d9d96c63eb3fc6433427d730f71d07da210a05386ca08e",
+            "bytes": 114832,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong03.swf",
+            "url": "/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sha256": "46130edbee3aed984ab83ace7d0ad4d21cfa5b509e059d15bd185fb5b0125c2d",
+            "bytes": 107411,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong04.swf",
+            "url": "/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sha256": "51ae92ecc6ebad6ea09d837a691e7f2f59a180ab1475969399828886368883e9",
+            "bytes": 41920,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong05.swf",
+            "url": "/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/suolong03_body.png",
+            "url": "/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+            "sha256": "bb55e8cb8d47f7c47d68ee119dcfc65cd62225a7f644a3f827ed8468ce464230",
+            "bytes": 62337,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong01.png",
+            "url": "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sha256": "c26b2fa3dc58e92cbcabafe54e0a36e6806d13f81a0dd7fb2caa27f093ab950e",
+            "bytes": 3916,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong02.png",
+            "url": "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sha256": "4e2679fe957869a6bfdae43e06cfc07952488e432d6dc2a809434c2637295b3e",
+            "bytes": 74027,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong03.png",
+            "url": "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sha256": "fada55de4658cf00b78455fe5f61d7c8c20af2604246349ec8d3c1c2a6fbebbe",
+            "bytes": 16084,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/suolong03_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png",
+            "sha256": "107bf701168207525e91d449baef5d7d00d11a5dd4b3f47626e518e7c2543644",
+            "bytes": 961,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 29
+        },
+        "decodedImageBytes": 27345908,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    },
+    {
+      "externalId": "10642",
+      "kind": "skin",
+      "manifest": {
+        "tankId": 10000077,
+        "externalId": 10642,
+        "kind": "skin",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            351100,
+            351101,
+            351121,
+            351201,
+            351301,
+            351401,
+            351411,
+            351601,
+            468100,
+            468101,
+            468121,
+            468201,
+            468301,
+            468401,
+            468411,
+            468601
+          ],
+          "buff": [
+            351101,
+            351111,
+            351112,
+            351113,
+            351131,
+            351202,
+            351204,
+            351205,
+            351206,
+            351303,
+            351401,
+            351402,
+            468101,
+            468111,
+            468112,
+            468113,
+            468131,
+            468202,
+            468204,
+            468205,
+            468206,
+            468303,
+            468401,
+            468402
+          ],
+          "effect": [
+            351100,
+            351111,
+            351112,
+            351113,
+            351121,
+            351131,
+            351201,
+            351202,
+            351203,
+            351204,
+            351205,
+            351206,
+            351301,
+            351302,
+            351303,
+            351401,
+            351402,
+            351411,
+            468100,
+            468111,
+            468112,
+            468113,
+            468121,
+            468131,
+            468201,
+            468202,
+            468203,
+            468204,
+            468205,
+            468206,
+            468301,
+            468302,
+            468303,
+            468401,
+            468402,
+            468411
+          ],
+          "prop": [],
+          "scene": [],
+          "npc": [],
+          "arms": [],
+          "mapNpc": [],
+          "appearance": [
+            10642
+          ],
+          "exhibit": [
+            57001,
+            57021,
+            57022,
+            57031,
+            57041,
+            57051,
+            57201,
+            57221,
+            57222,
+            57231,
+            57241,
+            57251
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/suolong_small.png",
+          "zh_CN/icon/buff/buff_suolong01.jpg",
+          "zh_CN/icon/buff/buff_suolong01_pf02.jpg",
+          "zh_CN/icon/buff/buff_suolong03.jpg",
+          "zh_CN/icon/buff/buff_suolong03_pf02.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "zh_CN/sound/bullet/suolong_e.mp3",
+          "zh_CN/sound/bullet/suolong_k.mp3",
+          "zh_CN/sound/bullet/suolong_p_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_02.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/swf/buff/buff_speed.swf",
+          "zh_CN/swf/buff/buff_suolong01.swf",
+          "zh_CN/swf/buff/buff_suolong01_pf02.swf",
+          "zh_CN/swf/buff/buff_suolong02.swf",
+          "zh_CN/swf/buff/buff_suolong02_pf02.swf",
+          "zh_CN/swf/buff/buff_suolong03.swf",
+          "zh_CN/swf/buff/buff_suolong03_pf02.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/skills/normal_bullet_blow.swf",
+          "zh_CN/swf/skills/skill_suolong01.swf",
+          "zh_CN/swf/skills/skill_suolong01_pf02.swf",
+          "zh_CN/swf/skills/skill_suolong02.swf",
+          "zh_CN/swf/skills/skill_suolong02_pf02.swf",
+          "zh_CN/swf/skills/skill_suolong03.swf",
+          "zh_CN/swf/skills/skill_suolong03_pf02.swf",
+          "zh_CN/swf/skills/skill_suolong04.swf",
+          "zh_CN/swf/skills/skill_suolong04_pf02.swf",
+          "zh_CN/swf/skills/skill_suolong05.swf",
+          "zh_CN/swf/skills/skill_suolong05_pf02.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/tank/body/suolong_pf02_body.png",
+          "zh_CN/tank/bullet/bullet_suolong01.png",
+          "zh_CN/tank/bullet/bullet_suolong01_pf02.png",
+          "zh_CN/tank/bullet/bullet_suolong02.png",
+          "zh_CN/tank/bullet/bullet_suolong02_pf02.png",
+          "zh_CN/tank/bullet/bullet_suolong03.png",
+          "zh_CN/tank/bullet/bullet_suolong03_pf02.png",
+          "zh_CN/tank/cannon/suolong_pf02_cannon.png"
+        ],
+        "missing": [
+          {
+            "kind": "skill",
+            "id": 351601,
+            "reason": "template_row_missing",
+            "tableReferences": []
+          },
+          {
+            "kind": "skill",
+            "id": 468601,
+            "reason": "template_row_missing",
+            "tableReferences": []
+          }
+        ],
+        "presentationRemap": {
+          "tank": 10000077,
+          "skill": {
+            "351100": 468100,
+            "351101": 468101,
+            "351121": 468121,
+            "351201": 468201,
+            "351301": 468301,
+            "351401": 468401,
+            "351411": 468411
+          },
+          "buff": {
+            "351101": 468101,
+            "351111": 468111,
+            "351112": 468112,
+            "351113": 468113,
+            "351202": 468202,
+            "351204": 468204,
+            "351205": 468205,
+            "351206": 468206,
+            "351303": 468303,
+            "351401": 468401,
+            "351402": 468402
+          },
+          "scene": {}
+        },
+        "source": {
+          "tankModule": "zoro_actions",
+          "externalOrdinal": 948,
+          "skinOrdinal": 64,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 0,
+        "assetUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/html5/assets_m6/21352411a9f379a6d107_root_0.png",
+          "/html5/assets_m6/3d9938510c6d239b9c1c_root_0.png",
+          "/html5/assets_m6/4187dca41cbd1bbe5a44_root_0.png",
+          "/html5/assets_m6/5e475252cd9714d30672_root_0.png",
+          "/html5/assets_m6/78dd350e696d5b285e6c_root_0.png",
+          "/html5/assets_m6/7d009ac876cc6d2b8506_root_0.png",
+          "/html5/assets_m6/c97e924e657885683998_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+          "/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+          "/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/suolong_small.png",
+            "url": "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sha256": "39b0c982c249db1655aa7dd40affdd1f899f1a8b3be2eb40d338747749b03973",
+            "bytes": 1412,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong01.jpg",
+            "url": "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sha256": "d432c53e13a7d4cc89b58177ad853497ba3fda1365e8ea760e440da78d68f490",
+            "bytes": 1761,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong01_pf02.jpg",
+            "url": "/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+            "sha256": "1f3e693308a0c17422806336f7b108e512f86b40df88c755591338af6ac20a82",
+            "bytes": 1762,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong03.jpg",
+            "url": "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sha256": "e212a0971d492a6c1e48c3da85b67da39751bc269da8fa0c9c5366137d787dd2",
+            "bytes": 10263,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong03_pf02.jpg",
+            "url": "/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+            "sha256": "3335415e9ea96eb64b3e15ae888494d58f4fd289a23cf82902c94c9d1e1e4497",
+            "bytes": 10205,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sha256": "d6f0f22944309e56f6c9ea7331ea07f4a926baa476049044e83712f13e6704f8",
+            "bytes": 13110,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_e.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sha256": "41a774f4dd7b9ec0d61ca56d9828fada5604dab4b198d659b6c248cc504b28bf",
+            "bytes": 16453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_k.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sha256": "05c18ac8e9e34eb2adc38aea252e7a619f909c5c272e6c7a9a8981a47bec7847",
+            "bytes": 26499,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_p_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sha256": "c5d326e6f7d8b3200a8477be6c9f6ea2eec9564d44741945bcd7d2e54416f67b",
+            "bytes": 11856,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sha256": "6d43152ecff5b61ef44ad6dcae0c7374ce1e63d556cc97d018d56e1ebf23fe84",
+            "bytes": 30664,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sha256": "ea736726c4cf93781162cb5cffe234c221733621fba2c2efecdd3fa0165aa5cb",
+            "bytes": 8109,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_speed.swf",
+            "url": "/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sha256": "a504687bc6778b3118d3d482e8999d58bbb0b46237e14e5e166c9441535342f5",
+            "bytes": 10187,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong01.swf",
+            "url": "/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sha256": "e533c2cf38338ad566231265596f7c977e93128f55d431ca73f2a8a2874b7485",
+            "bytes": 82384,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong01_pf02.swf",
+            "url": "/rez/zh_CN/swf/buff/86f68d9655fcdcb135b3aeb7e80eb45c.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/86f68d9655fcdcb135b3aeb7e80eb45c.swf",
+            "sha256": "3d9938510c6d239b9c1cdf4204367ab1396bc0b3a525408f9da1aef61d681ef2",
+            "bytes": 125323,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong02.swf",
+            "url": "/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sha256": "eead34a5c82218b7416f01357ccf2709331ca596e9a764e8f21a1bcecb77535a",
+            "bytes": 40088,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong02_pf02.swf",
+            "url": "/rez/zh_CN/swf/buff/89db03b74439866e0472654b2e7b1851.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/89db03b74439866e0472654b2e7b1851.swf",
+            "sha256": "7d009ac876cc6d2b850602e345812b02846c57da9eb51d3b275ade6db903e8d9",
+            "bytes": 42461,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong03.swf",
+            "url": "/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong03_pf02.swf",
+            "url": "/rez/zh_CN/swf/buff/bd132c62e62078594f7bd2742e3339e9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/bd132c62e62078594f7bd2742e3339e9.swf",
+            "sha256": "5e475252cd9714d30672efc5011536153f6e4f43807994596c4432f4a90eb807",
+            "bytes": 50152,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow.swf",
+            "url": "/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+            "bytes": 31283,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong01.swf",
+            "url": "/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sha256": "9a9c300bf8b0b0442093935c2f4f3c73333f3e202d8eba6a8a695039fb8a658e",
+            "bytes": 19827,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong01_pf02.swf",
+            "url": "/rez/zh_CN/swf/skills/57a395c82d60e11b7704f29b8eaf9ead.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/57a395c82d60e11b7704f29b8eaf9ead.swf",
+            "sha256": "21352411a9f379a6d107b529d465ddacc4fe8b2eda7e9d6b7d96f13acfddb6f6",
+            "bytes": 50385,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong02.swf",
+            "url": "/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sha256": "150a47279da177ea25d9d96c63eb3fc6433427d730f71d07da210a05386ca08e",
+            "bytes": 114832,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong02_pf02.swf",
+            "url": "/rez/zh_CN/swf/skills/2a0d62c7c825b7791e8c431693278aa9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/2a0d62c7c825b7791e8c431693278aa9.swf",
+            "sha256": "c97e924e6578856839980a1e45cb7b7fb781e815fd139188adf6ea7afacb7328",
+            "bytes": 128774,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong03.swf",
+            "url": "/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sha256": "46130edbee3aed984ab83ace7d0ad4d21cfa5b509e059d15bd185fb5b0125c2d",
+            "bytes": 107411,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong03_pf02.swf",
+            "url": "/rez/zh_CN/swf/skills/d5f1461c331342dfee4e6569e21e4205.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/d5f1461c331342dfee4e6569e21e4205.swf",
+            "sha256": "4187dca41cbd1bbe5a44777fe6f3c6749a4fdcf6d59c3a39f69ba2fd1e28cc0e",
+            "bytes": 157008,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong04.swf",
+            "url": "/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sha256": "51ae92ecc6ebad6ea09d837a691e7f2f59a180ab1475969399828886368883e9",
+            "bytes": 41920,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong04_pf02.swf",
+            "url": "/rez/zh_CN/swf/skills/c40e7a0696d02bbb0e529b1c48b81ea3.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c40e7a0696d02bbb0e529b1c48b81ea3.swf",
+            "sha256": "78dd350e696d5b285e6c4458fec892a99c82c232dbbaf02802f57b394bb80700",
+            "bytes": 41548,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong05.swf",
+            "url": "/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong05_pf02.swf",
+            "url": "/rez/zh_CN/swf/skills/bd132c62e62078594f7bd2742e3339e9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/bd132c62e62078594f7bd2742e3339e9.swf",
+            "sha256": "5e475252cd9714d30672efc5011536153f6e4f43807994596c4432f4a90eb807",
+            "bytes": 50152,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/suolong_pf02_body.png",
+            "url": "/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+            "sha256": "0362af021c91237344ba8ae5146109da41eb719c5b6c4aa60e443680835e3032",
+            "bytes": 316294,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong01.png",
+            "url": "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sha256": "c26b2fa3dc58e92cbcabafe54e0a36e6806d13f81a0dd7fb2caa27f093ab950e",
+            "bytes": 3916,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong01_pf02.png",
+            "url": "/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+            "sha256": "90106afccd3c6cb744d5861cc7702260a1616a591475778edace820d678540b2",
+            "bytes": 17883,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong02.png",
+            "url": "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sha256": "4e2679fe957869a6bfdae43e06cfc07952488e432d6dc2a809434c2637295b3e",
+            "bytes": 74027,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong02_pf02.png",
+            "url": "/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+            "sha256": "9afc7b80624bff6a614b38749a799d59fc0172c4023077b0e660a2c883c5587f",
+            "bytes": 81774,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong03.png",
+            "url": "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sha256": "fada55de4658cf00b78455fe5f61d7c8c20af2604246349ec8d3c1c2a6fbebbe",
+            "bytes": 16084,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong03_pf02.png",
+            "url": "/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+            "sha256": "dd487de4af248f09d0839a0648b4faef6b546d094de0cc363d9b2136c8d11483",
+            "bytes": 27668,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/suolong_pf02_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png",
+            "sha256": "84588230ec3d388835c27e7a380ca3ac85d7926e35bf414157cb44bbc1a2b10d",
+            "bytes": 4585,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 42
+        },
+        "decodedImageBytes": 56108220,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/html5/assets_m6/21352411a9f379a6d107_root_0.png",
+          "/html5/assets_m6/3d9938510c6d239b9c1c_root_0.png",
+          "/html5/assets_m6/4187dca41cbd1bbe5a44_root_0.png",
+          "/html5/assets_m6/5e475252cd9714d30672_root_0.png",
+          "/html5/assets_m6/78dd350e696d5b285e6c_root_0.png",
+          "/html5/assets_m6/7d009ac876cc6d2b8506_root_0.png",
+          "/html5/assets_m6/c97e924e657885683998_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+          "/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+          "/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    },
+    {
+      "externalId": "10641",
+      "kind": "skin",
+      "manifest": {
+        "tankId": 10000077,
+        "externalId": 10641,
+        "kind": "skin",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            351100,
+            351101,
+            351121,
+            351201,
+            351301,
+            351401,
+            351411,
+            351601,
+            467100,
+            467101,
+            467121,
+            467201,
+            467301,
+            467401,
+            467411,
+            467601
+          ],
+          "buff": [
+            351101,
+            351111,
+            351112,
+            351113,
+            351131,
+            351202,
+            351204,
+            351205,
+            351206,
+            351303,
+            351401,
+            351402,
+            467101,
+            467111,
+            467112,
+            467113,
+            467131,
+            467202,
+            467204,
+            467205,
+            467206,
+            467303,
+            467401,
+            467402
+          ],
+          "effect": [
+            351100,
+            351111,
+            351112,
+            351113,
+            351121,
+            351131,
+            351201,
+            351202,
+            351203,
+            351204,
+            351205,
+            351206,
+            351301,
+            351302,
+            351303,
+            351401,
+            351402,
+            351411,
+            467100,
+            467111,
+            467112,
+            467113,
+            467121,
+            467131,
+            467201,
+            467202,
+            467203,
+            467204,
+            467205,
+            467206,
+            467301,
+            467302,
+            467303,
+            467401,
+            467402,
+            467411
+          ],
+          "prop": [],
+          "scene": [],
+          "npc": [],
+          "arms": [],
+          "mapNpc": [],
+          "appearance": [
+            10641
+          ],
+          "exhibit": [
+            57001,
+            57021,
+            57022,
+            57031,
+            57041,
+            57051,
+            57101,
+            57121,
+            57122,
+            57131,
+            57141,
+            57151
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/suolong_small.png",
+          "zh_CN/icon/buff/buff_suolong01.jpg",
+          "zh_CN/icon/buff/buff_suolong01_pf01.jpg",
+          "zh_CN/icon/buff/buff_suolong03.jpg",
+          "zh_CN/icon/buff/buff_suolong03_pf01.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "zh_CN/sound/bullet/suolong_e.mp3",
+          "zh_CN/sound/bullet/suolong_k.mp3",
+          "zh_CN/sound/bullet/suolong_p_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_02.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/swf/buff/buff_speed.swf",
+          "zh_CN/swf/buff/buff_suolong01.swf",
+          "zh_CN/swf/buff/buff_suolong01_pf01.swf",
+          "zh_CN/swf/buff/buff_suolong02.swf",
+          "zh_CN/swf/buff/buff_suolong02_pf01.swf",
+          "zh_CN/swf/buff/buff_suolong03.swf",
+          "zh_CN/swf/buff/buff_suolong03_pf01.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/skills/normal_bullet_blow.swf",
+          "zh_CN/swf/skills/skill_suolong01.swf",
+          "zh_CN/swf/skills/skill_suolong01_pf01.swf",
+          "zh_CN/swf/skills/skill_suolong02.swf",
+          "zh_CN/swf/skills/skill_suolong02_pf01.swf",
+          "zh_CN/swf/skills/skill_suolong03.swf",
+          "zh_CN/swf/skills/skill_suolong03_pf01.swf",
+          "zh_CN/swf/skills/skill_suolong04.swf",
+          "zh_CN/swf/skills/skill_suolong04_pf01.swf",
+          "zh_CN/swf/skills/skill_suolong05.swf",
+          "zh_CN/swf/skills/skill_suolong05_pf01.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/tank/body/suolong_pf01_body.png",
+          "zh_CN/tank/bullet/bullet_suolong01.png",
+          "zh_CN/tank/bullet/bullet_suolong01_pf01.png",
+          "zh_CN/tank/bullet/bullet_suolong02.png",
+          "zh_CN/tank/bullet/bullet_suolong02_pf01.png",
+          "zh_CN/tank/bullet/bullet_suolong03.png",
+          "zh_CN/tank/bullet/bullet_suolong03_pf01.png",
+          "zh_CN/tank/cannon/suolong_pf01_cannon.png"
+        ],
+        "missing": [
+          {
+            "kind": "skill",
+            "id": 351601,
+            "reason": "template_row_missing",
+            "tableReferences": []
+          },
+          {
+            "kind": "skill",
+            "id": 467601,
+            "reason": "template_row_missing",
+            "tableReferences": []
+          }
+        ],
+        "presentationRemap": {
+          "tank": 10000077,
+          "skill": {
+            "351100": 467100,
+            "351101": 467101,
+            "351121": 467121,
+            "351201": 467201,
+            "351301": 467301,
+            "351401": 467401,
+            "351411": 467411
+          },
+          "buff": {
+            "351101": 467101,
+            "351111": 467111,
+            "351112": 467112,
+            "351113": 467113,
+            "351202": 467202,
+            "351204": 467204,
+            "351205": 467205,
+            "351206": 467206,
+            "351303": 467303,
+            "351401": 467401,
+            "351402": 467402
+          },
+          "scene": {}
+        },
+        "source": {
+          "tankModule": "zoro_actions",
+          "externalOrdinal": 947,
+          "skinOrdinal": 63,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 0,
+        "assetUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/html5/assets_m6/194bb14e8235c481abfe_root_0.png",
+          "/html5/assets_m6/3356d371ce5277afe6d9_root_0.png",
+          "/html5/assets_m6/6050a3661d2310753f67_root_0.png",
+          "/html5/assets_m6/725e32e02e74be9e8284_root_0.png",
+          "/html5/assets_m6/c92c2eac6b54923556de_root_0.png",
+          "/html5/assets_m6/d03909a7b54350d8a999_root_0.png",
+          "/html5/assets_m6/eba261aac8f49737cc1b_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+          "/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+          "/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+          "/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/suolong_small.png",
+            "url": "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sha256": "39b0c982c249db1655aa7dd40affdd1f899f1a8b3be2eb40d338747749b03973",
+            "bytes": 1412,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong01.jpg",
+            "url": "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sha256": "d432c53e13a7d4cc89b58177ad853497ba3fda1365e8ea760e440da78d68f490",
+            "bytes": 1761,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong01_pf01.jpg",
+            "url": "/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+            "sha256": "742f662fd3f5802eab2e461ef616efd74ee3142fcbe4f445419dc8661727ae71",
+            "bytes": 1766,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong03.jpg",
+            "url": "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sha256": "e212a0971d492a6c1e48c3da85b67da39751bc269da8fa0c9c5366137d787dd2",
+            "bytes": 10263,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong03_pf01.jpg",
+            "url": "/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+            "sha256": "8d882ef1547ba24a4ad82a1048d64748077a2c05f3ecc62d1e6b2b2f83edd828",
+            "bytes": 16657,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sha256": "d6f0f22944309e56f6c9ea7331ea07f4a926baa476049044e83712f13e6704f8",
+            "bytes": 13110,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_e.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sha256": "41a774f4dd7b9ec0d61ca56d9828fada5604dab4b198d659b6c248cc504b28bf",
+            "bytes": 16453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_k.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sha256": "05c18ac8e9e34eb2adc38aea252e7a619f909c5c272e6c7a9a8981a47bec7847",
+            "bytes": 26499,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_p_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sha256": "c5d326e6f7d8b3200a8477be6c9f6ea2eec9564d44741945bcd7d2e54416f67b",
+            "bytes": 11856,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sha256": "6d43152ecff5b61ef44ad6dcae0c7374ce1e63d556cc97d018d56e1ebf23fe84",
+            "bytes": 30664,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sha256": "ea736726c4cf93781162cb5cffe234c221733621fba2c2efecdd3fa0165aa5cb",
+            "bytes": 8109,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_speed.swf",
+            "url": "/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sha256": "a504687bc6778b3118d3d482e8999d58bbb0b46237e14e5e166c9441535342f5",
+            "bytes": 10187,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong01.swf",
+            "url": "/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sha256": "e533c2cf38338ad566231265596f7c977e93128f55d431ca73f2a8a2874b7485",
+            "bytes": 82384,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong01_pf01.swf",
+            "url": "/rez/zh_CN/swf/buff/987620755e2407d54de0e47a70918c65.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/987620755e2407d54de0e47a70918c65.swf",
+            "sha256": "3356d371ce5277afe6d99501685cc624bbf9f48ccd74e725f63dc989f182f61d",
+            "bytes": 70761,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong02.swf",
+            "url": "/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sha256": "eead34a5c82218b7416f01357ccf2709331ca596e9a764e8f21a1bcecb77535a",
+            "bytes": 40088,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong02_pf01.swf",
+            "url": "/rez/zh_CN/swf/buff/c0600308418fc055354e49d2c3d7bba4.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/c0600308418fc055354e49d2c3d7bba4.swf",
+            "sha256": "d03909a7b54350d8a999d8ab25721bcd32cf17f3c0a7c9b26bc129a60d2ba076",
+            "bytes": 45298,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong03.swf",
+            "url": "/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong03_pf01.swf",
+            "url": "/rez/zh_CN/swf/buff/1ca4913e647b878612d95d5cb375d8a1.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/1ca4913e647b878612d95d5cb375d8a1.swf",
+            "sha256": "6050a3661d2310753f67311ae84af71253fce5d832eda4e792419c039fbfac19",
+            "bytes": 25329,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow.swf",
+            "url": "/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+            "bytes": 31283,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong01.swf",
+            "url": "/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sha256": "9a9c300bf8b0b0442093935c2f4f3c73333f3e202d8eba6a8a695039fb8a658e",
+            "bytes": 19827,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong01_pf01.swf",
+            "url": "/rez/zh_CN/swf/skills/0559e5cca938103b81c3caaa99a17c85.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/0559e5cca938103b81c3caaa99a17c85.swf",
+            "sha256": "eba261aac8f49737cc1b33c5693661732b12998a92d3aee5d7c481978b2b45fd",
+            "bytes": 19606,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong02.swf",
+            "url": "/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sha256": "150a47279da177ea25d9d96c63eb3fc6433427d730f71d07da210a05386ca08e",
+            "bytes": 114832,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong02_pf01.swf",
+            "url": "/rez/zh_CN/swf/skills/f31848c28d935b76996b3fe6d1e86ac9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/f31848c28d935b76996b3fe6d1e86ac9.swf",
+            "sha256": "194bb14e8235c481abfee8efce2de268f622d9ea4bc8eaaf7f7d105c647f8ec2",
+            "bytes": 118185,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong03.swf",
+            "url": "/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sha256": "46130edbee3aed984ab83ace7d0ad4d21cfa5b509e059d15bd185fb5b0125c2d",
+            "bytes": 107411,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong03_pf01.swf",
+            "url": "/rez/zh_CN/swf/skills/71e0bfc1bc6d0b5eeb5520235acf8e7d.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/71e0bfc1bc6d0b5eeb5520235acf8e7d.swf",
+            "sha256": "c92c2eac6b54923556de6de387686fc2b9d2e6bc469496838fbf140b785f317d",
+            "bytes": 107613,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong04.swf",
+            "url": "/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sha256": "51ae92ecc6ebad6ea09d837a691e7f2f59a180ab1475969399828886368883e9",
+            "bytes": 41920,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong04_pf01.swf",
+            "url": "/rez/zh_CN/swf/skills/846b18a7d9ccdda2e7bab6d819a68a47.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/846b18a7d9ccdda2e7bab6d819a68a47.swf",
+            "sha256": "725e32e02e74be9e8284992b42e133b04cf880c74a6fa0efd3c824a61830db4a",
+            "bytes": 25847,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong05.swf",
+            "url": "/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong05_pf01.swf",
+            "url": "/rez/zh_CN/swf/skills/1ca4913e647b878612d95d5cb375d8a1.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/1ca4913e647b878612d95d5cb375d8a1.swf",
+            "sha256": "6050a3661d2310753f67311ae84af71253fce5d832eda4e792419c039fbfac19",
+            "bytes": 25329,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/suolong_pf01_body.png",
+            "url": "/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+            "sha256": "d650286faa9e1724b1b26ab913002a4291719543818eb3ee41696126113558a6",
+            "bytes": 227150,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong01.png",
+            "url": "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sha256": "c26b2fa3dc58e92cbcabafe54e0a36e6806d13f81a0dd7fb2caa27f093ab950e",
+            "bytes": 3916,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong01_pf01.png",
+            "url": "/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+            "sha256": "40ce3d50abde797df31069b6d2b842c3b10985af782ae62c70b42848277c103b",
+            "bytes": 12701,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong02.png",
+            "url": "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sha256": "4e2679fe957869a6bfdae43e06cfc07952488e432d6dc2a809434c2637295b3e",
+            "bytes": 74027,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong02_pf01.png",
+            "url": "/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+            "sha256": "c80c2a2f5ff365d85a9a374f45157b20890b7adfccc3948c5c5daccd77763e4b",
+            "bytes": 71971,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong03.png",
+            "url": "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sha256": "fada55de4658cf00b78455fe5f61d7c8c20af2604246349ec8d3c1c2a6fbebbe",
+            "bytes": 16084,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong03_pf01.png",
+            "url": "/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+            "sha256": "e0e5c3899a10d7e02860c319d2d9951205f53c78867d220b19014efeb319027c",
+            "bytes": 17168,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/suolong_pf01_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png",
+            "sha256": "47a7bd21944b0ba2be43a9118e8e043672a3b528a842b604bb034f5d6afa53ee",
+            "bytes": 13014,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 42
+        },
+        "decodedImageBytes": 54937092,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/html5/assets_m6/194bb14e8235c481abfe_root_0.png",
+          "/html5/assets_m6/3356d371ce5277afe6d9_root_0.png",
+          "/html5/assets_m6/6050a3661d2310753f67_root_0.png",
+          "/html5/assets_m6/725e32e02e74be9e8284_root_0.png",
+          "/html5/assets_m6/c92c2eac6b54923556de_root_0.png",
+          "/html5/assets_m6/d03909a7b54350d8a999_root_0.png",
+          "/html5/assets_m6/eba261aac8f49737cc1b_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+          "/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+          "/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+          "/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    },
+    {
+      "externalId": "595",
+      "kind": "skin",
+      "manifest": {
+        "tankId": 10000077,
+        "externalId": 595,
+        "kind": "skin",
+        "nativeSupport": "ready",
+        "typedIds": {
+          "skill": [
+            351100,
+            351101,
+            351121,
+            351201,
+            351301,
+            351401,
+            351411,
+            351601
+          ],
+          "buff": [
+            351101,
+            351111,
+            351112,
+            351113,
+            351131,
+            351202,
+            351204,
+            351205,
+            351206,
+            351303,
+            351401,
+            351402
+          ],
+          "effect": [
+            351100,
+            351111,
+            351112,
+            351113,
+            351121,
+            351131,
+            351201,
+            351202,
+            351203,
+            351204,
+            351205,
+            351206,
+            351301,
+            351302,
+            351303,
+            351401,
+            351402,
+            351411
+          ],
+          "prop": [],
+          "scene": [],
+          "npc": [],
+          "arms": [],
+          "mapNpc": [],
+          "appearance": [
+            595
+          ],
+          "exhibit": [
+            57001,
+            57021,
+            57022,
+            57031,
+            57041,
+            57051
+          ]
+        },
+        "logicalResources": [
+          "zh_CN/avatar/micro/suolong_small.png",
+          "zh_CN/icon/buff/buff_suolong01.jpg",
+          "zh_CN/icon/buff/buff_suolong03.jpg",
+          "zh_CN/icon/buff/offline_empty_buff.png",
+          "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "zh_CN/sound/bullet/suolong_e.mp3",
+          "zh_CN/sound/bullet/suolong_k.mp3",
+          "zh_CN/sound/bullet/suolong_p_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_01.mp3",
+          "zh_CN/sound/bullet/suolong_r_02.mp3",
+          "zh_CN/sound/death/deadtank2.mp3",
+          "zh_CN/swf/buff/buff_speed.swf",
+          "zh_CN/swf/buff/buff_suolong01.swf",
+          "zh_CN/swf/buff/buff_suolong02.swf",
+          "zh_CN/swf/buff/buff_suolong03.swf",
+          "zh_CN/swf/buff/slow01.swf",
+          "zh_CN/swf/skills/normal_bullet_blow.swf",
+          "zh_CN/swf/skills/skill_suolong01.swf",
+          "zh_CN/swf/skills/skill_suolong02.swf",
+          "zh_CN/swf/skills/skill_suolong03.swf",
+          "zh_CN/swf/skills/skill_suolong04.swf",
+          "zh_CN/swf/skills/skill_suolong05.swf",
+          "zh_CN/swf/tank/blow/tank_blow.swf",
+          "zh_CN/swf/tank/death/gaoda05_death.swf",
+          "zh_CN/tank/body/suolong05_body.png",
+          "zh_CN/tank/bullet/bullet_suolong01.png",
+          "zh_CN/tank/bullet/bullet_suolong02.png",
+          "zh_CN/tank/bullet/bullet_suolong03.png",
+          "zh_CN/tank/cannon/suolong05_cannon.png"
+        ],
+        "missing": [
+          {
+            "kind": "skill",
+            "id": 351601,
+            "reason": "template_row_missing",
+            "tableReferences": []
+          }
+        ],
+        "presentationRemap": {},
+        "source": {
+          "tankModule": "zoro_actions",
+          "externalOrdinal": 1249,
+          "skinOrdinal": 138,
+          "lastOrdinalWins": true
+        },
+        "unresolvedExpressionCount": 0,
+        "assetUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3",
+          "/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png"
+        ],
+        "originalSources": [
+          {
+            "logical": "zh_CN/avatar/micro/suolong_small.png",
+            "url": "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sourcePath": "www/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+            "sha256": "39b0c982c249db1655aa7dd40affdd1f899f1a8b3be2eb40d338747749b03973",
+            "bytes": 1412,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong01.jpg",
+            "url": "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+            "sha256": "d432c53e13a7d4cc89b58177ad853497ba3fda1365e8ea760e440da78d68f490",
+            "bytes": 1761,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/buff_suolong03.jpg",
+            "url": "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sourcePath": "www/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+            "sha256": "e212a0971d492a6c1e48c3da85b67da39751bc269da8fa0c9c5366137d787dd2",
+            "bytes": 10263,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+            "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+            "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+            "bytes": 68,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+            "sha256": "d6f0f22944309e56f6c9ea7331ea07f4a926baa476049044e83712f13e6704f8",
+            "bytes": 13110,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_e.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_e.mp3",
+            "sha256": "41a774f4dd7b9ec0d61ca56d9828fada5604dab4b198d659b6c248cc504b28bf",
+            "bytes": 16453,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_k.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_k.mp3",
+            "sha256": "05c18ac8e9e34eb2adc38aea252e7a619f909c5c272e6c7a9a8981a47bec7847",
+            "bytes": 26499,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_p_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+            "sha256": "c5d326e6f7d8b3200a8477be6c9f6ea2eec9564d44741945bcd7d2e54416f67b",
+            "bytes": 11856,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_01.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+            "sha256": "6d43152ecff5b61ef44ad6dcae0c7374ce1e63d556cc97d018d56e1ebf23fe84",
+            "bytes": 30664,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/bullet/suolong_r_02.mp3",
+            "url": "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+            "sha256": "ea736726c4cf93781162cb5cffe234c221733621fba2c2efecdd3fa0165aa5cb",
+            "bytes": 8109,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/sound/death/deadtank2.mp3",
+            "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+            "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+            "bytes": 9373,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_speed.swf",
+            "url": "/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+            "sha256": "a504687bc6778b3118d3d482e8999d58bbb0b46237e14e5e166c9441535342f5",
+            "bytes": 10187,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong01.swf",
+            "url": "/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+            "sha256": "e533c2cf38338ad566231265596f7c977e93128f55d431ca73f2a8a2874b7485",
+            "bytes": 82384,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong02.swf",
+            "url": "/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+            "sha256": "eead34a5c82218b7416f01357ccf2709331ca596e9a764e8f21a1bcecb77535a",
+            "bytes": 40088,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/buff_suolong03.swf",
+            "url": "/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/buff/slow01.swf",
+            "url": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+            "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+            "bytes": 151952,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/normal_bullet_blow.swf",
+            "url": "/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+            "sha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+            "bytes": 31283,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong01.swf",
+            "url": "/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+            "sha256": "9a9c300bf8b0b0442093935c2f4f3c73333f3e202d8eba6a8a695039fb8a658e",
+            "bytes": 19827,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong02.swf",
+            "url": "/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+            "sha256": "150a47279da177ea25d9d96c63eb3fc6433427d730f71d07da210a05386ca08e",
+            "bytes": 114832,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong03.swf",
+            "url": "/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+            "sha256": "46130edbee3aed984ab83ace7d0ad4d21cfa5b509e059d15bd185fb5b0125c2d",
+            "bytes": 107411,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong04.swf",
+            "url": "/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+            "sha256": "51ae92ecc6ebad6ea09d837a691e7f2f59a180ab1475969399828886368883e9",
+            "bytes": 41920,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/skills/skill_suolong05.swf",
+            "url": "/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sourcePath": "www/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+            "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+            "bytes": 24648,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+            "url": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+            "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+            "bytes": 34933,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+            "url": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+            "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+            "bytes": 44457,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/body/suolong05_body.png",
+            "url": "/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+            "sourcePath": "www/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+            "sha256": "eef4d43d2387d63f84da6777ac51c0ce730b237c23361038d8e08edc5b2a8382",
+            "bytes": 201121,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong01.png",
+            "url": "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+            "sha256": "c26b2fa3dc58e92cbcabafe54e0a36e6806d13f81a0dd7fb2caa27f093ab950e",
+            "bytes": 3916,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong02.png",
+            "url": "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+            "sha256": "4e2679fe957869a6bfdae43e06cfc07952488e432d6dc2a809434c2637295b3e",
+            "bytes": 74027,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/bullet/bullet_suolong03.png",
+            "url": "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sourcePath": "www/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+            "sha256": "fada55de4658cf00b78455fe5f61d7c8c20af2604246349ec8d3c1c2a6fbebbe",
+            "bytes": 16084,
+            "status": "ready"
+          },
+          {
+            "logical": "zh_CN/tank/cannon/suolong05_cannon.png",
+            "url": "/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png",
+            "sourcePath": "www/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png",
+            "sha256": "4c49d536b60daf187bf97043d526b41831e34e7de0d7a471605076d69bd55605",
+            "bytes": 3206,
+            "status": "ready"
+          }
+        ],
+        "statusCounts": {
+          "ready": 29
+        },
+        "decodedImageBytes": 37425908,
+        "audioUrls": [
+          "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+          "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+          "/rez/zh_CN/sound/death/deadtank2.mp3"
+        ],
+        "imageUrls": [
+          "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+          "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+          "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+          "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+          "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+          "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+          "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+          "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+          "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+          "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+          "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+          "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+          "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+          "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+          "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+          "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+          "/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+          "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+          "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+          "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+          "/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png"
+        ],
+        "availableImageAccountingComplete": true
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "logical": "zh_CN/avatar/micro/suolong_small.png",
+      "sourcePath": "www/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+      "sourceUrl": "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/avatar/micro/suolong_small.png",
+      "sha256": "39b0c982c249db1655aa7dd40affdd1f899f1a8b3be2eb40d338747749b03973",
+      "bytes": 1412
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_suolong01.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_suolong01.jpg",
+      "sha256": "d432c53e13a7d4cc89b58177ad853497ba3fda1365e8ea760e440da78d68f490",
+      "bytes": 1761
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_suolong03.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_suolong03.jpg",
+      "sha256": "e212a0971d492a6c1e48c3da85b67da39751bc269da8fa0c9c5366137d787dd2",
+      "bytes": 10263
+    },
+    {
+      "logical": "zh_CN/icon/buff/offline_empty_buff.png",
+      "sourcePath": "www/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "sourceUrl": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/offline_empty_buff.png",
+      "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+      "bytes": 68
+    },
+    {
+      "logical": "zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+      "sha256": "d6f0f22944309e56f6c9ea7331ea07f4a926baa476049044e83712f13e6704f8",
+      "bytes": 13110
+    },
+    {
+      "logical": "zh_CN/sound/bullet/suolong_e.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_e.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/suolong_e.mp3",
+      "sha256": "41a774f4dd7b9ec0d61ca56d9828fada5604dab4b198d659b6c248cc504b28bf",
+      "bytes": 16453
+    },
+    {
+      "logical": "zh_CN/sound/bullet/suolong_k.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_k.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/suolong_k.mp3",
+      "sha256": "05c18ac8e9e34eb2adc38aea252e7a619f909c5c272e6c7a9a8981a47bec7847",
+      "bytes": 26499
+    },
+    {
+      "logical": "zh_CN/sound/bullet/suolong_p_01.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/suolong_p_01.mp3",
+      "sha256": "c5d326e6f7d8b3200a8477be6c9f6ea2eec9564d44741945bcd7d2e54416f67b",
+      "bytes": 11856
+    },
+    {
+      "logical": "zh_CN/sound/bullet/suolong_r_01.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/suolong_r_01.mp3",
+      "sha256": "6d43152ecff5b61ef44ad6dcae0c7374ce1e63d556cc97d018d56e1ebf23fe84",
+      "bytes": 30664
+    },
+    {
+      "logical": "zh_CN/sound/bullet/suolong_r_02.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/bullet/suolong_r_02.mp3",
+      "sha256": "ea736726c4cf93781162cb5cffe234c221733621fba2c2efecdd3fa0165aa5cb",
+      "bytes": 8109
+    },
+    {
+      "logical": "zh_CN/sound/death/deadtank2.mp3",
+      "sourcePath": "www/rez/zh_CN/sound/death/deadtank2.mp3",
+      "sourceUrl": "/rez/zh_CN/sound/death/deadtank2.mp3",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/sound/death/deadtank2.mp3",
+      "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+      "bytes": 9373
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_speed.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/e8be3803391dc9d71c68d66c127cd0ab.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_speed.swf",
+      "sha256": "a504687bc6778b3118d3d482e8999d58bbb0b46237e14e5e166c9441535342f5",
+      "bytes": 10187
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/53d9832732e870932c305c3b288e5d9e.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong01.swf",
+      "sha256": "e533c2cf38338ad566231265596f7c977e93128f55d431ca73f2a8a2874b7485",
+      "bytes": 82384
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/9f1851589bb06168fb76d5e7fe1017d9.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong02.swf",
+      "sha256": "eead34a5c82218b7416f01357ccf2709331ca596e9a764e8f21a1bcecb77535a",
+      "bytes": 40088
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong03.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/2ae4da94379f2c9468e2148d4be9378b.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong03.swf",
+      "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+      "bytes": 24648
+    },
+    {
+      "logical": "zh_CN/swf/buff/slow01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/51eb6850b033d3b1dd972b3476007b7b.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/slow01.swf",
+      "sha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+      "bytes": 151952
+    },
+    {
+      "logical": "zh_CN/swf/skills/normal_bullet_blow.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/c89d3685f0b2998aee93997cdd322a22.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/normal_bullet_blow.swf",
+      "sha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+      "bytes": 31283
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/c5894e0942a2de10dc160fb2dd614718.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong01.swf",
+      "sha256": "9a9c300bf8b0b0442093935c2f4f3c73333f3e202d8eba6a8a695039fb8a658e",
+      "bytes": 19827
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/cf644f7bbd6cffb7502daba52d24d9a8.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong02.swf",
+      "sha256": "150a47279da177ea25d9d96c63eb3fc6433427d730f71d07da210a05386ca08e",
+      "bytes": 114832
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong03.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/4b42d71c8fb7ee1900b1a8260578cd0a.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong03.swf",
+      "sha256": "46130edbee3aed984ab83ace7d0ad4d21cfa5b509e059d15bd185fb5b0125c2d",
+      "bytes": 107411
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong04.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/6e57916e15551e1e2b33f4d38b84f4ef.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong04.swf",
+      "sha256": "51ae92ecc6ebad6ea09d837a691e7f2f59a180ab1475969399828886368883e9",
+      "bytes": 41920
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong05.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/2ae4da94379f2c9468e2148d4be9378b.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong05.swf",
+      "sha256": "09e14dd2e777efa4c3fecf6bf03afeb8d33f1f393613d0e1a2caf68867540cf0",
+      "bytes": 24648
+    },
+    {
+      "logical": "zh_CN/swf/tank/blow/tank_blow.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/blow/f79f727ea5300a8c6e52427597a1850e.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/blow/tank_blow.swf",
+      "sha256": "d7888901e64e987267ae74b476e460b54162654c08e83de68619ae4e5d5d93fe",
+      "bytes": 34933
+    },
+    {
+      "logical": "zh_CN/swf/tank/death/gaoda05_death.swf",
+      "sourcePath": "www/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+      "sourceUrl": "/rez/zh_CN/swf/tank/death/9c8a6dca160afc14b5bfafe1c1fc11e0.swf",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/tank/death/gaoda05_death.swf",
+      "sha256": "9bc5631a46e8d03d38af93b52d314f5c349d8e147d73a21fdc8d0f46b3251948",
+      "bytes": 44457
+    },
+    {
+      "logical": "zh_CN/tank/body/suolong03_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+      "externalIds": [
+        "593"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/suolong03_body.png",
+      "sha256": "bb55e8cb8d47f7c47d68ee119dcfc65cd62225a7f644a3f827ed8468ce464230",
+      "bytes": 62337
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong01.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong01.png",
+      "sha256": "c26b2fa3dc58e92cbcabafe54e0a36e6806d13f81a0dd7fb2caa27f093ab950e",
+      "bytes": 3916
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong02.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong02.png",
+      "sha256": "4e2679fe957869a6bfdae43e06cfc07952488e432d6dc2a809434c2637295b3e",
+      "bytes": 74027
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong03.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+      "externalIds": [
+        "10641",
+        "10642",
+        "593",
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong03.png",
+      "sha256": "fada55de4658cf00b78455fe5f61d7c8c20af2604246349ec8d3c1c2a6fbebbe",
+      "bytes": 16084
+    },
+    {
+      "logical": "zh_CN/tank/cannon/suolong03_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png",
+      "externalIds": [
+        "593"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/suolong03_cannon.png",
+      "sha256": "107bf701168207525e91d449baef5d7d00d11a5dd4b3f47626e518e7c2543644",
+      "bytes": 961
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_suolong01_pf02.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_suolong01_pf02.jpg",
+      "sha256": "1f3e693308a0c17422806336f7b108e512f86b40df88c755591338af6ac20a82",
+      "bytes": 1762
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_suolong03_pf02.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_suolong03_pf02.jpg",
+      "sha256": "3335415e9ea96eb64b3e15ae888494d58f4fd289a23cf82902c94c9d1e1e4497",
+      "bytes": 10205
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong01_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/86f68d9655fcdcb135b3aeb7e80eb45c.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/86f68d9655fcdcb135b3aeb7e80eb45c.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong01_pf02.swf",
+      "sha256": "3d9938510c6d239b9c1cdf4204367ab1396bc0b3a525408f9da1aef61d681ef2",
+      "bytes": 125323
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong02_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/89db03b74439866e0472654b2e7b1851.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/89db03b74439866e0472654b2e7b1851.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong02_pf02.swf",
+      "sha256": "7d009ac876cc6d2b850602e345812b02846c57da9eb51d3b275ade6db903e8d9",
+      "bytes": 42461
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong03_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/bd132c62e62078594f7bd2742e3339e9.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/bd132c62e62078594f7bd2742e3339e9.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong03_pf02.swf",
+      "sha256": "5e475252cd9714d30672efc5011536153f6e4f43807994596c4432f4a90eb807",
+      "bytes": 50152
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong01_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/57a395c82d60e11b7704f29b8eaf9ead.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/57a395c82d60e11b7704f29b8eaf9ead.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong01_pf02.swf",
+      "sha256": "21352411a9f379a6d107b529d465ddacc4fe8b2eda7e9d6b7d96f13acfddb6f6",
+      "bytes": 50385
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong02_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/2a0d62c7c825b7791e8c431693278aa9.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/2a0d62c7c825b7791e8c431693278aa9.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong02_pf02.swf",
+      "sha256": "c97e924e6578856839980a1e45cb7b7fb781e815fd139188adf6ea7afacb7328",
+      "bytes": 128774
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong03_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/d5f1461c331342dfee4e6569e21e4205.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/d5f1461c331342dfee4e6569e21e4205.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong03_pf02.swf",
+      "sha256": "4187dca41cbd1bbe5a44777fe6f3c6749a4fdcf6d59c3a39f69ba2fd1e28cc0e",
+      "bytes": 157008
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong04_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/c40e7a0696d02bbb0e529b1c48b81ea3.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/c40e7a0696d02bbb0e529b1c48b81ea3.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong04_pf02.swf",
+      "sha256": "78dd350e696d5b285e6c4458fec892a99c82c232dbbaf02802f57b394bb80700",
+      "bytes": 41548
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong05_pf02.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/bd132c62e62078594f7bd2742e3339e9.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/bd132c62e62078594f7bd2742e3339e9.swf",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong05_pf02.swf",
+      "sha256": "5e475252cd9714d30672efc5011536153f6e4f43807994596c4432f4a90eb807",
+      "bytes": 50152
+    },
+    {
+      "logical": "zh_CN/tank/body/suolong_pf02_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/suolong_pf02_body.png",
+      "sha256": "0362af021c91237344ba8ae5146109da41eb719c5b6c4aa60e443680835e3032",
+      "bytes": 316294
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong01_pf02.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong01_pf02.png",
+      "sha256": "90106afccd3c6cb744d5861cc7702260a1616a591475778edace820d678540b2",
+      "bytes": 17883
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong02_pf02.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong02_pf02.png",
+      "sha256": "9afc7b80624bff6a614b38749a799d59fc0172c4023077b0e660a2c883c5587f",
+      "bytes": 81774
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong03_pf02.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong03_pf02.png",
+      "sha256": "dd487de4af248f09d0839a0648b4faef6b546d094de0cc363d9b2136c8d11483",
+      "bytes": 27668
+    },
+    {
+      "logical": "zh_CN/tank/cannon/suolong_pf02_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png",
+      "externalIds": [
+        "10642"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/suolong_pf02_cannon.png",
+      "sha256": "84588230ec3d388835c27e7a380ca3ac85d7926e35bf414157cb44bbc1a2b10d",
+      "bytes": 4585
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_suolong01_pf01.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_suolong01_pf01.jpg",
+      "sha256": "742f662fd3f5802eab2e461ef616efd74ee3142fcbe4f445419dc8661727ae71",
+      "bytes": 1766
+    },
+    {
+      "logical": "zh_CN/icon/buff/buff_suolong03_pf01.jpg",
+      "sourcePath": "www/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+      "sourceUrl": "/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/icon/buff/buff_suolong03_pf01.jpg",
+      "sha256": "8d882ef1547ba24a4ad82a1048d64748077a2c05f3ecc62d1e6b2b2f83edd828",
+      "bytes": 16657
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong01_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/987620755e2407d54de0e47a70918c65.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/987620755e2407d54de0e47a70918c65.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong01_pf01.swf",
+      "sha256": "3356d371ce5277afe6d99501685cc624bbf9f48ccd74e725f63dc989f182f61d",
+      "bytes": 70761
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong02_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/c0600308418fc055354e49d2c3d7bba4.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/c0600308418fc055354e49d2c3d7bba4.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong02_pf01.swf",
+      "sha256": "d03909a7b54350d8a999d8ab25721bcd32cf17f3c0a7c9b26bc129a60d2ba076",
+      "bytes": 45298
+    },
+    {
+      "logical": "zh_CN/swf/buff/buff_suolong03_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/buff/1ca4913e647b878612d95d5cb375d8a1.swf",
+      "sourceUrl": "/rez/zh_CN/swf/buff/1ca4913e647b878612d95d5cb375d8a1.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/buff/buff_suolong03_pf01.swf",
+      "sha256": "6050a3661d2310753f67311ae84af71253fce5d832eda4e792419c039fbfac19",
+      "bytes": 25329
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong01_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/0559e5cca938103b81c3caaa99a17c85.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/0559e5cca938103b81c3caaa99a17c85.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong01_pf01.swf",
+      "sha256": "eba261aac8f49737cc1b33c5693661732b12998a92d3aee5d7c481978b2b45fd",
+      "bytes": 19606
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong02_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/f31848c28d935b76996b3fe6d1e86ac9.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/f31848c28d935b76996b3fe6d1e86ac9.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong02_pf01.swf",
+      "sha256": "194bb14e8235c481abfee8efce2de268f622d9ea4bc8eaaf7f7d105c647f8ec2",
+      "bytes": 118185
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong03_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/71e0bfc1bc6d0b5eeb5520235acf8e7d.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/71e0bfc1bc6d0b5eeb5520235acf8e7d.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong03_pf01.swf",
+      "sha256": "c92c2eac6b54923556de6de387686fc2b9d2e6bc469496838fbf140b785f317d",
+      "bytes": 107613
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong04_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/846b18a7d9ccdda2e7bab6d819a68a47.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/846b18a7d9ccdda2e7bab6d819a68a47.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong04_pf01.swf",
+      "sha256": "725e32e02e74be9e8284992b42e133b04cf880c74a6fa0efd3c824a61830db4a",
+      "bytes": 25847
+    },
+    {
+      "logical": "zh_CN/swf/skills/skill_suolong05_pf01.swf",
+      "sourcePath": "www/rez/zh_CN/swf/skills/1ca4913e647b878612d95d5cb375d8a1.swf",
+      "sourceUrl": "/rez/zh_CN/swf/skills/1ca4913e647b878612d95d5cb375d8a1.swf",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/swf/skills/skill_suolong05_pf01.swf",
+      "sha256": "6050a3661d2310753f67311ae84af71253fce5d832eda4e792419c039fbfac19",
+      "bytes": 25329
+    },
+    {
+      "logical": "zh_CN/tank/body/suolong_pf01_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/suolong_pf01_body.png",
+      "sha256": "d650286faa9e1724b1b26ab913002a4291719543818eb3ee41696126113558a6",
+      "bytes": 227150
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong01_pf01.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong01_pf01.png",
+      "sha256": "40ce3d50abde797df31069b6d2b842c3b10985af782ae62c70b42848277c103b",
+      "bytes": 12701
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong02_pf01.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong02_pf01.png",
+      "sha256": "c80c2a2f5ff365d85a9a374f45157b20890b7adfccc3948c5c5daccd77763e4b",
+      "bytes": 71971
+    },
+    {
+      "logical": "zh_CN/tank/bullet/bullet_suolong03_pf01.png",
+      "sourcePath": "www/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+      "sourceUrl": "/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/bullet/bullet_suolong03_pf01.png",
+      "sha256": "e0e5c3899a10d7e02860c319d2d9951205f53c78867d220b19014efeb319027c",
+      "bytes": 17168
+    },
+    {
+      "logical": "zh_CN/tank/cannon/suolong_pf01_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png",
+      "externalIds": [
+        "10641"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/suolong_pf01_cannon.png",
+      "sha256": "47a7bd21944b0ba2be43a9118e8e043672a3b528a842b604bb034f5d6afa53ee",
+      "bytes": 13014
+    },
+    {
+      "logical": "zh_CN/tank/body/suolong05_body.png",
+      "sourcePath": "www/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+      "sourceUrl": "/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+      "externalIds": [
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/body/suolong05_body.png",
+      "sha256": "eef4d43d2387d63f84da6777ac51c0ce730b237c23361038d8e08edc5b2a8382",
+      "bytes": 201121
+    },
+    {
+      "logical": "zh_CN/tank/cannon/suolong05_cannon.png",
+      "sourcePath": "www/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png",
+      "sourceUrl": "/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png",
+      "externalIds": [
+        "595"
+      ],
+      "packagePath": "assets/source/zh_CN/tank/cannon/suolong05_cannon.png",
+      "sha256": "4c49d536b60daf187bf97043d526b41831e34e7de0d7a471605076d69bd55605",
+      "bytes": 3206
+    }
+  ],
+  "runtimeFiles": [
+    {
+      "url": "/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/9bc5631a46e8d03d38af_root_0.png",
+      "sha256": "bcbcf367ebd1197884bc718e36e5b4c79b78530753b6e8102a9488bed8c8d81f",
+      "bytes": 104822
+    },
+    {
+      "url": "/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/a504687bc6778b3118d3_root_0.png",
+      "sha256": "46d9df23496746b9585d34bdc693a9931a3a49101e9ba08b3d2f43b4fd3da0fa",
+      "bytes": 12807
+    },
+    {
+      "url": "/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+      "sha256": "6775f13fbf6ff0ee6d83e6ad011abc940bdca0fc6bbf9cabe4dec99d1a55fe99",
+      "bytes": 80497
+    },
+    {
+      "url": "/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/d7888901e64e987267ae_root_0.png",
+      "sha256": "2957404d0411a46377bfee14b4a166718631821a59a709a481c3d00036edb3c1",
+      "bytes": 119491
+    },
+    {
+      "url": "/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+      "sha256": "e09173461efc1568cf80c5a67a19f11f73eb5590f38419f768a968d3a248c163",
+      "bytes": 535510
+    },
+    {
+      "url": "/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/09e14dd2e777efa4c3fe_root_0.png",
+      "sha256": "fab6b8ad28a077160043c06aa6a929d3e3ecd814e96506de090730a6e6b99ad4",
+      "bytes": 50687
+    },
+    {
+      "url": "/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/150a47279da177ea25d9_root_0.png",
+      "sha256": "0012222b3262a753505819821d8905f65fdf84af363ac3e0ef04bcee28495628",
+      "bytes": 330369
+    },
+    {
+      "url": "/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/46130edbee3aed984ab8_root_0.png",
+      "sha256": "8c8a4cf8200470ecce2549902aa20e1b3d2efa3652bc813473e07fc3cf4c9ddd",
+      "bytes": 403257
+    },
+    {
+      "url": "/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/51ae92ecc6ebad6ea09d_root_0.png",
+      "sha256": "e220736b58cd671b4daed019421cdfc4b8de9a2d29ddbd3d6e311bcf1816fe9c",
+      "bytes": 117650
+    },
+    {
+      "url": "/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/9a9c300bf8b0b0442093_root_0.png",
+      "sha256": "04c6455a069290c95b9d58f296ecf025a23d373640e0cf57b01ce7eb3a0ebb47",
+      "bytes": 50422
+    },
+    {
+      "url": "/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/e533c2cf38338ad56623_root_0.png",
+      "sha256": "713076866cda49ac37e430fd7301b16ba4c230ee56ed29fb4d740c8ef56c0fbf",
+      "bytes": 265816
+    },
+    {
+      "url": "/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m5/eead34a5c82218b7416f_root_0.png",
+      "sha256": "f148831689ba82e4b62b7b41bbdbe82dfffada00aa59f3afd3ebcd8261b9a3cf",
+      "bytes": 174124
+    },
+    {
+      "url": "/html5/assets_m6/194bb14e8235c481abfe_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/194bb14e8235c481abfe_root_0.png",
+      "sha256": "4c40341cda518baf5d238462e3c683b3eeaddf9c6ef8c95c5795304257793f99",
+      "bytes": 344553
+    },
+    {
+      "url": "/html5/assets_m6/21352411a9f379a6d107_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/21352411a9f379a6d107_root_0.png",
+      "sha256": "217b4e3642446600ef59c7755cfc0fff454a618f2d427803f80cd20e04cdb53e",
+      "bytes": 164602
+    },
+    {
+      "url": "/html5/assets_m6/3356d371ce5277afe6d9_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/3356d371ce5277afe6d9_root_0.png",
+      "sha256": "151e14178e4027e576a7996d74172325eb569b1800404c073b65a7f527288e15",
+      "bytes": 183824
+    },
+    {
+      "url": "/html5/assets_m6/3d9938510c6d239b9c1c_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/3d9938510c6d239b9c1c_root_0.png",
+      "sha256": "ef3c3ba63b88a082bafcca12dce8fd3577c9559cde4a6644ce44001297b51806",
+      "bytes": 397104
+    },
+    {
+      "url": "/html5/assets_m6/4187dca41cbd1bbe5a44_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/4187dca41cbd1bbe5a44_root_0.png",
+      "sha256": "6018f091e69bb2ea2dd5f9865a539886831e83f511cac87622171153a0b0a7b8",
+      "bytes": 419459
+    },
+    {
+      "url": "/html5/assets_m6/5e475252cd9714d30672_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/5e475252cd9714d30672_root_0.png",
+      "sha256": "7cb5b4f88138386e45d0525f8b941141bc0a835f18804c169b32355fb1b87772",
+      "bytes": 58693
+    },
+    {
+      "url": "/html5/assets_m6/6050a3661d2310753f67_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/6050a3661d2310753f67_root_0.png",
+      "sha256": "2b40a6e5d77a5c4bdc11fb64eb6c1feb23a0912c94b1d94f21b85f7aeaa93eb0",
+      "bytes": 52549
+    },
+    {
+      "url": "/html5/assets_m6/725e32e02e74be9e8284_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/725e32e02e74be9e8284_root_0.png",
+      "sha256": "46ee098c2726f0f597d12e20ad9994fab5a7d068fc0be23b8e098f6842ee179c",
+      "bytes": 75432
+    },
+    {
+      "url": "/html5/assets_m6/78dd350e696d5b285e6c_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/78dd350e696d5b285e6c_root_0.png",
+      "sha256": "3d38b8af7d20a89df475bea497730fba542e592f64f9c41d65680003ff93b969",
+      "bytes": 106105
+    },
+    {
+      "url": "/html5/assets_m6/7d009ac876cc6d2b8506_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/7d009ac876cc6d2b8506_root_0.png",
+      "sha256": "4ffda29a8fd11292c2ffb4d25de73ca5ee34b6a77393b1066a39761b5aefd516",
+      "bytes": 186912
+    },
+    {
+      "url": "/html5/assets_m6/c92c2eac6b54923556de_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/c92c2eac6b54923556de_root_0.png",
+      "sha256": "062af7dda4efdf4d744835762b4bb5fbf07f7362ef9e2c0be0d1868c8539e055",
+      "bytes": 437719
+    },
+    {
+      "url": "/html5/assets_m6/c97e924e657885683998_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/c97e924e657885683998_root_0.png",
+      "sha256": "ea9119f719897c62f0ae4cfbf1253b12aee1641815e59cfbacccb9b7a80e70db",
+      "bytes": 381853
+    },
+    {
+      "url": "/html5/assets_m6/d03909a7b54350d8a999_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/d03909a7b54350d8a999_root_0.png",
+      "sha256": "55eb7438d4b2c3474bfa974f6530248e861231c12d72bc2ed2cbad98e9af83cf",
+      "bytes": 199004
+    },
+    {
+      "url": "/html5/assets_m6/eba261aac8f49737cc1b_root_0.png",
+      "packagePath": "assets/runtime/html5/assets_m6/eba261aac8f49737cc1b_root_0.png",
+      "sha256": "63949906fe3484083c58eb38dbf0c7364d960e4e9ad76c2c2cfed5df26417c43",
+      "bytes": 49186
+    },
+    {
+      "url": "/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+      "packagePath": "assets/runtime/rez/zh_CN/avatar/micro/65f9214d51d27cce71cdc62cf11dfa72.png",
+      "sha256": "39b0c982c249db1655aa7dd40affdd1f899f1a8b3be2eb40d338747749b03973",
+      "bytes": 1412
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/2189e9ccd96945ccf652513399a6e5e0.jpg",
+      "sha256": "8d882ef1547ba24a4ad82a1048d64748077a2c05f3ecc62d1e6b2b2f83edd828",
+      "bytes": 16657
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/438b9e1e3de380281cf7d2589bd19aa8.jpg",
+      "sha256": "1f3e693308a0c17422806336f7b108e512f86b40df88c755591338af6ac20a82",
+      "bytes": 1762
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/53385329e4dcf0408d1ccb0467ec20bf.jpg",
+      "sha256": "3335415e9ea96eb64b3e15ae888494d58f4fd289a23cf82902c94c9d1e1e4497",
+      "bytes": 10205
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/5c335784e1f4b667d6ea0098cfcd7c9c.jpg",
+      "sha256": "742f662fd3f5802eab2e461ef616efd74ee3142fcbe4f445419dc8661727ae71",
+      "bytes": 1766
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/7e4b8ed19619a3d5f7962302c13735f9.jpg",
+      "sha256": "d432c53e13a7d4cc89b58177ad853497ba3fda1365e8ea760e440da78d68f490",
+      "bytes": 1761
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/fe0750e95ca26f7ba4b1d2a16b7df990.jpg",
+      "sha256": "e212a0971d492a6c1e48c3da85b67da39751bc269da8fa0c9c5366137d787dd2",
+      "bytes": 10263
+    },
+    {
+      "url": "/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "packagePath": "assets/runtime/rez/zh_CN/icon/buff/offline_empty_buff.png",
+      "sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6",
+      "bytes": 68
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/blow/suolong_p_02.mp3",
+      "sha256": "d6f0f22944309e56f6c9ea7331ea07f4a926baa476049044e83712f13e6704f8",
+      "bytes": 13110
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/suolong_e.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/suolong_e.mp3",
+      "sha256": "41a774f4dd7b9ec0d61ca56d9828fada5604dab4b198d659b6c248cc504b28bf",
+      "bytes": 16453
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/suolong_k.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/suolong_k.mp3",
+      "sha256": "05c18ac8e9e34eb2adc38aea252e7a619f909c5c272e6c7a9a8981a47bec7847",
+      "bytes": 26499
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/suolong_p_01.mp3",
+      "sha256": "c5d326e6f7d8b3200a8477be6c9f6ea2eec9564d44741945bcd7d2e54416f67b",
+      "bytes": 11856
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/suolong_r_01.mp3",
+      "sha256": "6d43152ecff5b61ef44ad6dcae0c7374ce1e63d556cc97d018d56e1ebf23fe84",
+      "bytes": 30664
+    },
+    {
+      "url": "/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/bullet/suolong_r_02.mp3",
+      "sha256": "ea736726c4cf93781162cb5cffe234c221733621fba2c2efecdd3fa0165aa5cb",
+      "bytes": 8109
+    },
+    {
+      "url": "/rez/zh_CN/sound/death/deadtank2.mp3",
+      "packagePath": "assets/runtime/rez/zh_CN/sound/death/deadtank2.mp3",
+      "sha256": "d3d088d6db86fa06314ee1007ceb74fe75d6e9b69c17944835c06f3f92ded9a6",
+      "bytes": 9373
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
+      "sha256": "eef4d43d2387d63f84da6777ac51c0ce730b237c23361038d8e08edc5b2a8382",
+      "bytes": 201121
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/7764d23c6204621cc377aabe5d34db09.png",
+      "sha256": "bb55e8cb8d47f7c47d68ee119dcfc65cd62225a7f644a3f827ed8468ce464230",
+      "bytes": 62337
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/9db12612b4653504a277b63156212a77.png",
+      "sha256": "d650286faa9e1724b1b26ab913002a4291719543818eb3ee41696126113558a6",
+      "bytes": 227150
+    },
+    {
+      "url": "/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/body/c93fc46bd38c588a9d3ec90d44660762.png",
+      "sha256": "0362af021c91237344ba8ae5146109da41eb719c5b6c4aa60e443680835e3032",
+      "bytes": 316294
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/0ac8d5fba63476d3bbe48b6c4b421eb5.png",
+      "sha256": "4e2679fe957869a6bfdae43e06cfc07952488e432d6dc2a809434c2637295b3e",
+      "bytes": 74027
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/3bc9a4e7c24caf60c85fb74bcfc71a02.png",
+      "sha256": "9afc7b80624bff6a614b38749a799d59fc0172c4023077b0e660a2c883c5587f",
+      "bytes": 81774
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/47a1cb32e4ea4c5d3ff47f0d604544a3.png",
+      "sha256": "fada55de4658cf00b78455fe5f61d7c8c20af2604246349ec8d3c1c2a6fbebbe",
+      "bytes": 16084
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/76f5de7ba4af3a439bd9913ec9634124.png",
+      "sha256": "90106afccd3c6cb744d5861cc7702260a1616a591475778edace820d678540b2",
+      "bytes": 17883
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/77887f9bcc41c161427a88c28787b549.png",
+      "sha256": "c80c2a2f5ff365d85a9a374f45157b20890b7adfccc3948c5c5daccd77763e4b",
+      "bytes": 71971
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/83fb4feb4bc9609765860f6fb1cd2fb3.png",
+      "sha256": "e0e5c3899a10d7e02860c319d2d9951205f53c78867d220b19014efeb319027c",
+      "bytes": 17168
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/dc248bfe36f99aa0459a450a578e6f26.png",
+      "sha256": "dd487de4af248f09d0839a0648b4faef6b546d094de0cc363d9b2136c8d11483",
+      "bytes": 27668
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/e1b77c33d1811de5da439e150cde881d.png",
+      "sha256": "c26b2fa3dc58e92cbcabafe54e0a36e6806d13f81a0dd7fb2caa27f093ab950e",
+      "bytes": 3916
+    },
+    {
+      "url": "/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/bullet/ec907b423a74a0a91c737b44cf2d84f8.png",
+      "sha256": "40ce3d50abde797df31069b6d2b842c3b10985af782ae62c70b42848277c103b",
+      "bytes": 12701
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/2ac92897b109c9373f5218209f64a07f.png",
+      "sha256": "4c49d536b60daf187bf97043d526b41831e34e7de0d7a471605076d69bd55605",
+      "bytes": 3206
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/54b425a7a29dc503850b109504f77f5a.png",
+      "sha256": "47a7bd21944b0ba2be43a9118e8e043672a3b528a842b604bb034f5d6afa53ee",
+      "bytes": 13014
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/7a70df2b18621e49c650c9459079051b.png",
+      "sha256": "84588230ec3d388835c27e7a380ca3ac85d7926e35bf414157cb44bbc1a2b10d",
+      "bytes": 4585
+    },
+    {
+      "url": "/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png",
+      "packagePath": "assets/runtime/rez/zh_CN/tank/cannon/d9f6f8a4f4e2f623e6d941e164c9ebe7.png",
+      "sha256": "107bf701168207525e91d449baef5d7d00d11a5dd4b3f47626e518e7c2543644",
+      "bytes": 961
+    }
+  ],
+  "dependencyIssues": [
+    {
+      "externalId": "593",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "skill",
+        "id": 351601,
+        "reason": "template_row_missing",
+        "tableReferences": []
+      }
+    },
+    {
+      "externalId": "10642",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "skill",
+        "id": 351601,
+        "reason": "template_row_missing",
+        "tableReferences": []
+      }
+    },
+    {
+      "externalId": "10642",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "skill",
+        "id": 468601,
+        "reason": "template_row_missing",
+        "tableReferences": []
+      }
+    },
+    {
+      "externalId": "10641",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "skill",
+        "id": 351601,
+        "reason": "template_row_missing",
+        "tableReferences": []
+      }
+    },
+    {
+      "externalId": "10641",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "skill",
+        "id": 467601,
+        "reason": "template_row_missing",
+        "tableReferences": []
+      }
+    },
+    {
+      "externalId": "595",
+      "kind": "catalog_missing",
+      "detail": {
+        "kind": "skill",
+        "id": 351601,
+        "reason": "template_row_missing",
+        "tableReferences": []
+      }
+    }
+  ],
+  "completeAgainstCatalog": false
+}

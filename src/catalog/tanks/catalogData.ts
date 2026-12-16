@@ -4367,9 +4367,9 @@ export const TANK_CATALOG_DATA = {
       "basicImpact": null,
       "death": "/tanks/10000039/assets/source/zh_CN/sound/death/deadtank2.mp3",
       "q": "/tanks/10000039/assets/source/zh_CN/sound/bullet/leishen2.mp3",
-      "e": null,
+      "e": "/tanks/10000039/assets/source/zh_CN/sound/bullet/thor_E.mp3",
       "eBuff": null,
-      "r": null,
+      "r": "/tanks/10000039/assets/source/zh_CN/sound/bullet/thor_R.mp3",
       "rProjectile": null
     },
     "skillBullets": {
@@ -17284,10 +17284,10 @@ export const TANK_CATALOG_DATA = {
       "basic": null,
       "basicImpact": null,
       "death": "/tanks/10000080_Doraemon/assets/source/zh_CN/sound/death/deadtank2.mp3",
-      "q": null,
-      "e": null,
+      "q": "/tanks/10000080_Doraemon/assets/source/zh_CN/sound/bullet/Doraemon_Q.mp3",
+      "e": "/tanks/10000080_Doraemon/assets/source/zh_CN/sound/bullet/Doraemon_E.mp3",
       "eBuff": null,
-      "r": null,
+      "r": "/tanks/10000080_Doraemon/assets/source/zh_CN/sound/bullet/Doraemon_R.mp3",
       "rProjectile": null
     },
     "skillBullets": {
@@ -19595,11 +19595,11 @@ export const TANK_CATALOG_DATA = {
       "basic": null,
       "basicImpact": null,
       "death": "/tanks/10000093_Sasuke/assets/source/zh_CN/sound/death/deadtank2.mp3",
-      "q": null,
-      "e": null,
+      "q": "/tanks/10000093_Sasuke/assets/source/zh_CN/sound/bullet/sasuke_Q.mp3",
+      "e": "/tanks/10000093_Sasuke/assets/source/zh_CN/sound/bullet/sasuke_E.mp3",
       "eBuff": null,
-      "r": null,
-      "rProjectile": null
+      "r": "/tanks/10000093_Sasuke/assets/source/zh_CN/sound/bullet/sasuke_R1.mp3",
+      "rProjectile": "/tanks/10000093_Sasuke/assets/source/zh_CN/sound/bullet/sasuke_R2.mp3"
     },
     "skillBullets": {
       "q": null,

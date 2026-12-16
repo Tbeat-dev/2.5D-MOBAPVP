@@ -1,0 +1,1608 @@
+{
+  "tankId": 10000003,
+  "name": "Panda",
+  "source": "assets/source/zh_CN/swf",
+  "animations": {
+    "normal_bullet_blow": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/skills/normal_bullet_blow.swf",
+      "sourceSha256": "aecd6b61e8592c32c6cf58cd8c0323e30611bcecd2521bf8c729de5e42d33dcf",
+      "atlas": "assets/runtime/html5/assets_m4/aecd6b61e8592c32c6cf_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 416.66666666666663,
+      "viewport": [
+        -66.95,
+        -73.0,
+        74.05,
+        73.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 115,
+          "h": 119,
+          "offsetX": -54,
+          "offsetY": -59,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 118,
+          "sy": 1,
+          "w": 115,
+          "h": 119,
+          "offsetX": -54,
+          "offsetY": -59,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 235,
+          "sy": 1,
+          "w": 134,
+          "h": 138,
+          "offsetX": -63,
+          "offsetY": -69,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 371,
+          "sy": 1,
+          "w": 134,
+          "h": 138,
+          "offsetX": -63,
+          "offsetY": -69,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 141,
+          "w": 141,
+          "h": 146,
+          "offsetX": -67,
+          "offsetY": -73,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 144,
+          "sy": 141,
+          "w": 141,
+          "h": 146,
+          "offsetX": -67,
+          "offsetY": -73,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 287,
+          "sy": 141,
+          "w": 133,
+          "h": 136,
+          "offsetX": -63,
+          "offsetY": -67,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 289,
+          "w": 133,
+          "h": 136,
+          "offsetX": -63,
+          "offsetY": -67,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 136,
+          "sy": 289,
+          "w": 95,
+          "h": 107,
+          "offsetX": -46,
+          "offsetY": -59,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 233,
+          "sy": 289,
+          "w": 95,
+          "h": 107,
+          "offsetX": -46,
+          "offsetY": -59,
+          "sourceFrame": 10,
+          "empty": false
+        }
+      ]
+    },
+    "skill_xiongmao01": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/skills/skill_xiongmao01.swf",
+      "sourceSha256": "6aca8da432e50e2183a360ef6656a61e08fdbcab3939e102d3a7f8711059ce31",
+      "atlas": "assets/runtime/html5/assets_m5/6aca8da432e50e2183a3_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 583.3333333333333,
+      "viewport": [
+        -199.0,
+        -204.0,
+        216.0,
+        204.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 334,
+          "h": 365,
+          "offsetX": -165,
+          "offsetY": -185,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 337,
+          "sy": 1,
+          "w": 334,
+          "h": 365,
+          "offsetX": -165,
+          "offsetY": -185,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 673,
+          "sy": 1,
+          "w": 238,
+          "h": 240,
+          "offsetX": -119,
+          "offsetY": -120,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 913,
+          "sy": 1,
+          "w": 238,
+          "h": 240,
+          "offsetX": -119,
+          "offsetY": -120,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 1153,
+          "sy": 1,
+          "w": 400,
+          "h": 408,
+          "offsetX": -199,
+          "offsetY": -204,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 1555,
+          "sy": 1,
+          "w": 400,
+          "h": 408,
+          "offsetX": -199,
+          "offsetY": -204,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 411,
+          "w": 400,
+          "h": 364,
+          "offsetX": -184,
+          "offsetY": -182,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 403,
+          "sy": 411,
+          "w": 400,
+          "h": 364,
+          "offsetX": -184,
+          "offsetY": -182,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 805,
+          "sy": 411,
+          "w": 348,
+          "h": 329,
+          "offsetX": -171,
+          "offsetY": -167,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 1155,
+          "sy": 411,
+          "w": 348,
+          "h": 329,
+          "offsetX": -171,
+          "offsetY": -167,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 1505,
+          "sy": 411,
+          "w": 260,
+          "h": 266,
+          "offsetX": -129,
+          "offsetY": -133,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 1767,
+          "sy": 411,
+          "w": 260,
+          "h": 266,
+          "offsetX": -129,
+          "offsetY": -133,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 777,
+          "w": 120,
+          "h": 109,
+          "offsetX": -56,
+          "offsetY": -51,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 123,
+          "sy": 777,
+          "w": 120,
+          "h": 109,
+          "offsetX": -56,
+          "offsetY": -51,
+          "sourceFrame": 14,
+          "empty": false
+        }
+      ]
+    },
+    "blow_xiongmao_k": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/skills/blow_xiongmao_k.swf",
+      "sourceSha256": "a8b274f7f039e84b380059e4e875278e8cf998369117f1e8bcb1bdff3b0439e3",
+      "atlas": "assets/runtime/html5/assets_m5/a8b274f7f039e84b3800_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 708.3333333333333,
+      "viewport": [
+        -112.0,
+        -284.0,
+        128.0,
+        122.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 126,
+          "h": 132,
+          "offsetX": -56,
+          "offsetY": -284,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 129,
+          "sy": 1,
+          "w": 126,
+          "h": 132,
+          "offsetX": -56,
+          "offsetY": -284,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 257,
+          "sy": 1,
+          "w": 142,
+          "h": 221,
+          "offsetX": -64,
+          "offsetY": -122,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 401,
+          "sy": 1,
+          "w": 142,
+          "h": 221,
+          "offsetX": -64,
+          "offsetY": -122,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 545,
+          "sy": 1,
+          "w": 162,
+          "h": 231,
+          "offsetX": -78,
+          "offsetY": -131,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 709,
+          "sy": 1,
+          "w": 162,
+          "h": 231,
+          "offsetX": -78,
+          "offsetY": -131,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 234,
+          "w": 184,
+          "h": 235,
+          "offsetX": -81,
+          "offsetY": -124,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 187,
+          "sy": 234,
+          "w": 184,
+          "h": 235,
+          "offsetX": -81,
+          "offsetY": -124,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 373,
+          "sy": 234,
+          "w": 199,
+          "h": 246,
+          "offsetX": -88,
+          "offsetY": -124,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 574,
+          "sy": 234,
+          "w": 199,
+          "h": 246,
+          "offsetX": -88,
+          "offsetY": -124,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 775,
+          "sy": 234,
+          "w": 209,
+          "h": 246,
+          "offsetX": -98,
+          "offsetY": -124,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 482,
+          "w": 209,
+          "h": 246,
+          "offsetX": -98,
+          "offsetY": -124,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 212,
+          "sy": 482,
+          "w": 126,
+          "h": 132,
+          "offsetX": -56,
+          "offsetY": -124,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 340,
+          "sy": 482,
+          "w": 126,
+          "h": 132,
+          "offsetX": -56,
+          "offsetY": -124,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 468,
+          "sy": 482,
+          "w": 126,
+          "h": 132,
+          "offsetX": -56,
+          "offsetY": -124,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 596,
+          "sy": 482,
+          "w": 126,
+          "h": 132,
+          "offsetX": -56,
+          "offsetY": -124,
+          "sourceFrame": 16,
+          "empty": false
+        },
+        {
+          "empty": true
+        }
+      ]
+    },
+    "buff_xiongmao01": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/buff/buff_xiongmao01.swf",
+      "sourceSha256": "1902791980f212c23c25ae557b1f5f45f96450ebdc11c0b27304ec01739c5a2c",
+      "atlas": "assets/runtime/html5/assets_m5/1902791980f212c23c25_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 666.6666666666666,
+      "viewport": [
+        -38.0,
+        -39.0,
+        38.0,
+        37.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 72,
+          "h": 73,
+          "offsetX": -34,
+          "offsetY": -38,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 75,
+          "sy": 1,
+          "w": 72,
+          "h": 73,
+          "offsetX": -34,
+          "offsetY": -38,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 149,
+          "sy": 1,
+          "w": 72,
+          "h": 73,
+          "offsetX": -34,
+          "offsetY": -37,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 223,
+          "sy": 1,
+          "w": 72,
+          "h": 73,
+          "offsetX": -34,
+          "offsetY": -37,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 297,
+          "sy": 1,
+          "w": 73,
+          "h": 72,
+          "offsetX": -36,
+          "offsetY": -35,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 372,
+          "sy": 1,
+          "w": 73,
+          "h": 72,
+          "offsetX": -36,
+          "offsetY": -35,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 76,
+          "w": 74,
+          "h": 72,
+          "offsetX": -38,
+          "offsetY": -36,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 77,
+          "sy": 76,
+          "w": 74,
+          "h": 72,
+          "offsetX": -38,
+          "offsetY": -36,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 153,
+          "sy": 76,
+          "w": 72,
+          "h": 73,
+          "offsetX": -38,
+          "offsetY": -38,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 227,
+          "sy": 76,
+          "w": 72,
+          "h": 73,
+          "offsetX": -38,
+          "offsetY": -38,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 301,
+          "sy": 76,
+          "w": 73,
+          "h": 73,
+          "offsetX": -38,
+          "offsetY": -39,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 376,
+          "sy": 76,
+          "w": 73,
+          "h": 73,
+          "offsetX": -38,
+          "offsetY": -39,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 151,
+          "w": 74,
+          "h": 72,
+          "offsetX": -37,
+          "offsetY": -39,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 77,
+          "sy": 151,
+          "w": 74,
+          "h": 72,
+          "offsetX": -37,
+          "offsetY": -39,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 153,
+          "sy": 151,
+          "w": 73,
+          "h": 72,
+          "offsetX": -35,
+          "offsetY": -39,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 228,
+          "sy": 151,
+          "w": 73,
+          "h": 72,
+          "offsetX": -35,
+          "offsetY": -39,
+          "sourceFrame": 16,
+          "empty": false
+        }
+      ]
+    },
+    "slow": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/buff/slow.swf",
+      "sourceSha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+      "atlas": "assets/runtime/html5/assets_m4/863cf34641756e051898_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 625.0,
+      "viewport": [
+        -9.975489300000007,
+        -10.486946948000003,
+        109.3627878,
+        108.8254893
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 83,
+          "h": 87,
+          "offsetX": 8,
+          "offsetY": 6,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 86,
+          "sy": 1,
+          "w": 83,
+          "h": 93,
+          "offsetX": 8,
+          "offsetY": 3,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 171,
+          "sy": 1,
+          "w": 82,
+          "h": 95,
+          "offsetX": 9,
+          "offsetY": 2,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 255,
+          "sy": 1,
+          "w": 76,
+          "h": 94,
+          "offsetX": 12,
+          "offsetY": 2,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 333,
+          "sy": 1,
+          "w": 68,
+          "h": 91,
+          "offsetX": 16,
+          "offsetY": 4,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 403,
+          "sy": 1,
+          "w": 61,
+          "h": 84,
+          "offsetX": 19,
+          "offsetY": 7,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 98,
+          "w": 76,
+          "h": 84,
+          "offsetX": 12,
+          "offsetY": 7,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 79,
+          "sy": 98,
+          "w": 87,
+          "h": 84,
+          "offsetX": 6,
+          "offsetY": 7,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 168,
+          "sy": 98,
+          "w": 93,
+          "h": 84,
+          "offsetX": 3,
+          "offsetY": 7,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 263,
+          "sy": 98,
+          "w": 95,
+          "h": 82,
+          "offsetX": 2,
+          "offsetY": 8,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 360,
+          "sy": 98,
+          "w": 94,
+          "h": 78,
+          "offsetX": 3,
+          "offsetY": 10,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 184,
+          "w": 91,
+          "h": 67,
+          "offsetX": 4,
+          "offsetY": 16,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 94,
+          "sy": 184,
+          "w": 84,
+          "h": 62,
+          "offsetX": 8,
+          "offsetY": 18,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 180,
+          "sy": 184,
+          "w": 84,
+          "h": 76,
+          "offsetX": 8,
+          "offsetY": 11,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 266,
+          "sy": 184,
+          "w": 83,
+          "h": 87,
+          "offsetX": 8,
+          "offsetY": 6,
+          "sourceFrame": 15,
+          "empty": false
+        }
+      ]
+    },
+    "slow01": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/buff/slow01.swf",
+      "sourceSha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+      "atlas": "assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 1500.0,
+      "viewport": [
+        -102.0,
+        -83.95,
+        99.0,
+        85.05
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 160,
+          "h": 144,
+          "offsetX": -77,
+          "offsetY": -77,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 163,
+          "sy": 1,
+          "w": 160,
+          "h": 144,
+          "offsetX": -77,
+          "offsetY": -77,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 325,
+          "sy": 1,
+          "w": 160,
+          "h": 144,
+          "offsetX": -77,
+          "offsetY": -77,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 487,
+          "sy": 1,
+          "w": 161,
+          "h": 164,
+          "offsetX": -80,
+          "offsetY": -79,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 650,
+          "sy": 1,
+          "w": 161,
+          "h": 164,
+          "offsetX": -80,
+          "offsetY": -79,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 813,
+          "sy": 1,
+          "w": 161,
+          "h": 164,
+          "offsetX": -80,
+          "offsetY": -79,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 167,
+          "w": 166,
+          "h": 165,
+          "offsetX": -79,
+          "offsetY": -82,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 169,
+          "sy": 167,
+          "w": 166,
+          "h": 165,
+          "offsetX": -79,
+          "offsetY": -82,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 337,
+          "sy": 167,
+          "w": 166,
+          "h": 165,
+          "offsetX": -79,
+          "offsetY": -82,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 505,
+          "sy": 167,
+          "w": 166,
+          "h": 166,
+          "offsetX": -79,
+          "offsetY": -84,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 673,
+          "sy": 167,
+          "w": 166,
+          "h": 166,
+          "offsetX": -79,
+          "offsetY": -84,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 841,
+          "sy": 167,
+          "w": 166,
+          "h": 166,
+          "offsetX": -79,
+          "offsetY": -84,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 335,
+          "w": 167,
+          "h": 158,
+          "offsetX": -80,
+          "offsetY": -82,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 170,
+          "sy": 335,
+          "w": 167,
+          "h": 158,
+          "offsetX": -80,
+          "offsetY": -82,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 339,
+          "sy": 335,
+          "w": 167,
+          "h": 158,
+          "offsetX": -80,
+          "offsetY": -82,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 508,
+          "sy": 335,
+          "w": 171,
+          "h": 157,
+          "offsetX": -86,
+          "offsetY": -81,
+          "sourceFrame": 16,
+          "empty": false
+        },
+        {
+          "sx": 681,
+          "sy": 335,
+          "w": 171,
+          "h": 157,
+          "offsetX": -86,
+          "offsetY": -81,
+          "sourceFrame": 17,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 495,
+          "w": 171,
+          "h": 157,
+          "offsetX": -86,
+          "offsetY": -81,
+          "sourceFrame": 18,
+          "empty": false
+        },
+        {
+          "sx": 174,
+          "sy": 495,
+          "w": 171,
+          "h": 158,
+          "offsetX": -91,
+          "offsetY": -82,
+          "sourceFrame": 19,
+          "empty": false
+        },
+        {
+          "sx": 347,
+          "sy": 495,
+          "w": 171,
+          "h": 158,
+          "offsetX": -91,
+          "offsetY": -82,
+          "sourceFrame": 20,
+          "empty": false
+        },
+        {
+          "sx": 520,
+          "sy": 495,
+          "w": 171,
+          "h": 158,
+          "offsetX": -91,
+          "offsetY": -82,
+          "sourceFrame": 21,
+          "empty": false
+        },
+        {
+          "sx": 693,
+          "sy": 495,
+          "w": 177,
+          "h": 155,
+          "offsetX": -90,
+          "offsetY": -83,
+          "sourceFrame": 22,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 655,
+          "w": 177,
+          "h": 155,
+          "offsetX": -90,
+          "offsetY": -83,
+          "sourceFrame": 23,
+          "empty": false
+        },
+        {
+          "sx": 180,
+          "sy": 655,
+          "w": 177,
+          "h": 155,
+          "offsetX": -90,
+          "offsetY": -83,
+          "sourceFrame": 24,
+          "empty": false
+        },
+        {
+          "sx": 359,
+          "sy": 655,
+          "w": 175,
+          "h": 151,
+          "offsetX": -87,
+          "offsetY": -81,
+          "sourceFrame": 25,
+          "empty": false
+        },
+        {
+          "sx": 536,
+          "sy": 655,
+          "w": 175,
+          "h": 151,
+          "offsetX": -87,
+          "offsetY": -81,
+          "sourceFrame": 26,
+          "empty": false
+        },
+        {
+          "sx": 713,
+          "sy": 655,
+          "w": 175,
+          "h": 151,
+          "offsetX": -87,
+          "offsetY": -81,
+          "sourceFrame": 27,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 812,
+          "w": 176,
+          "h": 150,
+          "offsetX": -88,
+          "offsetY": -80,
+          "sourceFrame": 28,
+          "empty": false
+        },
+        {
+          "sx": 179,
+          "sy": 812,
+          "w": 176,
+          "h": 150,
+          "offsetX": -88,
+          "offsetY": -80,
+          "sourceFrame": 29,
+          "empty": false
+        },
+        {
+          "sx": 357,
+          "sy": 812,
+          "w": 176,
+          "h": 150,
+          "offsetX": -88,
+          "offsetY": -80,
+          "sourceFrame": 30,
+          "empty": false
+        },
+        {
+          "sx": 535,
+          "sy": 812,
+          "w": 169,
+          "h": 148,
+          "offsetX": -83,
+          "offsetY": -79,
+          "sourceFrame": 31,
+          "empty": false
+        },
+        {
+          "sx": 706,
+          "sy": 812,
+          "w": 169,
+          "h": 148,
+          "offsetX": -83,
+          "offsetY": -79,
+          "sourceFrame": 32,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 964,
+          "w": 169,
+          "h": 148,
+          "offsetX": -83,
+          "offsetY": -79,
+          "sourceFrame": 33,
+          "empty": false
+        },
+        {
+          "sx": 172,
+          "sy": 964,
+          "w": 167,
+          "h": 145,
+          "offsetX": -81,
+          "offsetY": -77,
+          "sourceFrame": 34,
+          "empty": false
+        },
+        {
+          "sx": 341,
+          "sy": 964,
+          "w": 167,
+          "h": 145,
+          "offsetX": -81,
+          "offsetY": -77,
+          "sourceFrame": 35,
+          "empty": false
+        },
+        {
+          "sx": 510,
+          "sy": 964,
+          "w": 167,
+          "h": 145,
+          "offsetX": -81,
+          "offsetY": -77,
+          "sourceFrame": 36,
+          "empty": false
+        }
+      ]
+    },
+    "buff_xiongmao02": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/buff/buff_xiongmao02.swf",
+      "sourceSha256": "1481923603a52ccce87d29ccb3914e2026e6daaa22d83c37c77ba099b4e8734d",
+      "atlas": "assets/runtime/html5/assets_m5/1481923603a52ccce87d_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 1000.0,
+      "viewport": [
+        -149.0,
+        -148.0,
+        148.0,
+        148.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 251,
+          "h": 296,
+          "offsetX": -124,
+          "offsetY": -148,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 254,
+          "sy": 1,
+          "w": 251,
+          "h": 296,
+          "offsetX": -124,
+          "offsetY": -148,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 507,
+          "sy": 1,
+          "w": 256,
+          "h": 291,
+          "offsetX": -128,
+          "offsetY": -145,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 765,
+          "sy": 1,
+          "w": 256,
+          "h": 291,
+          "offsetX": -128,
+          "offsetY": -145,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 1023,
+          "sy": 1,
+          "w": 271,
+          "h": 279,
+          "offsetX": -136,
+          "offsetY": -139,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 1296,
+          "sy": 1,
+          "w": 271,
+          "h": 279,
+          "offsetX": -136,
+          "offsetY": -139,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1569,
+          "sy": 1,
+          "w": 277,
+          "h": 255,
+          "offsetX": -139,
+          "offsetY": -127,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 299,
+          "w": 277,
+          "h": 255,
+          "offsetX": -139,
+          "offsetY": -127,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 280,
+          "sy": 299,
+          "w": 290,
+          "h": 239,
+          "offsetX": -145,
+          "offsetY": -113,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 572,
+          "sy": 299,
+          "w": 290,
+          "h": 239,
+          "offsetX": -145,
+          "offsetY": -113,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 864,
+          "sy": 299,
+          "w": 293,
+          "h": 252,
+          "offsetX": -147,
+          "offsetY": -127,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 1159,
+          "sy": 299,
+          "w": 293,
+          "h": 252,
+          "offsetX": -147,
+          "offsetY": -127,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1454,
+          "sy": 299,
+          "w": 297,
+          "h": 252,
+          "offsetX": -149,
+          "offsetY": -127,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 556,
+          "w": 297,
+          "h": 252,
+          "offsetX": -149,
+          "offsetY": -127,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 300,
+          "sy": 556,
+          "w": 291,
+          "h": 264,
+          "offsetX": -147,
+          "offsetY": -132,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 593,
+          "sy": 556,
+          "w": 291,
+          "h": 264,
+          "offsetX": -147,
+          "offsetY": -132,
+          "sourceFrame": 16,
+          "empty": false
+        },
+        {
+          "sx": 886,
+          "sy": 556,
+          "w": 285,
+          "h": 270,
+          "offsetX": -144,
+          "offsetY": -135,
+          "sourceFrame": 17,
+          "empty": false
+        },
+        {
+          "sx": 1173,
+          "sy": 556,
+          "w": 285,
+          "h": 270,
+          "offsetX": -144,
+          "offsetY": -135,
+          "sourceFrame": 18,
+          "empty": false
+        },
+        {
+          "sx": 1460,
+          "sy": 556,
+          "w": 250,
+          "h": 280,
+          "offsetX": -123,
+          "offsetY": -140,
+          "sourceFrame": 19,
+          "empty": false
+        },
+        {
+          "sx": 1712,
+          "sy": 556,
+          "w": 250,
+          "h": 280,
+          "offsetX": -123,
+          "offsetY": -140,
+          "sourceFrame": 20,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 838,
+          "w": 245,
+          "h": 286,
+          "offsetX": -118,
+          "offsetY": -143,
+          "sourceFrame": 21,
+          "empty": false
+        },
+        {
+          "sx": 248,
+          "sy": 838,
+          "w": 245,
+          "h": 286,
+          "offsetX": -118,
+          "offsetY": -143,
+          "sourceFrame": 22,
+          "empty": false
+        },
+        {
+          "sx": 495,
+          "sy": 838,
+          "w": 244,
+          "h": 291,
+          "offsetX": -117,
+          "offsetY": -145,
+          "sourceFrame": 23,
+          "empty": false
+        },
+        {
+          "sx": 741,
+          "sy": 838,
+          "w": 244,
+          "h": 291,
+          "offsetX": -117,
+          "offsetY": -145,
+          "sourceFrame": 24,
+          "empty": false
+        }
+      ]
+    },
+    "buff_xiongmao03": {
+      "movie": "/tanks/10000003_Panda/zh_CN/swf/buff/buff_xiongmao03.swf",
+      "sourceSha256": "3d9fab1e3be3cb5e4b3fa85e1b7b2709fb3c44127785a08af302f3cda6e2b2c3",
+      "atlas": "assets/runtime/html5/assets_m5/3d9fab1e3be3cb5e4b3f_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 666.6666666666666,
+      "viewport": [
+        -84.0,
+        -95.0,
+        85.0,
+        103.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 169,
+          "h": 197,
+          "offsetX": -84,
+          "offsetY": -94,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 172,
+          "sy": 1,
+          "w": 169,
+          "h": 197,
+          "offsetX": -84,
+          "offsetY": -94,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 343,
+          "sy": 1,
+          "w": 165,
+          "h": 192,
+          "offsetX": -82,
+          "offsetY": -90,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 510,
+          "sy": 1,
+          "w": 165,
+          "h": 192,
+          "offsetX": -82,
+          "offsetY": -90,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 677,
+          "sy": 1,
+          "w": 169,
+          "h": 198,
+          "offsetX": -84,
+          "offsetY": -95,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 848,
+          "sy": 1,
+          "w": 169,
+          "h": 198,
+          "offsetX": -84,
+          "offsetY": -95,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 201,
+          "w": 165,
+          "h": 190,
+          "offsetX": -82,
+          "offsetY": -88,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 168,
+          "sy": 201,
+          "w": 165,
+          "h": 190,
+          "offsetX": -82,
+          "offsetY": -88,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 335,
+          "sy": 201,
+          "w": 169,
+          "h": 197,
+          "offsetX": -84,
+          "offsetY": -94,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 506,
+          "sy": 201,
+          "w": 169,
+          "h": 197,
+          "offsetX": -84,
+          "offsetY": -94,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 677,
+          "sy": 201,
+          "w": 165,
+          "h": 192,
+          "offsetX": -82,
+          "offsetY": -90,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 844,
+          "sy": 201,
+          "w": 165,
+          "h": 192,
+          "offsetX": -82,
+          "offsetY": -90,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 400,
+          "w": 169,
+          "h": 198,
+          "offsetX": -84,
+          "offsetY": -95,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 172,
+          "sy": 400,
+          "w": 169,
+          "h": 198,
+          "offsetX": -84,
+          "offsetY": -95,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 343,
+          "sy": 400,
+          "w": 165,
+          "h": 190,
+          "offsetX": -82,
+          "offsetY": -88,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 510,
+          "sy": 400,
+          "w": 165,
+          "h": 190,
+          "offsetX": -82,
+          "offsetY": -88,
+          "sourceFrame": 16,
+          "empty": false
+        }
+      ]
+    }
+  }
+}

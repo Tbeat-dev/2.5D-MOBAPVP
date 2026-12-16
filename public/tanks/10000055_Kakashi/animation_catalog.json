@@ -1,0 +1,299 @@
+{
+  "tankId": 10000055,
+  "name": "Kakashi",
+  "source": "assets/source/zh_CN/swf",
+  "animations": {
+    "normal_bullet_blow02": {
+      "movie": "/tanks/10000055_Kakashi/zh_CN/swf/skills/normal_bullet_blow02.swf",
+      "sourceSha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+      "atlas": "assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 750.0,
+      "viewport": [
+        -50.0,
+        -50.0,
+        50.0,
+        50.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 99,
+          "h": 99,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 102,
+          "sy": 1,
+          "w": 99,
+          "h": 99,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 203,
+          "sy": 1,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 305,
+          "sy": 1,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 407,
+          "sy": 1,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 103,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 103,
+          "sy": 103,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 205,
+          "sy": 103,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 307,
+          "sy": 103,
+          "w": 99,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 408,
+          "sy": 103,
+          "w": 99,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 205,
+          "w": 91,
+          "h": 90,
+          "offsetX": -47,
+          "offsetY": -45,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 94,
+          "sy": 205,
+          "w": 91,
+          "h": 90,
+          "offsetX": -47,
+          "offsetY": -45,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 187,
+          "sy": 205,
+          "w": 78,
+          "h": 78,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 267,
+          "sy": 205,
+          "w": 78,
+          "h": 78,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 347,
+          "sy": 205,
+          "w": 79,
+          "h": 79,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 428,
+          "sy": 205,
+          "w": 79,
+          "h": 79,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 16,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 297,
+          "w": 88,
+          "h": 88,
+          "offsetX": -44,
+          "offsetY": -44,
+          "sourceFrame": 17,
+          "empty": false
+        },
+        {
+          "sx": 91,
+          "sy": 297,
+          "w": 88,
+          "h": 88,
+          "offsetX": -44,
+          "offsetY": -44,
+          "sourceFrame": 18,
+          "empty": false
+        }
+      ]
+    },
+    "fxstart_xielunyan": {
+      "movie": "/tanks/10000055_Kakashi/zh_CN/swf/skills/fxstart_xielunyan.swf",
+      "sourceSha256": "eace551f4fb15cee86ae9eb05f3ac3e01f621ed0beb002f322c4e4a7afc8dd74",
+      "atlas": "assets/runtime/html5/assets_m5/eace551f4fb15cee86ae_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 333.3333333333333,
+      "viewport": [
+        -109.05,
+        -109.05,
+        102.95,
+        102.95
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 212,
+          "h": 212,
+          "offsetX": -109,
+          "offsetY": -109,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 215,
+          "sy": 1,
+          "w": 189,
+          "h": 189,
+          "offsetX": -97,
+          "offsetY": -97,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 215,
+          "w": 166,
+          "h": 166,
+          "offsetX": -85,
+          "offsetY": -85,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 169,
+          "sy": 215,
+          "w": 144,
+          "h": 144,
+          "offsetX": -74,
+          "offsetY": -74,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 315,
+          "sy": 215,
+          "w": 121,
+          "h": 121,
+          "offsetX": -62,
+          "offsetY": -62,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 383,
+          "w": 98,
+          "h": 98,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 101,
+          "sy": 383,
+          "w": 76,
+          "h": 76,
+          "offsetX": -39,
+          "offsetY": -39,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 179,
+          "sy": 383,
+          "w": 53,
+          "h": 53,
+          "offsetX": -27,
+          "offsetY": -27,
+          "sourceFrame": 8,
+          "empty": false
+        }
+      ]
+    }
+  }
+}

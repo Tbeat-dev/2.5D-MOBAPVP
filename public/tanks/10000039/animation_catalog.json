@@ -1,0 +1,2114 @@
+{
+  "tankId": 10000039,
+  "name": "Thor",
+  "source": "assets/source/zh_CN/swf",
+  "animations": {
+    "normal_bullet_blow02": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/skills/normal_bullet_blow02.swf",
+      "sourceSha256": "616537436f486c458a3ab0b116f7121a9a3d419175afa05f5f2a96a6ea0f5154",
+      "atlas": "assets/runtime/html5/assets_m4/616537436f486c458a3a_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 750.0,
+      "viewport": [
+        -50.0,
+        -50.0,
+        50.0,
+        50.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 99,
+          "h": 99,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 102,
+          "sy": 1,
+          "w": 99,
+          "h": 99,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 203,
+          "sy": 1,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 305,
+          "sy": 1,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 407,
+          "sy": 1,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 103,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 103,
+          "sy": 103,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 205,
+          "sy": 103,
+          "w": 100,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 307,
+          "sy": 103,
+          "w": 99,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 408,
+          "sy": 103,
+          "w": 99,
+          "h": 100,
+          "offsetX": -50,
+          "offsetY": -50,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 205,
+          "w": 91,
+          "h": 90,
+          "offsetX": -47,
+          "offsetY": -45,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 94,
+          "sy": 205,
+          "w": 91,
+          "h": 90,
+          "offsetX": -47,
+          "offsetY": -45,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 187,
+          "sy": 205,
+          "w": 78,
+          "h": 78,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 267,
+          "sy": 205,
+          "w": 78,
+          "h": 78,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 347,
+          "sy": 205,
+          "w": 79,
+          "h": 79,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 428,
+          "sy": 205,
+          "w": 79,
+          "h": 79,
+          "offsetX": -40,
+          "offsetY": -39,
+          "sourceFrame": 16,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 297,
+          "w": 88,
+          "h": 88,
+          "offsetX": -44,
+          "offsetY": -44,
+          "sourceFrame": 17,
+          "empty": false
+        },
+        {
+          "sx": 91,
+          "sy": 297,
+          "w": 88,
+          "h": 88,
+          "offsetX": -44,
+          "offsetY": -44,
+          "sourceFrame": 18,
+          "empty": false
+        }
+      ]
+    },
+    "buff_leishenb1": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/buff/buff_leishenb1.swf",
+      "sourceSha256": "68bfe46816dff8ded44b3c1f715fbb0501ef3d02278f7c61c026a8c30033caba",
+      "atlas": "assets/runtime/html5/assets_m6/68bfe46816dff8ded44b_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 333.3333333333333,
+      "viewport": [
+        10.0,
+        -88.25,
+        89.0,
+        -14.25
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 66,
+          "h": 65,
+          "offsetX": 16,
+          "offsetY": -83,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 69,
+          "sy": 1,
+          "w": 66,
+          "h": 65,
+          "offsetX": 16,
+          "offsetY": -83,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 137,
+          "sy": 1,
+          "w": 60,
+          "h": 69,
+          "offsetX": 21,
+          "offsetY": -88,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 72,
+          "w": 60,
+          "h": 69,
+          "offsetX": 21,
+          "offsetY": -88,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 63,
+          "sy": 72,
+          "w": 61,
+          "h": 68,
+          "offsetX": 22,
+          "offsetY": -87,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 126,
+          "sy": 72,
+          "w": 61,
+          "h": 68,
+          "offsetX": 22,
+          "offsetY": -87,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 143,
+          "w": 79,
+          "h": 65,
+          "offsetX": 10,
+          "offsetY": -79,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 82,
+          "sy": 143,
+          "w": 79,
+          "h": 65,
+          "offsetX": 10,
+          "offsetY": -79,
+          "sourceFrame": 8,
+          "empty": false
+        }
+      ]
+    },
+    "buff_leishenb2": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/buff/buff_leishenb2.swf",
+      "sourceSha256": "3dcd844b56ef8636b57a233703bfbfbe27f4292910299fe9b46dd152b3b23a69",
+      "atlas": "assets/runtime/html5/assets_m6/3dcd844b56ef8636b57a_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 333.3333333333333,
+      "viewport": [
+        10.0,
+        -88.25,
+        89.0,
+        -14.25
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 66,
+          "h": 65,
+          "offsetX": 16,
+          "offsetY": -83,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 69,
+          "sy": 1,
+          "w": 66,
+          "h": 65,
+          "offsetX": 16,
+          "offsetY": -83,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 137,
+          "sy": 1,
+          "w": 60,
+          "h": 69,
+          "offsetX": 21,
+          "offsetY": -88,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 72,
+          "w": 60,
+          "h": 69,
+          "offsetX": 21,
+          "offsetY": -88,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 63,
+          "sy": 72,
+          "w": 61,
+          "h": 68,
+          "offsetX": 22,
+          "offsetY": -87,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 126,
+          "sy": 72,
+          "w": 61,
+          "h": 68,
+          "offsetX": 22,
+          "offsetY": -87,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 143,
+          "w": 79,
+          "h": 65,
+          "offsetX": 10,
+          "offsetY": -79,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 82,
+          "sy": 143,
+          "w": 79,
+          "h": 65,
+          "offsetX": 10,
+          "offsetY": -79,
+          "sourceFrame": 8,
+          "empty": false
+        }
+      ]
+    },
+    "slow": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/buff/slow.swf",
+      "sourceSha256": "863cf34641756e051898181ce35032fc77369e6531061489fc8a40d42171f08a",
+      "atlas": "assets/runtime/html5/assets_m4/863cf34641756e051898_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 625.0,
+      "viewport": [
+        -9.975489300000007,
+        -10.486946948000003,
+        109.3627878,
+        108.8254893
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 83,
+          "h": 87,
+          "offsetX": 8,
+          "offsetY": 6,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 86,
+          "sy": 1,
+          "w": 83,
+          "h": 93,
+          "offsetX": 8,
+          "offsetY": 3,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 171,
+          "sy": 1,
+          "w": 82,
+          "h": 95,
+          "offsetX": 9,
+          "offsetY": 2,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 255,
+          "sy": 1,
+          "w": 76,
+          "h": 94,
+          "offsetX": 12,
+          "offsetY": 2,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 333,
+          "sy": 1,
+          "w": 68,
+          "h": 91,
+          "offsetX": 16,
+          "offsetY": 4,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 403,
+          "sy": 1,
+          "w": 61,
+          "h": 84,
+          "offsetX": 19,
+          "offsetY": 7,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 98,
+          "w": 76,
+          "h": 84,
+          "offsetX": 12,
+          "offsetY": 7,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 79,
+          "sy": 98,
+          "w": 87,
+          "h": 84,
+          "offsetX": 6,
+          "offsetY": 7,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 168,
+          "sy": 98,
+          "w": 93,
+          "h": 84,
+          "offsetX": 3,
+          "offsetY": 7,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 263,
+          "sy": 98,
+          "w": 95,
+          "h": 82,
+          "offsetX": 2,
+          "offsetY": 8,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 360,
+          "sy": 98,
+          "w": 94,
+          "h": 78,
+          "offsetX": 3,
+          "offsetY": 10,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 184,
+          "w": 91,
+          "h": 67,
+          "offsetX": 4,
+          "offsetY": 16,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 94,
+          "sy": 184,
+          "w": 84,
+          "h": 62,
+          "offsetX": 8,
+          "offsetY": 18,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 180,
+          "sy": 184,
+          "w": 84,
+          "h": 76,
+          "offsetX": 8,
+          "offsetY": 11,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 266,
+          "sy": 184,
+          "w": 83,
+          "h": 87,
+          "offsetX": 8,
+          "offsetY": 6,
+          "sourceFrame": 15,
+          "empty": false
+        }
+      ]
+    },
+    "slow01": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/buff/slow01.swf",
+      "sourceSha256": "ec7614714366642c71d703cfcf3f03d58dc42d62e6bbc9e05a2255d97e066afe",
+      "atlas": "assets/runtime/html5/assets_m4/ec7614714366642c71d7_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 1500.0,
+      "viewport": [
+        -102.0,
+        -83.95,
+        99.0,
+        85.05
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 160,
+          "h": 144,
+          "offsetX": -77,
+          "offsetY": -77,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 163,
+          "sy": 1,
+          "w": 160,
+          "h": 144,
+          "offsetX": -77,
+          "offsetY": -77,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 325,
+          "sy": 1,
+          "w": 160,
+          "h": 144,
+          "offsetX": -77,
+          "offsetY": -77,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 487,
+          "sy": 1,
+          "w": 161,
+          "h": 164,
+          "offsetX": -80,
+          "offsetY": -79,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 650,
+          "sy": 1,
+          "w": 161,
+          "h": 164,
+          "offsetX": -80,
+          "offsetY": -79,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 813,
+          "sy": 1,
+          "w": 161,
+          "h": 164,
+          "offsetX": -80,
+          "offsetY": -79,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 167,
+          "w": 166,
+          "h": 165,
+          "offsetX": -79,
+          "offsetY": -82,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 169,
+          "sy": 167,
+          "w": 166,
+          "h": 165,
+          "offsetX": -79,
+          "offsetY": -82,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 337,
+          "sy": 167,
+          "w": 166,
+          "h": 165,
+          "offsetX": -79,
+          "offsetY": -82,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 505,
+          "sy": 167,
+          "w": 166,
+          "h": 166,
+          "offsetX": -79,
+          "offsetY": -84,
+          "sourceFrame": 10,
+          "empty": false
+        },
+        {
+          "sx": 673,
+          "sy": 167,
+          "w": 166,
+          "h": 166,
+          "offsetX": -79,
+          "offsetY": -84,
+          "sourceFrame": 11,
+          "empty": false
+        },
+        {
+          "sx": 841,
+          "sy": 167,
+          "w": 166,
+          "h": 166,
+          "offsetX": -79,
+          "offsetY": -84,
+          "sourceFrame": 12,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 335,
+          "w": 167,
+          "h": 158,
+          "offsetX": -80,
+          "offsetY": -82,
+          "sourceFrame": 13,
+          "empty": false
+        },
+        {
+          "sx": 170,
+          "sy": 335,
+          "w": 167,
+          "h": 158,
+          "offsetX": -80,
+          "offsetY": -82,
+          "sourceFrame": 14,
+          "empty": false
+        },
+        {
+          "sx": 339,
+          "sy": 335,
+          "w": 167,
+          "h": 158,
+          "offsetX": -80,
+          "offsetY": -82,
+          "sourceFrame": 15,
+          "empty": false
+        },
+        {
+          "sx": 508,
+          "sy": 335,
+          "w": 171,
+          "h": 157,
+          "offsetX": -86,
+          "offsetY": -81,
+          "sourceFrame": 16,
+          "empty": false
+        },
+        {
+          "sx": 681,
+          "sy": 335,
+          "w": 171,
+          "h": 157,
+          "offsetX": -86,
+          "offsetY": -81,
+          "sourceFrame": 17,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 495,
+          "w": 171,
+          "h": 157,
+          "offsetX": -86,
+          "offsetY": -81,
+          "sourceFrame": 18,
+          "empty": false
+        },
+        {
+          "sx": 174,
+          "sy": 495,
+          "w": 171,
+          "h": 158,
+          "offsetX": -91,
+          "offsetY": -82,
+          "sourceFrame": 19,
+          "empty": false
+        },
+        {
+          "sx": 347,
+          "sy": 495,
+          "w": 171,
+          "h": 158,
+          "offsetX": -91,
+          "offsetY": -82,
+          "sourceFrame": 20,
+          "empty": false
+        },
+        {
+          "sx": 520,
+          "sy": 495,
+          "w": 171,
+          "h": 158,
+          "offsetX": -91,
+          "offsetY": -82,
+          "sourceFrame": 21,
+          "empty": false
+        },
+        {
+          "sx": 693,
+          "sy": 495,
+          "w": 177,
+          "h": 155,
+          "offsetX": -90,
+          "offsetY": -83,
+          "sourceFrame": 22,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 655,
+          "w": 177,
+          "h": 155,
+          "offsetX": -90,
+          "offsetY": -83,
+          "sourceFrame": 23,
+          "empty": false
+        },
+        {
+          "sx": 180,
+          "sy": 655,
+          "w": 177,
+          "h": 155,
+          "offsetX": -90,
+          "offsetY": -83,
+          "sourceFrame": 24,
+          "empty": false
+        },
+        {
+          "sx": 359,
+          "sy": 655,
+          "w": 175,
+          "h": 151,
+          "offsetX": -87,
+          "offsetY": -81,
+          "sourceFrame": 25,
+          "empty": false
+        },
+        {
+          "sx": 536,
+          "sy": 655,
+          "w": 175,
+          "h": 151,
+          "offsetX": -87,
+          "offsetY": -81,
+          "sourceFrame": 26,
+          "empty": false
+        },
+        {
+          "sx": 713,
+          "sy": 655,
+          "w": 175,
+          "h": 151,
+          "offsetX": -87,
+          "offsetY": -81,
+          "sourceFrame": 27,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 812,
+          "w": 176,
+          "h": 150,
+          "offsetX": -88,
+          "offsetY": -80,
+          "sourceFrame": 28,
+          "empty": false
+        },
+        {
+          "sx": 179,
+          "sy": 812,
+          "w": 176,
+          "h": 150,
+          "offsetX": -88,
+          "offsetY": -80,
+          "sourceFrame": 29,
+          "empty": false
+        },
+        {
+          "sx": 357,
+          "sy": 812,
+          "w": 176,
+          "h": 150,
+          "offsetX": -88,
+          "offsetY": -80,
+          "sourceFrame": 30,
+          "empty": false
+        },
+        {
+          "sx": 535,
+          "sy": 812,
+          "w": 169,
+          "h": 148,
+          "offsetX": -83,
+          "offsetY": -79,
+          "sourceFrame": 31,
+          "empty": false
+        },
+        {
+          "sx": 706,
+          "sy": 812,
+          "w": 169,
+          "h": 148,
+          "offsetX": -83,
+          "offsetY": -79,
+          "sourceFrame": 32,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 964,
+          "w": 169,
+          "h": 148,
+          "offsetX": -83,
+          "offsetY": -79,
+          "sourceFrame": 33,
+          "empty": false
+        },
+        {
+          "sx": 172,
+          "sy": 964,
+          "w": 167,
+          "h": 145,
+          "offsetX": -81,
+          "offsetY": -77,
+          "sourceFrame": 34,
+          "empty": false
+        },
+        {
+          "sx": 341,
+          "sy": 964,
+          "w": 167,
+          "h": 145,
+          "offsetX": -81,
+          "offsetY": -77,
+          "sourceFrame": 35,
+          "empty": false
+        },
+        {
+          "sx": 510,
+          "sy": 964,
+          "w": 167,
+          "h": 145,
+          "offsetX": -81,
+          "offsetY": -77,
+          "sourceFrame": 36,
+          "empty": false
+        }
+      ]
+    },
+    "si_leishenr": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/sceneItem/si_leishenr.swf",
+      "sourceSha256": "62345cd4e83a1768e54a133d58e3d18a25b791064f36dd68f24b4693458cf029",
+      "atlas": "assets/runtime/html5/assets_m6/62345cd4e83a1768e54a_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 416.66666666666663,
+      "viewport": [
+        -154.0,
+        -251.0,
+        166.0,
+        143.95
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 154,
+          "h": 333,
+          "offsetX": -72,
+          "offsetY": -251,
+          "sourceFrame": 1,
+          "empty": false
+        },
+        {
+          "sx": 157,
+          "sy": 1,
+          "w": 154,
+          "h": 333,
+          "offsetX": -72,
+          "offsetY": -251,
+          "sourceFrame": 2,
+          "empty": false
+        },
+        {
+          "sx": 313,
+          "sy": 1,
+          "w": 253,
+          "h": 385,
+          "offsetX": -122,
+          "offsetY": -251,
+          "sourceFrame": 3,
+          "empty": false
+        },
+        {
+          "sx": 568,
+          "sy": 1,
+          "w": 253,
+          "h": 385,
+          "offsetX": -122,
+          "offsetY": -251,
+          "sourceFrame": 4,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 388,
+          "w": 301,
+          "h": 390,
+          "offsetX": -154,
+          "offsetY": -251,
+          "sourceFrame": 5,
+          "empty": false
+        },
+        {
+          "sx": 304,
+          "sy": 388,
+          "w": 301,
+          "h": 390,
+          "offsetX": -154,
+          "offsetY": -251,
+          "sourceFrame": 6,
+          "empty": false
+        },
+        {
+          "sx": 607,
+          "sy": 388,
+          "w": 307,
+          "h": 342,
+          "offsetX": -152,
+          "offsetY": -199,
+          "sourceFrame": 7,
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 780,
+          "w": 307,
+          "h": 342,
+          "offsetX": -152,
+          "offsetY": -199,
+          "sourceFrame": 8,
+          "empty": false
+        },
+        {
+          "sx": 310,
+          "sy": 780,
+          "w": 292,
+          "h": 279,
+          "offsetX": -151,
+          "offsetY": -137,
+          "sourceFrame": 9,
+          "empty": false
+        },
+        {
+          "sx": 604,
+          "sy": 780,
+          "w": 292,
+          "h": 279,
+          "offsetX": -151,
+          "offsetY": -137,
+          "sourceFrame": 10,
+          "empty": false
+        }
+      ]
+    },
+    "si_leishenk": {
+      "movie": "/tanks/10000039_Thor/zh_CN/swf/sceneItem/si_leishenk.swf",
+      "sourceSha256": "c46893dd65004a9a93ffbf66d3104b3859078c64ed0bc869c239e53503778498",
+      "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+      "fps": 24.0,
+      "frameMs": 41.666666666666664,
+      "durationMs": 3958.333333333333,
+      "viewport": [
+        -197.0,
+        -425.0,
+        193.0,
+        193.0
+      ],
+      "frames": [
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 300,
+          "h": 196,
+          "offsetX": -172,
+          "offsetY": -103,
+          "sourceFrame": 1,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 303,
+          "sy": 1,
+          "w": 300,
+          "h": 196,
+          "offsetX": -172,
+          "offsetY": -103,
+          "sourceFrame": 2,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 605,
+          "sy": 1,
+          "w": 348,
+          "h": 310,
+          "offsetX": -173,
+          "offsetY": -159,
+          "sourceFrame": 3,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 955,
+          "sy": 1,
+          "w": 348,
+          "h": 310,
+          "offsetX": -173,
+          "offsetY": -159,
+          "sourceFrame": 4,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1305,
+          "sy": 1,
+          "w": 361,
+          "h": 322,
+          "offsetX": -186,
+          "offsetY": -164,
+          "sourceFrame": 5,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1668,
+          "sy": 1,
+          "w": 361,
+          "h": 322,
+          "offsetX": -186,
+          "offsetY": -164,
+          "sourceFrame": 6,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2031,
+          "sy": 1,
+          "w": 374,
+          "h": 360,
+          "offsetX": -187,
+          "offsetY": -184,
+          "sourceFrame": 7,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2407,
+          "sy": 1,
+          "w": 374,
+          "h": 360,
+          "offsetX": -187,
+          "offsetY": -184,
+          "sourceFrame": 8,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2783,
+          "sy": 1,
+          "w": 370,
+          "h": 360,
+          "offsetX": -188,
+          "offsetY": -181,
+          "sourceFrame": 9,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3155,
+          "sy": 1,
+          "w": 370,
+          "h": 360,
+          "offsetX": -188,
+          "offsetY": -181,
+          "sourceFrame": 10,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3527,
+          "sy": 1,
+          "w": 372,
+          "h": 359,
+          "offsetX": -185,
+          "offsetY": -182,
+          "sourceFrame": 11,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 363,
+          "w": 372,
+          "h": 359,
+          "offsetX": -185,
+          "offsetY": -182,
+          "sourceFrame": 12,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 375,
+          "sy": 363,
+          "w": 376,
+          "h": 360,
+          "offsetX": -190,
+          "offsetY": -178,
+          "sourceFrame": 13,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 753,
+          "sy": 363,
+          "w": 376,
+          "h": 360,
+          "offsetX": -190,
+          "offsetY": -178,
+          "sourceFrame": 14,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1131,
+          "sy": 363,
+          "w": 375,
+          "h": 363,
+          "offsetX": -189,
+          "offsetY": -181,
+          "sourceFrame": 15,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1508,
+          "sy": 363,
+          "w": 375,
+          "h": 363,
+          "offsetX": -189,
+          "offsetY": -181,
+          "sourceFrame": 16,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1885,
+          "sy": 363,
+          "w": 375,
+          "h": 363,
+          "offsetX": -189,
+          "offsetY": -181,
+          "sourceFrame": 17,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2262,
+          "sy": 363,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 18,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2640,
+          "sy": 363,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 19,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3018,
+          "sy": 363,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 20,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3317,
+          "sy": 363,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 21,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3616,
+          "sy": 363,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 22,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 917,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 23,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 354,
+          "sy": 917,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 24,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 702,
+          "sy": 917,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 25,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1050,
+          "sy": 917,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 26,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1419,
+          "sy": 917,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 27,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1788,
+          "sy": 917,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 28,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2174,
+          "sy": 917,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 29,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2560,
+          "sy": 917,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 30,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2933,
+          "sy": 917,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 31,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3306,
+          "sy": 917,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 32,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3684,
+          "sy": 917,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 33,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 1454,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 34,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 379,
+          "sy": 1454,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 35,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 757,
+          "sy": 1454,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 36,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1135,
+          "sy": 1454,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 37,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1513,
+          "sy": 1454,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 38,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1891,
+          "sy": 1454,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 39,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2190,
+          "sy": 1454,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 40,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2489,
+          "sy": 1454,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 41,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2842,
+          "sy": 1454,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 42,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3195,
+          "sy": 1454,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 43,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3543,
+          "sy": 1454,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 44,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 2008,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 45,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 370,
+          "sy": 2008,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 46,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 739,
+          "sy": 2008,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 47,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1125,
+          "sy": 2008,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 48,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1511,
+          "sy": 2008,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 49,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1884,
+          "sy": 2008,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 50,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2257,
+          "sy": 2008,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 51,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2635,
+          "sy": 2008,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 52,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3013,
+          "sy": 2008,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 53,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3391,
+          "sy": 2008,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 54,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 2382,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 55,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 379,
+          "sy": 2382,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 56,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 757,
+          "sy": 2382,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 57,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1135,
+          "sy": 2382,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 58,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1434,
+          "sy": 2382,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 59,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1733,
+          "sy": 2382,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 60,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2086,
+          "sy": 2382,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 61,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2439,
+          "sy": 2382,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 62,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2787,
+          "sy": 2382,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 63,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3135,
+          "sy": 2382,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 64,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3504,
+          "sy": 2382,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 65,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 2936,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 66,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 387,
+          "sy": 2936,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 67,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 773,
+          "sy": 2936,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 68,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1146,
+          "sy": 2936,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 69,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1519,
+          "sy": 2936,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 70,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1897,
+          "sy": 2936,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 71,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2275,
+          "sy": 2936,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 72,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2653,
+          "sy": 2936,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 73,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3031,
+          "sy": 2936,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 74,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3409,
+          "sy": 2936,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 75,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 3490,
+          "w": 376,
+          "h": 552,
+          "offsetX": -190,
+          "offsetY": -373,
+          "sourceFrame": 76,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 379,
+          "sy": 3490,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 77,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 678,
+          "sy": 3490,
+          "w": 297,
+          "h": 460,
+          "offsetX": -169,
+          "offsetY": -367,
+          "sourceFrame": 78,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 977,
+          "sy": 3490,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 79,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1330,
+          "sy": 3490,
+          "w": 351,
+          "h": 535,
+          "offsetX": -185,
+          "offsetY": -383,
+          "sourceFrame": 80,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1683,
+          "sy": 3490,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 81,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2031,
+          "sy": 3490,
+          "w": 346,
+          "h": 475,
+          "offsetX": -184,
+          "offsetY": -321,
+          "sourceFrame": 82,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2379,
+          "sy": 3490,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 83,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 2748,
+          "sy": 3490,
+          "w": 367,
+          "h": 359,
+          "offsetX": -183,
+          "offsetY": -184,
+          "sourceFrame": 84,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3117,
+          "sy": 3490,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 85,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 3503,
+          "sy": 3490,
+          "w": 384,
+          "h": 372,
+          "offsetX": -197,
+          "offsetY": -190,
+          "sourceFrame": 86,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_0.png",
+          "empty": false
+        },
+        {
+          "sx": 1,
+          "sy": 1,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 87,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 374,
+          "sy": 1,
+          "w": 371,
+          "h": 359,
+          "offsetX": -187,
+          "offsetY": -181,
+          "sourceFrame": 88,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 747,
+          "sy": 1,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 89,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 1125,
+          "sy": 1,
+          "w": 376,
+          "h": 355,
+          "offsetX": -191,
+          "offsetY": -177,
+          "sourceFrame": 90,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 1503,
+          "sy": 1,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 91,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 1881,
+          "sy": 1,
+          "w": 376,
+          "h": 357,
+          "offsetX": -188,
+          "offsetY": -175,
+          "sourceFrame": 92,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 2259,
+          "sy": 1,
+          "w": 377,
+          "h": 361,
+          "offsetX": -190,
+          "offsetY": -178,
+          "sourceFrame": 93,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 2638,
+          "sy": 1,
+          "w": 377,
+          "h": 361,
+          "offsetX": -190,
+          "offsetY": -178,
+          "sourceFrame": 94,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        },
+        {
+          "sx": 3017,
+          "sy": 1,
+          "w": 377,
+          "h": 361,
+          "offsetX": -190,
+          "offsetY": -178,
+          "sourceFrame": 95,
+          "atlas": "assets/runtime/html5/assets_m6/c46893dd65004a9a93ff_root_1.png",
+          "empty": false
+        }
+      ]
+    }
+  }
+}
