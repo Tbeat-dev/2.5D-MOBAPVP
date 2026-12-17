@@ -466,13 +466,14 @@ const DIRECTIONAL_ANIMS = new Set([
   'buff_xuanwo_r01',
   'buff_leiqie',
   'leiqie',
+  'si_lanpangzi021_beam',
   'si_lanpangzi022_beam',
   'fxstart_xiangpijiguanqiang',
   'fxstart_xiangpijuquan',
   'skill_zuozhu05',
 ]);
 
-const HORIZONTAL_BEAM_ANIMS = new Set(['si_lanpangzi022_beam']);
+const HORIZONTAL_BEAM_ANIMS = new Set(['si_lanpangzi021_beam', 'si_lanpangzi022_beam']);
 
 // Tự động: các chiêu quét/đất nằm song song mặt đất; buff/hào quang/nổ/sét giáng hướng camera (Billboard)
 const GROUND_SKILL_ANIMS = new Set([
@@ -491,6 +492,7 @@ const GROUND_SKILL_ANIMS = new Set([
   'buff_lanpangzi01',
   'buff_lanpangzi_b',
   'si_lanpangzi021',
+  'si_lanpangzi021_beam',
   'si_lanpangzi022_beam',
   'fxstart_xiangpijiguanqiang',
   'fxstart_xiangpijuquan',
@@ -4156,7 +4158,12 @@ export class WorldRenderer {
       const frame = def.frames[idx];
       if (!frame || frame.empty) continue;
 
-      const tex = this.spriteBank.getVfxAtlasTexture(frame.atlasUrl);
+      const isDoraemonBeamAnim =
+        fx.tankId === '10000080' &&
+        (fx.anim === 'si_lanpangzi021_beam' || fx.anim === 'si_lanpangzi022_beam');
+      const tex = isDoraemonBeamAnim
+        ? this.spriteBank.getDoraemonCleanBeamTexture(frame.atlasUrl, def.frames)
+        : this.spriteBank.getVfxAtlasTexture(frame.atlasUrl);
       if (!tex) continue;
 
       const img = tex.image as HTMLImageElement;
@@ -4200,7 +4207,10 @@ export class WorldRenderer {
         fx.tankId === '10000080' && (fx.anim === 'si_lanpangzi02' || fx.anim === 'si_lanpangzi022');
       const isDoraemonLarge =
         fx.tankId === '10000080' &&
-        (fx.anim === 'si_lanpangzi021' || fx.anim === 'buff_lanpangzi01' || fx.anim === 'si_lanpangzi022_beam');
+        (fx.anim === 'si_lanpangzi021' ||
+          fx.anim === 'si_lanpangzi021_beam' ||
+          fx.anim === 'buff_lanpangzi01' ||
+          fx.anim === 'si_lanpangzi022_beam');
       const isDoraemonDoor = fx.tankId === '10000080' && fx.anim === 'si_lanpangzi01';
       const isLuffyBig =
         fx.tankId === '10000046' &&
@@ -4299,7 +4309,12 @@ export class WorldRenderer {
           fx.anim === 'normal_bullet_blow');
       const isKakashiGlowSprite = fx.tankId === '10000055' && fx.anim !== 'fxstart_tishenshu';
       const isDoraemonGlowSprite =
-        fx.tankId === '10000080' && fx.anim !== 'si_lanpangzi01' && fx.anim !== 'buff_chenmo';
+        fx.tankId === '10000080' &&
+        fx.anim !== 'si_lanpangzi01' &&
+        fx.anim !== 'buff_chenmo' &&
+        fx.anim !== 'buff_lanpangzi01' &&
+        fx.anim !== 'si_lanpangzi021_beam' &&
+        fx.anim !== 'si_lanpangzi022_beam';
       const isLuffyGlowSprite = fx.tankId === '10000046';
       const isSasukeGlowSprite =
         fx.tankId === '10000093' &&
@@ -4729,6 +4744,56 @@ export class WorldRenderer {
     };
     renderCounterTargetOverhead(snap.player);
     renderCounterTargetOverhead(snap.bot);
+
+    // Draw the active Doraemon Q trap as its animated two-orb electric barrier beam.
+    const trapBeamDef = resolveTankAnim('si_lanpangzi021_beam', '10000080');
+    if (trapBeamDef && trapBeamDef.frames.length > 4) {
+      for (let zi = 0; zi < snap.zones.length; zi++) {
+        const z = snap.zones[zi];
+        if (z.kind !== 'doraemonTrap' || !z.detonated) continue;
+        world2DTo3D(z.x, z.y, this.tmp3D);
+        const r3d = z.radius / WORLD_SCALE_K;
+        if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, r3d + 6)) continue;
+
+        const trapAge = Math.max(0, z.maxLife - z.life);
+        const rawIdx = Math.floor(trapAge * trapBeamDef.fps);
+        const frameIdx =
+          rawIdx < 4 ? rawIdx : 4 + ((rawIdx - 4) % (trapBeamDef.frames.length - 4));
+        const frame = trapBeamDef.frames[frameIdx];
+        const tex =
+          frame && !frame.empty
+            ? this.spriteBank.getDoraemonCleanBeamTexture(frame.atlasUrl, trapBeamDef.frames)
+            : null;
+        if (!tex) continue;
+        const texImg = tex.image as {
+          naturalWidth?: number;
+          naturalHeight?: number;
+          width?: number;
+          height?: number;
+        };
+        const imgW = texImg.naturalWidth || texImg.width || 0;
+        const imgH = texImg.naturalHeight || texImg.height || 0;
+        if (imgW <= 0 || imgH <= 0) continue;
+
+        const beamScale = (r3d * 2.15) / (286 * VFX_PX_TO_3D);
+        const wM = frame.w * beamScale * VFX_PX_TO_3D;
+        const hM = frame.h * beamScale * VFX_PX_TO_3D;
+        const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
+        const rig = this.getOrCreateSkillRig(poolIdx++);
+        rig.material.map = tex;
+        rig.material.blending = THREE.NormalBlending;
+        setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH, false);
+
+        this.tmpQuatA.setFromEuler(this.tmpEuler.set(-Math.PI / 2, -(z.angle ?? 0), 0, 'YXZ'));
+        rig.mesh.visible = true;
+        rig.mesh.position.set(this.tmp3D.x, groundY + 0.56, this.tmp3D.z);
+        rig.mesh.quaternion.copy(this.tmpQuatA);
+        rig.mesh.scale.set(wM, hM, 1);
+        rig.mesh.renderOrder = 5;
+        rig.crossMeshA.visible = false;
+        rig.crossMeshB.visible = false;
+      }
+    }
 
     for (let i = poolIdx; i < this.skillPool.length; i++) {
       this.skillPool[i].mesh.visible = false;

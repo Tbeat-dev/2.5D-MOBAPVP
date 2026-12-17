@@ -406,6 +406,98 @@ export class SpriteAssetBank {
     return null;
   }
 
+  /**
+   * Doraemon beam sprite sheets (`si_lanpangzi021_beam`, `si_lanpangzi022_beam`) contain
+   * a baked SWF bounding-rectangle stroke and outer rectangular glow around each frame.
+   * Mask each beam frame once into a clean capsule covering the two end orbs + central arc.
+   */
+  public getDoraemonCleanBeamTexture(
+    atlasUrl: string,
+    frames: readonly { sx: number; sy: number; w: number; h: number; empty?: boolean }[]
+  ): THREE.Texture | null {
+    const cacheKey = `cleanBeam:${atlasUrl}`;
+    const cached = this.proceduralTextures.get(cacheKey);
+    if (cached) return cached;
+
+    const baseTex = this.getVfxAtlasTexture(atlasUrl);
+    if (!baseTex) return null;
+    const img = baseTex.image as HTMLImageElement;
+    const imgW = img.naturalWidth;
+    const imgH = img.naturalHeight;
+    if (imgW <= 0 || imgH <= 0) return null;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = imgW;
+    canvas.height = imgH;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    ctx.clearRect(0, 0, imgW, imgH);
+    ctx.drawImage(img, 0, 0);
+
+    const smoothstep = (edge0: number, edge1: number, x: number): number => {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    };
+
+    for (let fi = 0; fi < frames.length; fi++) {
+      const f = frames[fi];
+      if (!f || f.empty || f.w <= 0 || f.h <= 0) continue;
+      const sx = Math.max(0, Math.floor(f.sx));
+      const sy = Math.max(0, Math.floor(f.sy));
+      const fw = Math.min(imgW - sx, Math.floor(f.w));
+      const fh = Math.min(imgH - sy, Math.floor(f.h));
+      if (fw <= 40 || fh <= 40) continue;
+
+      const imgData = ctx.getImageData(sx, sy, fw, fh);
+      const data = imgData.data;
+      const cy = (fh - 1) * 0.5;
+      const cxL = fw < 260 ? 27 : 33;
+      const cxR = fw - 1 - cxL;
+
+      for (let py = 0; py < fh; py++) {
+        const dy = Math.abs(py - cy);
+        const stripZero = py <= 18 || py >= fh - 19;
+        for (let px = 0; px < fw; px++) {
+          const idx = (py * fw + px) * 4;
+          if (stripZero) {
+            data[idx] = 0;
+            data[idx + 1] = 0;
+            data[idx + 2] = 0;
+            data[idx + 3] = 0;
+            continue;
+          }
+
+          const dL = Math.hypot(px - cxL, py - cy);
+          const dR = Math.hypot(px - cxR, py - cy);
+          const mL = 1 - smoothstep(16.0, 19.5, dL);
+          const mR = 1 - smoothstep(16.0, 19.5, dR);
+          const mBeam = px >= cxL && px <= cxR ? 1 - smoothstep(19.0, 25.5, dy) : 0;
+          const mask = Math.max(mL, mR, mBeam);
+
+          if (mask <= 0.004) {
+            data[idx] = 0;
+            data[idx + 1] = 0;
+            data[idx + 2] = 0;
+            data[idx + 3] = 0;
+          } else if (mask < 0.996) {
+            data[idx + 3] = Math.round(data[idx + 3] * mask);
+          }
+        }
+      }
+      ctx.putImageData(imgData, sx, sy);
+    }
+
+    const cleanTex = new THREE.CanvasTexture(canvas);
+    cleanTex.colorSpace = THREE.SRGBColorSpace;
+    cleanTex.magFilter = THREE.LinearFilter;
+    cleanTex.minFilter = THREE.LinearFilter;
+    cleanTex.wrapS = THREE.ClampToEdgeWrapping;
+    cleanTex.wrapT = THREE.ClampToEdgeWrapping;
+    cleanTex.generateMipmaps = false;
+    cleanTex.needsUpdate = true;
+    this.proceduralTextures.set(cacheKey, cleanTex);
+    return cleanTex;
+  }
+
   public getFloatingTextTexture(text: string, color: string): FloatingTextTextureEntry {
     const key = `${color}|${text}`;
     const existing = this.floatingTextCache.get(key);
