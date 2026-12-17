@@ -36,6 +36,10 @@ export function GameHud({
   const shieldRatio = hud.maxHp > 0 ? Math.min(1, hud.shield / hud.maxHp) : 0;
 
   const botSpec = hud.bot ? getHeroSpec(hud.bot.heroId) : null;
+  const copiedKakashiSkill =
+    hud.heroId === 'kakashi' && hud.kakashiBorrowedHeroId
+      ? getHeroSpec(hud.kakashiBorrowedHeroId).skills.e
+      : null;
 
   return (
     <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-4 md:p-5">
@@ -335,7 +339,7 @@ export function GameHud({
           hud.apocCastBurstCount > 0 ||
           hud.narutoShots > 0 ||
           hud.narutoNineTailsActive ||
-          hud.kakashiQShots > 0 ||
+          hud.kakashiBorrowedHeroId !== null ||
           hud.kakashiEmpowerActive ||
           hud.kakashiStacks > 0 ||
           hud.kakashiKamuiActive ||
@@ -377,24 +381,24 @@ export function GameHud({
                 Cửu Vĩ Cuồng Nộ
               </span>
             )}
-            {hud.kakashiQShots > 0 && (
+            {copiedKakashiSkill && (
               <span className="px-2 py-0.5 rounded bg-red-950/90 border border-red-400/70 text-red-300">
-                Sharingan ×{hud.kakashiQShots}
+                Đã sao chép: {copiedKakashiSkill.shortName} ({formatKeyCodeLabel(keyBindings.skillQ)} · 0 MP)
               </span>
             )}
             {hud.kakashiEmpowerActive && (
               <span className="px-2 py-0.5 rounded bg-sky-950/90 border border-sky-400/70 text-sky-300">
-                Lôi Ảnh Tập Kích
+                Lôi Độn Thuật
               </span>
             )}
             {hud.kakashiKamuiActive && (
               <span className="px-2 py-0.5 rounded bg-indigo-950/90 border border-indigo-400/70 text-indigo-300">
-                Kamui Hút Xoáy
+                Kamui ({formatKeyCodeLabel(keyBindings.skillE)} để hủy)
               </span>
             )}
             {hud.kakashiStacks > 0 && (
               <span className="px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-400/70 text-cyan-300">
-                Sao Chép ×{hud.kakashiStacks} (+{hud.kakashiStacks * 10}%)
+                Ấn Ký Thần Uy ×{hud.kakashiStacks} (+{hud.kakashiStacks * 5}%)
               </span>
             )}
             {hud.parryActive && (
@@ -460,7 +464,7 @@ export function GameHud({
             {hud.auraActive &&
               !hud.narutoNineTailsActive &&
               !hud.kakashiEmpowerActive &&
-              hud.kakashiQShots === 0 &&
+              hud.kakashiBorrowedHeroId === null &&
               !hud.doraemonFlightActive &&
               !hud.doraemonPortalActive &&
               !hud.luffyChanneling &&
@@ -483,11 +487,19 @@ export function GameHud({
         >
           {(['q', 'e', 'r'] as const).map((slot) => {
             const sk = spec.skills[slot];
+            const borrowedE =
+              hud.heroId === 'kakashi' && slot === 'q' && hud.kakashiBorrowedHeroId
+                ? getHeroSpec(hud.kakashiBorrowedHeroId).skills.e
+                : null;
+            const isKamuiRecast = hud.heroId === 'kakashi' && slot === 'e' && hud.kakashiKamuiActive;
+            const displayShortName = borrowedE ? borrowedE.shortName : isKamuiRecast ? 'Hủy Kamui' : sk.shortName;
             const cost = getRpgEffectiveSkillCost(
               {
                 heroId: hud.heroId,
                 sasukeIndraReadyTimer: hud.sasukeIndraReady ? 1 : 0,
                 sasukeCounterMarkTimer: hud.sasukeCounterReady ? 1 : 0,
+                kakashiBorrowedHeroId: hud.kakashiBorrowedHeroId,
+                kakashiKamuiActive: hud.kakashiKamuiActive,
               },
               slot
             );
@@ -501,15 +513,19 @@ export function GameHud({
                 : slot === 'e'
                   ? hud.eRechargeTimer
                   : hud.rRechargeTimer;
-            const iconUrl =
-              hud.heroId === 'zoro' && zoroSkin
+            const iconUrl = borrowedE
+              ? borrowedE.iconUrl ?? spec.avatarUrl
+              : hud.heroId === 'zoro' && zoroSkin
                 ? slot === 'q'
                   ? zoroSkin.iconQUrl
                   : slot === 'e'
                     ? zoroSkin.iconEUrl
                     : sk.iconUrl
                 : sk.iconUrl ?? spec.avatarUrl;
-            const onCd = cd > 0 || (maxCharges > 1 && charges <= 0);
+            const onCd =
+              !borrowedE && !isKamuiRecast && (cd > 0 || (maxCharges > 1 && charges <= 0));
+            const needsCopyTarget =
+              hud.heroId === 'kakashi' && slot === 'q' && !borrowedE && !onCd && !hud.kakashiCopyReady;
             const noMana = hud.mana < cost && !(hud.heroId === 'zoro' && slot === 'r' && hud.reflectCharges > 0);
             const boundCode =
               slot === 'q'
@@ -523,16 +539,20 @@ export function GameHud({
               <div
                 key={slot}
                 className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded border flex flex-col items-center justify-center overflow-hidden ${
-                  onCd || noMana
-                    ? 'border-white/15 bg-[#09101a]/90 opacity-85'
-                    : 'border-[#3bf0e4]/50 bg-[#122032]/90'
+                  needsCopyTarget
+                    ? 'border-amber-400/25 bg-[#09101a]/90 opacity-75'
+                    : onCd || noMana
+                      ? 'border-white/15 bg-[#09101a]/90 opacity-85'
+                      : 'border-[#3bf0e4]/50 bg-[#122032]/90'
                 }`}
               >
                 {iconUrl ? (
                   <img
                     src={iconUrl}
-                    alt={sk.shortName}
-                    className={`absolute inset-0 w-full h-full object-cover ${onCd ? 'opacity-25' : 'opacity-55'}`}
+                    alt={displayShortName}
+                    className={`absolute inset-0 w-full h-full object-cover ${
+                      onCd ? 'opacity-25' : needsCopyTarget ? 'opacity-25 grayscale' : 'opacity-55'
+                    }`}
                   />
                 ) : null}
                 <div
@@ -544,9 +564,15 @@ export function GameHud({
                     {keyLabel}
                   </span>
                   <span className="text-[8px] sm:text-[9px] font-semibold text-[#dbeafe] leading-tight truncate max-w-[44px] sm:max-w-[50px]">
-                    {sk.shortName}
+                    {displayShortName}
                   </span>
-                  <span className="text-[8px] sm:text-[9px] text-[#7dd3fc] tabular-nums">{cost}MP</span>
+                  <span
+                    className={`text-[8px] sm:text-[9px] tabular-nums ${
+                      needsCopyTarget ? 'font-bold text-amber-300' : 'text-[#7dd3fc]'
+                    }`}
+                  >
+                    {needsCopyTarget ? 'Cần MT' : `${cost}MP`}
+                  </span>
                 </div>
 
                 {maxCharges > 1 && (

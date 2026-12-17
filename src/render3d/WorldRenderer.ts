@@ -366,6 +366,12 @@ interface ZoneVisualRig {
   innerMat: THREE.MeshBasicMaterial;
   pulseMesh: THREE.Mesh;
   pulseMat: THREE.MeshBasicMaterial;
+  kamuiDome?: THREE.Mesh;
+  kamuiDomeMat?: THREE.MeshBasicMaterial;
+  kamuiRingA?: THREE.Mesh;
+  kamuiRingAMat?: THREE.MeshBasicMaterial;
+  kamuiRingB?: THREE.Mesh;
+  kamuiRingBMat?: THREE.MeshBasicMaterial;
 }
 
 interface SkillEffectVisualRig {
@@ -639,6 +645,7 @@ export class WorldRenderer {
   private afterImagePool: AfterImageVisualRig[] = [];
   private zonePool: ZoneVisualRig[] = [];
   private sasukeDecoyPool: ActorVisualRig[] = [];
+  private kakashiWoodPool: THREE.Group[] = [];
   private skillPool: SkillEffectVisualRig[] = [];
   private floatTextPool: FloatingTextVisualRig[] = [];
   private particleInstMesh: THREE.InstancedMesh;
@@ -2997,7 +3004,7 @@ export class WorldRenderer {
     camYaw: number,
     showTeamRing: boolean
   ): void {
-    if (!actor || actor.hp <= 0) {
+    if (!actor || actor.hp <= 0 || actor.kakashiVanishActive) {
       rig.sprite.visible = false;
       rig.shadow.visible = false;
       rig.ring.visible = false;
@@ -3028,10 +3035,14 @@ export class WorldRenderer {
     rig.material.map = tex;
     if (actor.flashTimer > 0) {
       rig.material.color.setHex(0xff4d6d);
+    } else if (actor.kakashiStasisActive) {
+      rig.material.color.setHex(0x818cf8);
     } else if (actor.stunTimer > 0) {
       rig.material.color.setHex(0x93c5fd);
     } else if (actor.rootTimer > 0) {
       rig.material.color.setHex(0x67e8f9);
+    } else if (actor.kakashiStealthActive) {
+      rig.material.color.setHex(0x7dd3fc);
     } else if (actor.sasukeStealthActive) {
       rig.material.color.setHex(0xc4b5fd);
     } else {
@@ -3042,11 +3053,15 @@ export class WorldRenderer {
         ? 0.52 + 0.09 * Math.sin(this.simTime * 11)
         : 0;
     rig.material.opacity =
-      actor.heroId === 'doraemon' && actor.doraemonPortalActive
-        ? 0.68
-        : actor.sasukeStealthActive
-          ? 0.44
-          : 1;
+      actor.kakashiStealthActive
+        ? actor.isBot
+          ? 0.18
+          : 0.42
+        : actor.heroId === 'doraemon' && actor.doraemonPortalActive
+          ? 0.68
+          : actor.sasukeStealthActive
+            ? 0.44
+            : 1;
 
     rig.sprite.visible = true;
     rig.sprite.center.set(0.5, clip.anchorY);
@@ -3074,6 +3089,8 @@ export class WorldRenderer {
       actor.sasukeSusanooActive ||
       actor.sasukeCounterStanceActive ||
       actor.sasukeStealthActive ||
+      actor.kakashiStealthActive ||
+      actor.kakashiStasisActive ||
       actor.sasukeWards > 0 ||
       actor.rootTimer > 0 ||
       hasPortalPostIframe
@@ -3124,6 +3141,14 @@ export class WorldRenderer {
       } else if (actor.heroId === 'naruto' && actor.auraActive) {
         rig.ringMaterial.color.setHex(0xf97316);
         rig.ringMaterial.opacity = 0.72 + 0.18 * Math.sin(this.simTime * 10);
+      } else if (actor.kakashiStasisActive) {
+        rig.ringMaterial.color.setHex(0x818cf8);
+        rig.ringMaterial.opacity = 0.78 + 0.16 * Math.sin(this.simTime * 10);
+        rig.ring.scale.setScalar(1.42);
+      } else if (actor.heroId === 'kakashi' && actor.kakashiStealthActive) {
+        rig.ringMaterial.color.setHex(0x38bdf8);
+        rig.ringMaterial.opacity = actor.isBot ? 0.16 : 0.62 + 0.14 * Math.sin(this.simTime * 10);
+        rig.ring.scale.setScalar(1.36);
       } else if (actor.heroId === 'kakashi' && actor.auraActive) {
         rig.ringMaterial.color.setHex(0x38bdf8);
         rig.ringMaterial.opacity = 0.74 + 0.2 * Math.sin(this.simTime * 12);
@@ -3235,6 +3260,8 @@ export class WorldRenderer {
       rig.material.map = this.spriteBank.getEnemyTexture(en.kind, anim, frameIndex);
       if (en.flashTimer > 0) {
         rig.material.color.setHex(0xff4d6d);
+      } else if (en.stasisActive) {
+        rig.material.color.setHex(0x818cf8);
       } else if (en.stunTimer > 0) {
         rig.material.color.setHex(0x93c5fd);
       } else if (en.rootTimer > 0) {
@@ -3710,6 +3737,12 @@ export class WorldRenderer {
     let bestFlashY = 0;
     let bestFlashZ = 0;
 
+    const hideKamuiMeshes = (r: ZoneVisualRig) => {
+      if (r.kamuiDome) r.kamuiDome.visible = false;
+      if (r.kamuiRingA) r.kamuiRingA.visible = false;
+      if (r.kamuiRingB) r.kamuiRingB.visible = false;
+    };
+
     for (let i = 0; i < zones.length; i++) {
       const z = zones[i];
       const rig = this.getOrCreateZoneRig(i);
@@ -3720,7 +3753,11 @@ export class WorldRenderer {
         rig.mesh.visible = false;
         rig.innerMesh.visible = false;
         rig.pulseMesh.visible = false;
+        hideKamuiMeshes(rig);
         continue;
+      }
+      if (z.kind !== 'kakashiKamui') {
+        hideKamuiMeshes(rig);
       }
 
       const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
@@ -3811,19 +3848,98 @@ export class WorldRenderer {
         rig.pulseMat.color.setHex(0xfef08a);
         rig.pulseMat.opacity = (1 - ripple) * 0.44 * fade;
       } else if (z.kind === 'kakashiKamui') {
-        const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
-        const ripple = (this.simTime * 1.55) % 1;
-        rig.mesh.scale.setScalar(r3d);
-        rig.material.color.setHex(0x818cf8);
-        rig.material.opacity = (0.46 + 0.12 * Math.sin(this.simTime * 12 + z.id)) * fade;
+        if (!rig.kamuiDome) {
+          rig.kamuiDomeMat = new THREE.MeshBasicMaterial({
+            color: 0x6366f1,
+            transparent: true,
+            opacity: 0.28,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+          });
+          rig.kamuiDome = new THREE.Mesh(
+            new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.58),
+            rig.kamuiDomeMat
+          );
+          rig.kamuiDome.renderOrder = 5;
+          this.vfxGroup.add(rig.kamuiDome);
 
-        rig.innerMesh.scale.setScalar(r3d * 0.98);
-        rig.innerMat.color.setHex(0x312e81);
-        rig.innerMat.opacity = (0.08 + 0.03 * Math.sin(this.simTime * 9 + z.id)) * fade;
+          rig.kamuiRingAMat = new THREE.MeshBasicMaterial({
+            color: 0x818cf8,
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          rig.kamuiRingA = new THREE.Mesh(new THREE.TorusGeometry(1, 0.024, 8, 48), rig.kamuiRingAMat);
+          rig.kamuiRingA.renderOrder = 6;
+          this.vfxGroup.add(rig.kamuiRingA);
 
-        rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
-        rig.pulseMat.color.setHex(0x38bdf8);
-        rig.pulseMat.opacity = (1 - ripple) * 0.56 * fade;
+          rig.kamuiRingBMat = new THREE.MeshBasicMaterial({
+            color: 0xc084fc,
+            transparent: true,
+            opacity: 0.78,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          rig.kamuiRingB = new THREE.Mesh(new THREE.TorusGeometry(1, 0.022, 8, 48), rig.kamuiRingBMat);
+          rig.kamuiRingB.renderOrder = 6;
+          this.vfxGroup.add(rig.kamuiRingB);
+        }
+
+        if (z.delay > 0) {
+          hideKamuiMeshes(rig);
+          const prog = THREE.MathUtils.clamp(1 - z.delay / 0.25, 0, 1);
+          rig.mesh.scale.setScalar(r3d);
+          rig.material.color.setHex(0x818cf8);
+          rig.material.opacity = 0.52 + prog * 0.3;
+
+          rig.innerMesh.scale.setScalar(r3d * (0.25 + prog * 0.7));
+          rig.innerMat.color.setHex(0x4f46e5);
+          rig.innerMat.opacity = 0.14 + prog * 0.14;
+
+          rig.pulseMesh.scale.setScalar(r3d * (1.05 - prog * 0.6));
+          rig.pulseMat.color.setHex(0x38bdf8);
+          rig.pulseMat.opacity = 0.45 + prog * 0.35;
+        } else {
+          const fade = THREE.MathUtils.clamp(z.life / 0.35, 0, 1);
+          const ripple = (this.simTime * 1.55) % 1;
+          rig.mesh.scale.setScalar(r3d);
+          rig.material.color.setHex(0x818cf8);
+          rig.material.opacity = (0.48 + 0.12 * Math.sin(this.simTime * 12 + z.id)) * fade;
+
+          rig.innerMesh.scale.setScalar(r3d * 0.98);
+          rig.innerMat.color.setHex(0x312e81);
+          rig.innerMat.opacity = (0.1 + 0.03 * Math.sin(this.simTime * 9 + z.id)) * fade;
+
+          rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
+          rig.pulseMat.color.setHex(0x38bdf8);
+          rig.pulseMat.opacity = (1 - ripple) * 0.54 * fade;
+
+          rig.kamuiDome.visible = true;
+          rig.kamuiDome.position.set(this.tmp3D.x, groundY + 0.04, this.tmp3D.z);
+          rig.kamuiDome.scale.set(r3d, r3d * 0.82, r3d);
+          rig.kamuiDome.rotation.y = this.simTime * 0.85;
+          if (rig.kamuiDomeMat) {
+            rig.kamuiDomeMat.opacity = (0.22 + 0.06 * Math.sin(this.simTime * 9 + z.id)) * fade;
+          }
+
+          if (rig.kamuiRingA && rig.kamuiRingAMat) {
+            rig.kamuiRingA.visible = true;
+            rig.kamuiRingA.position.set(this.tmp3D.x, groundY + r3d * 0.36, this.tmp3D.z);
+            rig.kamuiRingA.scale.setScalar(r3d * 0.96);
+            rig.kamuiRingA.rotation.set(0.75 + Math.sin(this.simTime * 2.2) * 0.16, this.simTime * 2.1, 0.45);
+            rig.kamuiRingAMat.opacity = 0.78 * fade;
+          }
+
+          if (rig.kamuiRingB && rig.kamuiRingBMat) {
+            rig.kamuiRingB.visible = true;
+            rig.kamuiRingB.position.set(this.tmp3D.x, groundY + r3d * 0.42, this.tmp3D.z);
+            rig.kamuiRingB.scale.setScalar(r3d * 0.84);
+            rig.kamuiRingB.rotation.set(-0.85, -this.simTime * 2.7, 0.65);
+            rig.kamuiRingBMat.opacity = 0.68 * fade;
+          }
+        }
       } else if (z.kind === 'doraemonTrap') {
         const fade = THREE.MathUtils.clamp(z.life / 0.4, 0, 1);
         const armed = z.detonated;
@@ -3913,8 +4029,8 @@ export class WorldRenderer {
 
         rig.innerMesh.visible = false;
         rig.pulseMesh.visible = false;
-      } else if (z.kind === 'sasukeDecoy') {
-        // Decoy tank visual + subtle purple ring is rendered cleanly in updateSasukeDecoys()
+      } else if (z.kind === 'sasukeDecoy' || z.kind === 'kakashiWood') {
+        // Decoy visual is rendered cleanly in 3D via updateSasukeDecoys / updateKakashiWoodDecoys
         rig.mesh.visible = false;
         rig.innerMesh.visible = false;
         rig.pulseMesh.visible = false;
@@ -4009,9 +4125,11 @@ export class WorldRenderer {
     this.pendingFlashColor = 0xbae6fd;
 
     for (let i = extraZoneIdx; i < this.zonePool.length; i++) {
-      this.zonePool[i].mesh.visible = false;
-      this.zonePool[i].innerMesh.visible = false;
-      this.zonePool[i].pulseMesh.visible = false;
+      const rig = this.zonePool[i];
+      rig.mesh.visible = false;
+      rig.innerMesh.visible = false;
+      rig.pulseMesh.visible = false;
+      hideKamuiMeshes(rig);
     }
   }
 
@@ -4086,6 +4204,96 @@ export class WorldRenderer {
       rig.ring.visible = false;
       if (rig.hpBg) rig.hpBg.visible = false;
       if (rig.hpFill) rig.hpFill.visible = false;
+    }
+  }
+
+  private updateKakashiWoodDecoys(snap: GameWorldSnapshot): void {
+    let woodIdx = 0;
+    for (let i = 0; i < snap.zones.length; i++) {
+      const z = snap.zones[i];
+      if (z.kind !== 'kakashiWood') continue;
+      let group = this.kakashiWoodPool[woodIdx];
+      if (!group) {
+        group = new THREE.Group();
+        const barkMat = new THREE.MeshStandardMaterial({
+          color: 0x78492a,
+          roughness: 0.88,
+          metalness: 0.05,
+          transparent: true,
+          opacity: 1,
+        });
+        const barkMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 1.55, 14), barkMat);
+        barkMesh.position.y = 0.78;
+        barkMesh.castShadow = true;
+        barkMesh.receiveShadow = true;
+        group.add(barkMesh);
+
+        const capMat = new THREE.MeshStandardMaterial({
+          color: 0xd6b48c,
+          roughness: 0.75,
+          transparent: true,
+          opacity: 1,
+        });
+        const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.04, 14), capMat);
+        topCap.position.y = 1.56;
+        group.add(topCap);
+
+        const bandMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          roughness: 0.5,
+          transparent: true,
+          opacity: 1,
+        });
+        const bandMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.455, 0.465, 0.3, 14), bandMat);
+        bandMesh.position.y = 0.82;
+        group.add(bandMesh);
+
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: this.spriteBank.getContactShadowTexture(),
+          transparent: true,
+          opacity: 0.55,
+          depthWrite: false,
+        });
+        const shadowMesh = new THREE.Mesh(this.shadowGeo, shadowMat);
+        shadowMesh.position.y = 0.03;
+        shadowMesh.scale.set(1.5, 1, 1.15);
+        shadowMesh.renderOrder = 2;
+        group.add(shadowMesh);
+
+        group.userData.mats = [barkMat, capMat, bandMat];
+        group.userData.shadowMat = shadowMat;
+        this.entitiesGroup.add(group);
+        this.kakashiWoodPool[woodIdx] = group;
+      }
+      woodIdx++;
+
+      world2DTo3D(z.x, z.y, this.tmp3D);
+      if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, 10)) {
+        group.visible = false;
+        continue;
+      }
+
+      const groundY = this.resolveWalkableGroundY(this.tmp3D.x, this.tmp3D.z);
+      const age = Math.max(0, z.maxLife - z.life);
+      const popScale = age < 0.18 ? 0.65 + (age / 0.18) * 0.35 : 1;
+      const bounceY = age < 0.22 ? Math.sin((age / 0.22) * Math.PI) * 0.38 : 0;
+      const fade = THREE.MathUtils.clamp(z.life / 0.4, 0, 1);
+
+      group.visible = true;
+      group.position.set(this.tmp3D.x, groundY + bounceY, this.tmp3D.z);
+      group.rotation.set(0.08, (z.facingAngle ?? 0) * 0.5, -0.06);
+      group.scale.setScalar(popScale);
+
+      const mats = group.userData.mats as THREE.MeshStandardMaterial[];
+      for (let m = 0; m < mats.length; m++) {
+        mats[m].opacity = fade;
+      }
+      const shadowMat = group.userData.shadowMat as THREE.MeshBasicMaterial;
+      shadowMat.opacity = 0.55 * fade;
+    }
+
+    for (let i = woodIdx; i < this.kakashiWoodPool.length; i++) {
+      this.kakashiWoodPool[i].visible = false;
     }
   }
 
@@ -4442,7 +4650,10 @@ export class WorldRenderer {
       rig.mesh.visible = true;
       rig.mesh.scale.set(wM, hM, 1);
 
-      if (GROUND_SKILL_ANIMS.has(fx.anim)) {
+      const isFlatGround =
+        GROUND_SKILL_ANIMS.has(fx.anim) && !(fx.tankId === '10000055' && fx.anim === 'slow01');
+
+      if (isFlatGround) {
         const isHorizontalBeam = HORIZONTAL_BEAM_ANIMS.has(fx.anim);
         const alpha = DIRECTIONAL_ANIMS.has(fx.anim)
           ? isHorizontalBeam
@@ -4492,6 +4703,37 @@ export class WorldRenderer {
           rig.mesh.renderOrder = isDoraemonFlightHalo ? 6 : 3;
           rig.crossMeshA.visible = false;
           rig.crossMeshB.visible = false;
+        }
+      } else if (fx.tankId === '10000055' && fx.anim === 'si_fuzhirenzhe_r02') {
+        // Vertical 3D crossed lightning pillar anchored at ground level
+        const pillarY = groundY + hM * 0.48;
+        rig.material.blending = THREE.AdditiveBlending;
+
+        rig.mesh.position.set(this.tmp3D.x, pillarY, this.tmp3D.z);
+        rig.mesh.rotation.order = 'YXZ';
+        rig.mesh.rotation.set(0, fx.angle + Math.PI / 4, 0);
+        rig.mesh.scale.set(wM, hM, 1);
+        rig.mesh.renderOrder = 6;
+
+        rig.crossMeshA.visible = true;
+        rig.crossMeshA.position.set(this.tmp3D.x, pillarY, this.tmp3D.z);
+        rig.crossMeshA.rotation.order = 'YXZ';
+        rig.crossMeshA.rotation.set(0, fx.angle + (3 * Math.PI) / 4, 0);
+        rig.crossMeshA.scale.set(wM, hM, 1);
+        rig.crossMeshA.renderOrder = 6;
+
+        rig.crossMeshB.visible = false;
+
+        if (fx.elapsed < 0.45) {
+          const strikeFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.45), 1.3);
+          const flash = 8.0 * strikeFade;
+          if (flash > bestFlashIntensity) {
+            bestFlashIntensity = flash;
+            bestFlashX = this.tmp3D.x;
+            bestFlashY = groundY + 2.8;
+            bestFlashZ = this.tmp3D.z;
+            bestFlashColor = 0x38bdf8;
+          }
         }
       } else if (fx.isSpherical) {
         // Render spherical energy orbs/explosions with 3 orthogonal crossed planes (horizontal XZ + 2 perpendicular vertical planes)
@@ -5269,6 +5511,7 @@ export class WorldRenderer {
     this.updateActorRig(this.playerRig, snap.player, camYaw, Boolean(snap.bot));
     this.updateActorRig(this.botRig, snap.bot, camYaw, true);
     this.updateSasukeDecoys(snap, camYaw);
+    this.updateKakashiWoodDecoys(snap);
     this.updateEnemies(snap.enemies);
     this.updateChests(snap);
     this.updateProjectiles(snap);
@@ -5400,6 +5643,8 @@ export class WorldRenderer {
     this.debugOverlayInst = null;
     this.debugLines = null;
     this.skillPool.length = 0;
+    this.kakashiWoodPool.length = 0;
+    this.sasukeDecoyPool.length = 0;
     this.bulletSheetPool.length = 0;
     this.floatTextPool.length = 0;
     this.terrainMeshes.length = 0;

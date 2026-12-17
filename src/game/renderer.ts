@@ -634,6 +634,62 @@ export class GameRenderer {
         ctx.fillStyle = '#38bdf8';
         ctx.fillRect(-barW * 0.5, -45, barW * ratio, 5);
         ctx.restore();
+      } else if (z.kind === 'kakashiKamui') {
+        const fade = Math.min(1, z.life / 0.35);
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        if (z.delay > 0) {
+          const prog = 1 - Math.max(0, z.delay / 0.25);
+          ctx.fillStyle = 'rgba(79, 70, 229, 0.14)';
+          ctx.beginPath();
+          ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#818cf8';
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([10, 6]);
+          ctx.beginPath();
+          ctx.arc(0, 0, z.radius * (1 - prog * 0.2), time * 3, time * 3 + Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          ctx.globalAlpha = fade * 0.85;
+          ctx.fillStyle = 'rgba(79, 70, 229, 0.22)';
+          ctx.beginPath();
+          ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#818cf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, z.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(0, 0, z.radius * 0.65, -time * 2.5, -time * 2.5 + Math.PI * 1.35);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (z.kind === 'kakashiWood') {
+        const fade = Math.min(1, z.life / 0.35);
+        ctx.save();
+        ctx.translate(z.x, z.y);
+        ctx.globalAlpha = fade;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 16, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#78492a';
+        ctx.strokeStyle = '#3e2313';
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(-10, -14, 20, 22);
+        ctx.strokeRect(-10, -14, 20, 22);
+        ctx.fillStyle = '#d6b48c';
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 10, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(-10, -5, 20, 4);
+        ctx.restore();
       }
     }
   }
