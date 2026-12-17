@@ -370,3 +370,5 @@ Generated from `src/catalog/tanks/catalogData.ts`, `src/catalog/tanks/registry.t
 - Empty sound entries above mean the current game catalog does not map a standalone sound file for that action; no substitute sound has been assigned.
 - Kakashi's native manifest references `zh_CN/sound/tank/hitbody.mp3`, which is absent from the source tree. The only matching filename found in the original resource tree is `www/rez/zh_CN/sound/death/hitbody.mp3`; it has a different logical path and is left unlinked.
 
+## Animation sprite for character:
+- Thêm animate của 2 nhân vật kakashi và naruto vào game, source tại ..\public\character_animate

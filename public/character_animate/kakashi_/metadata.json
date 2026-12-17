@@ -1,0 +1,291 @@
+{
+  "group_id": "a4d0f0c2-9cbc-410d-b4b5-4e4f5bedf2f8",
+  "states": [
+    {
+      "character": {
+        "id": "9dc26b67-e73b-4016-982b-6634c3fa21d9",
+        "name": "Idle",
+        "prompt": "Create a high-quality 2D pixel art character sprite of Kakashi Hatake from Naruto.  - Silver spiky hair, iconic Leaf Village forehead protector. - Dark blue ninja mask covering the lower half of his face. - One visible calm dark eye, the other eye covered by his tilted headband. - Wearing a dark navy shinobi outfit, green tactical flak vest, fingerless gloves, and ninja sandals. - Standing upright in a confident combat-ready pose. - Full body, facing slightly toward the camera. - Detailed pixel art, clean outlines, carefully shaded pixels, vibrant anime colors. - Classic Naruto anime character design. - Game-ready 2D sprite, consistent proportions. - Transparent background, centered character. - No text, no watermark, no scenery, no extra characters.",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-16T04:59:56.833621+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Running": {
+            "east": [
+              "Idle/animations/Running/east/frame_000.png",
+              "Idle/animations/Running/east/frame_001.png",
+              "Idle/animations/Running/east/frame_002.png",
+              "Idle/animations/Running/east/frame_003.png",
+              "Idle/animations/Running/east/frame_004.png",
+              "Idle/animations/Running/east/frame_005.png",
+              "Idle/animations/Running/east/frame_006.png",
+              "Idle/animations/Running/east/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Running/south-east/frame_000.png",
+              "Idle/animations/Running/south-east/frame_001.png",
+              "Idle/animations/Running/south-east/frame_002.png",
+              "Idle/animations/Running/south-east/frame_003.png",
+              "Idle/animations/Running/south-east/frame_004.png",
+              "Idle/animations/Running/south-east/frame_005.png",
+              "Idle/animations/Running/south-east/frame_006.png",
+              "Idle/animations/Running/south-east/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Running/south/frame_000.png",
+              "Idle/animations/Running/south/frame_001.png",
+              "Idle/animations/Running/south/frame_002.png",
+              "Idle/animations/Running/south/frame_003.png",
+              "Idle/animations/Running/south/frame_004.png",
+              "Idle/animations/Running/south/frame_005.png",
+              "Idle/animations/Running/south/frame_006.png",
+              "Idle/animations/Running/south/frame_007.png"
+            ],
+            "west": [
+              "Idle/animations/Running/west/frame_000.png",
+              "Idle/animations/Running/west/frame_001.png",
+              "Idle/animations/Running/west/frame_002.png",
+              "Idle/animations/Running/west/frame_003.png",
+              "Idle/animations/Running/west/frame_004.png",
+              "Idle/animations/Running/west/frame_005.png",
+              "Idle/animations/Running/west/frame_006.png",
+              "Idle/animations/Running/west/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Running/north-east/frame_000.png",
+              "Idle/animations/Running/north-east/frame_001.png",
+              "Idle/animations/Running/north-east/frame_002.png",
+              "Idle/animations/Running/north-east/frame_003.png",
+              "Idle/animations/Running/north-east/frame_004.png",
+              "Idle/animations/Running/north-east/frame_005.png",
+              "Idle/animations/Running/north-east/frame_006.png",
+              "Idle/animations/Running/north-east/frame_007.png"
+            ],
+            "north-west": [
+              "Idle/animations/Running/north-west/frame_000.png",
+              "Idle/animations/Running/north-west/frame_001.png",
+              "Idle/animations/Running/north-west/frame_002.png",
+              "Idle/animations/Running/north-west/frame_003.png",
+              "Idle/animations/Running/north-west/frame_004.png",
+              "Idle/animations/Running/north-west/frame_005.png",
+              "Idle/animations/Running/north-west/frame_006.png",
+              "Idle/animations/Running/north-west/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Running/north/frame_000.png",
+              "Idle/animations/Running/north/frame_001.png",
+              "Idle/animations/Running/north/frame_002.png",
+              "Idle/animations/Running/north/frame_003.png",
+              "Idle/animations/Running/north/frame_004.png",
+              "Idle/animations/Running/north/frame_005.png",
+              "Idle/animations/Running/north/frame_006.png",
+              "Idle/animations/Running/north/frame_007.png"
+            ],
+            "south-west": [
+              "Idle/animations/Running/south-west/frame_000.png",
+              "Idle/animations/Running/south-west/frame_001.png",
+              "Idle/animations/Running/south-west/frame_002.png",
+              "Idle/animations/Running/south-west/frame_003.png",
+              "Idle/animations/Running/south-west/frame_004.png",
+              "Idle/animations/Running/south-west/frame_005.png",
+              "Idle/animations/Running/south-west/frame_006.png",
+              "Idle/animations/Running/south-west/frame_007.png"
+            ]
+          },
+          "Create_a_spectacular_2D_pixel_art_Chidori_skill_ef": {
+            "north": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north/frame_008.png"
+            ],
+            "south": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-east/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-east/frame_008.png"
+            ],
+            "south-west": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/south-west/frame_008.png"
+            ],
+            "west": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/west/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/east/frame_008.png"
+            ],
+            "north-west": [
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_000.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_001.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_002.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_003.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_004.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_005.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_006.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_007.png",
+              "Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/north-west/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "south-west": [
+              "Idle/animations/Idle/south-west/frame_000.png",
+              "Idle/animations/Idle/south-west/frame_001.png",
+              "Idle/animations/Idle/south-west/frame_002.png",
+              "Idle/animations/Idle/south-west/frame_003.png",
+              "Idle/animations/Idle/south-west/frame_004.png",
+              "Idle/animations/Idle/south-west/frame_005.png",
+              "Idle/animations/Idle/south-west/frame_006.png",
+              "Idle/animations/Idle/south-west/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ],
+            "west": [
+              "Idle/animations/Idle/west/frame_000.png",
+              "Idle/animations/Idle/west/frame_001.png",
+              "Idle/animations/Idle/west/frame_002.png",
+              "Idle/animations/Idle/west/frame_003.png",
+              "Idle/animations/Idle/west/frame_004.png",
+              "Idle/animations/Idle/west/frame_005.png",
+              "Idle/animations/Idle/west/frame_006.png",
+              "Idle/animations/Idle/west/frame_007.png"
+            ],
+            "north-west": [
+              "Idle/animations/Idle/north-west/frame_000.png",
+              "Idle/animations/Idle/north-west/frame_001.png",
+              "Idle/animations/Idle/north-west/frame_002.png",
+              "Idle/animations/Idle/north-west/frame_003.png",
+              "Idle/animations/Idle/north-west/frame_004.png",
+              "Idle/animations/Idle/north-west/frame_005.png",
+              "Idle/animations/Idle/north-west/frame_006.png",
+              "Idle/animations/Idle/north-west/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T00:05:54.255423"
+}

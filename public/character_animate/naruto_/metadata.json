@@ -1,0 +1,291 @@
+{
+  "group_id": "f3581467-a39d-4c7a-840e-a087c24a01bb",
+  "states": [
+    {
+      "character": {
+        "id": "74944d50-237e-4f93-af1c-732971491242",
+        "name": "Idle",
+        "prompt": "**PROMPT: NARUTO UZUMAKI \u2013 2D GAME CHARACTER**  Create a high-quality 2D anime game character sprite of Naruto Uzumaki from Naruto Shippuden.  **Character appearance:** - Young male ninja, recognizable Naruto Uzumaki. - Spiky bright blond hair. - Blue eyes with three whisker-like marks on each cheek. - Iconic orange and black ninja outfit. - Black forehead protector with the Hidden Leaf Village symbol. - Black ninja sandals. - Kunai pouch attached to the waist. - Confident, energetic and determined expression.  **Art style:** - Premium anime fighting game character design. - High-quality Japanese anime illustration. - Clean, sharp line art. - Beautiful cel shading with detailed highlights and shadows. - Vibrant orange, black and blue color palette. - Consistent anatomy and character proportions. - Professional 2D action RPG / MOBA character artwork.  **Pose and composition:** - Full body character. - Standing combat-ready idle pose. - Slightly bent knees. - One hand positioned forward, ready to perform a jutsu. - Other hand prepared to summon a Rasengan. - Three-quarter front view. - Entire body visible, including feet and hair.  **Technical requirements:** - Character isolated on transparent background. - No environment, no scenery. - No text, no watermark. - Clean silhouette. - High resolution. - Suitable for 2D skeletal rigging and sprite animation. - Preserve recognizable Naruto character identity.  **Output:** One complete, high-quality 2D game character illustration.",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-15T00:20:42.306106+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl": {
+            "south": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south/frame_008.png"
+            ],
+            "north": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north/frame_008.png"
+            ],
+            "north-east": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-east/frame_008.png"
+            ],
+            "south-east": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-east/frame_008.png"
+            ],
+            "south-west": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/south-west/frame_008.png"
+            ],
+            "west": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/west/frame_008.png"
+            ],
+            "north-west": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/north-west/frame_008.png"
+            ],
+            "east": [
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_000.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_001.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_002.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_003.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_004.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_005.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_006.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_007.png",
+              "Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/east/frame_008.png"
+            ]
+          },
+          "Running": {
+            "north-east": [
+              "Idle/animations/Running/north-east/frame_000.png",
+              "Idle/animations/Running/north-east/frame_001.png",
+              "Idle/animations/Running/north-east/frame_002.png",
+              "Idle/animations/Running/north-east/frame_003.png",
+              "Idle/animations/Running/north-east/frame_004.png",
+              "Idle/animations/Running/north-east/frame_005.png",
+              "Idle/animations/Running/north-east/frame_006.png",
+              "Idle/animations/Running/north-east/frame_007.png"
+            ],
+            "west": [
+              "Idle/animations/Running/west/frame_000.png",
+              "Idle/animations/Running/west/frame_001.png",
+              "Idle/animations/Running/west/frame_002.png",
+              "Idle/animations/Running/west/frame_003.png",
+              "Idle/animations/Running/west/frame_004.png",
+              "Idle/animations/Running/west/frame_005.png",
+              "Idle/animations/Running/west/frame_006.png",
+              "Idle/animations/Running/west/frame_007.png"
+            ],
+            "north-west": [
+              "Idle/animations/Running/north-west/frame_000.png",
+              "Idle/animations/Running/north-west/frame_001.png",
+              "Idle/animations/Running/north-west/frame_002.png",
+              "Idle/animations/Running/north-west/frame_003.png",
+              "Idle/animations/Running/north-west/frame_004.png",
+              "Idle/animations/Running/north-west/frame_005.png",
+              "Idle/animations/Running/north-west/frame_006.png",
+              "Idle/animations/Running/north-west/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Running/north/frame_000.png",
+              "Idle/animations/Running/north/frame_001.png",
+              "Idle/animations/Running/north/frame_002.png",
+              "Idle/animations/Running/north/frame_003.png",
+              "Idle/animations/Running/north/frame_004.png",
+              "Idle/animations/Running/north/frame_005.png",
+              "Idle/animations/Running/north/frame_006.png",
+              "Idle/animations/Running/north/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Running/east/frame_000.png",
+              "Idle/animations/Running/east/frame_001.png",
+              "Idle/animations/Running/east/frame_002.png",
+              "Idle/animations/Running/east/frame_003.png",
+              "Idle/animations/Running/east/frame_004.png",
+              "Idle/animations/Running/east/frame_005.png",
+              "Idle/animations/Running/east/frame_006.png",
+              "Idle/animations/Running/east/frame_007.png"
+            ],
+            "south": [
+              "Idle/animations/Running/south/frame_000.png",
+              "Idle/animations/Running/south/frame_001.png",
+              "Idle/animations/Running/south/frame_002.png",
+              "Idle/animations/Running/south/frame_003.png",
+              "Idle/animations/Running/south/frame_004.png",
+              "Idle/animations/Running/south/frame_005.png",
+              "Idle/animations/Running/south/frame_006.png",
+              "Idle/animations/Running/south/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Running/south-east/frame_000.png",
+              "Idle/animations/Running/south-east/frame_001.png",
+              "Idle/animations/Running/south-east/frame_002.png",
+              "Idle/animations/Running/south-east/frame_003.png",
+              "Idle/animations/Running/south-east/frame_004.png",
+              "Idle/animations/Running/south-east/frame_005.png",
+              "Idle/animations/Running/south-east/frame_006.png",
+              "Idle/animations/Running/south-east/frame_007.png"
+            ],
+            "south-west": [
+              "Idle/animations/Running/south-west/frame_000.png",
+              "Idle/animations/Running/south-west/frame_001.png",
+              "Idle/animations/Running/south-west/frame_002.png",
+              "Idle/animations/Running/south-west/frame_003.png",
+              "Idle/animations/Running/south-west/frame_004.png",
+              "Idle/animations/Running/south-west/frame_005.png",
+              "Idle/animations/Running/south-west/frame_006.png",
+              "Idle/animations/Running/south-west/frame_007.png"
+            ]
+          },
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ],
+            "north": [
+              "Idle/animations/Idle/north/frame_000.png",
+              "Idle/animations/Idle/north/frame_001.png",
+              "Idle/animations/Idle/north/frame_002.png",
+              "Idle/animations/Idle/north/frame_003.png",
+              "Idle/animations/Idle/north/frame_004.png",
+              "Idle/animations/Idle/north/frame_005.png",
+              "Idle/animations/Idle/north/frame_006.png",
+              "Idle/animations/Idle/north/frame_007.png"
+            ],
+            "south-west": [
+              "Idle/animations/Idle/south-west/frame_000.png",
+              "Idle/animations/Idle/south-west/frame_001.png",
+              "Idle/animations/Idle/south-west/frame_002.png",
+              "Idle/animations/Idle/south-west/frame_003.png",
+              "Idle/animations/Idle/south-west/frame_004.png",
+              "Idle/animations/Idle/south-west/frame_005.png",
+              "Idle/animations/Idle/south-west/frame_006.png",
+              "Idle/animations/Idle/south-west/frame_007.png"
+            ],
+            "west": [
+              "Idle/animations/Idle/west/frame_000.png",
+              "Idle/animations/Idle/west/frame_001.png",
+              "Idle/animations/Idle/west/frame_002.png",
+              "Idle/animations/Idle/west/frame_003.png",
+              "Idle/animations/Idle/west/frame_004.png",
+              "Idle/animations/Idle/west/frame_005.png",
+              "Idle/animations/Idle/west/frame_006.png",
+              "Idle/animations/Idle/west/frame_007.png"
+            ],
+            "east": [
+              "Idle/animations/Idle/east/frame_000.png",
+              "Idle/animations/Idle/east/frame_001.png",
+              "Idle/animations/Idle/east/frame_002.png",
+              "Idle/animations/Idle/east/frame_003.png",
+              "Idle/animations/Idle/east/frame_004.png",
+              "Idle/animations/Idle/east/frame_005.png",
+              "Idle/animations/Idle/east/frame_006.png",
+              "Idle/animations/Idle/east/frame_007.png"
+            ],
+            "north-east": [
+              "Idle/animations/Idle/north-east/frame_000.png",
+              "Idle/animations/Idle/north-east/frame_001.png",
+              "Idle/animations/Idle/north-east/frame_002.png",
+              "Idle/animations/Idle/north-east/frame_003.png",
+              "Idle/animations/Idle/north-east/frame_004.png",
+              "Idle/animations/Idle/north-east/frame_005.png",
+              "Idle/animations/Idle/north-east/frame_006.png",
+              "Idle/animations/Idle/north-east/frame_007.png"
+            ],
+            "south-east": [
+              "Idle/animations/Idle/south-east/frame_000.png",
+              "Idle/animations/Idle/south-east/frame_001.png",
+              "Idle/animations/Idle/south-east/frame_002.png",
+              "Idle/animations/Idle/south-east/frame_003.png",
+              "Idle/animations/Idle/south-east/frame_004.png",
+              "Idle/animations/Idle/south-east/frame_005.png",
+              "Idle/animations/Idle/south-east/frame_006.png",
+              "Idle/animations/Idle/south-east/frame_007.png"
+            ],
+            "north-west": [
+              "Idle/animations/Idle/north-west/frame_000.png",
+              "Idle/animations/Idle/north-west/frame_001.png",
+              "Idle/animations/Idle/north-west/frame_002.png",
+              "Idle/animations/Idle/north-west/frame_003.png",
+              "Idle/animations/Idle/north-west/frame_004.png",
+              "Idle/animations/Idle/north-west/frame_005.png",
+              "Idle/animations/Idle/north-west/frame_006.png",
+              "Idle/animations/Idle/north-west/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T00:18:22.136289"
+}
