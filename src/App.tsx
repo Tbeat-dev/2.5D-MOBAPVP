@@ -144,6 +144,8 @@ const INITIAL_HUD: HUDState = {
   narutoShots: 0,
   narutoNineTailsActive: false,
   kakashiQShots: 0,
+  kakashiBorrowedHeroId: null,
+  kakashiCopyReady: false,
   kakashiEmpowerActive: false,
   kakashiStacks: 0,
   kakashiKamuiActive: false,

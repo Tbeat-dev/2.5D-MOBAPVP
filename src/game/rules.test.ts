@@ -40,6 +40,7 @@ import {
   buildWorldData,
   computeApocMissileDamage,
   computeBlinkDestination,
+  computeKakashiSkillPassiveTrueDamage,
   computeLuffyPushCollisionDamage,
   computeMeleeDamage,
   computeNarutoEnhancedShotDamage,
@@ -51,9 +52,12 @@ import {
   createWaveEnemies,
   DEFAULT_ATTACK_SPEED_MULT,
   endDoraemonFlight,
+  findKakashiCopyTarget,
   getComboStepStats,
+  getDoraemonTrapLineAngle,
   getHeroBasicAttackCooldown,
   getKakashiBasicComboSpec,
+  getKakashiEffectivePower,
   getKakashiSkillMultiplier,
   getNarutoBasicComboSpec,
   getRpgEffectiveSkillCost,
@@ -63,6 +67,7 @@ import {
   grantSasukeWards,
   isMeleeDuelistHero,
   isPointInCone,
+  KAKASHI_COPY_RANGE,
   isPointInsideObstacle,
   isPointInStrip,
   isTargetInMeleeArc,
@@ -135,8 +140,8 @@ test('5 tanks initialize authentic charges, tankIds, and Chopper passive shield'
   assert.equal(kakashi.maxHp, 100);
   assert.equal(kakashi.maxMana, 150);
   assert.equal(kakashi.baseDamage, 24);
-  assert.equal(kakashi.qMaxCd, 6);
-  assert.equal(kakashi.eMaxCd, 25);
+  assert.equal(kakashi.qMaxCd, 7);
+  assert.equal(kakashi.eMaxCd, 30);
   assert.equal(kakashi.rMaxCd, 8);
   assert.equal(kakashi.kakashiEnergyTimer, 1.0);
   assert.equal(PLAYABLE_HERO_ORDER[6], 'kakashi');
@@ -669,9 +674,11 @@ test('Kakashi kit: 3-hit melee combo, mastery stacks, PvP bot AI, Kamui expiry, 
   const world = buildWorldData();
   const kakashi = createInitialPlayer('kakashi');
 
-  assert.equal(getRpgSkillCost('kakashi', 'q'), 25);
+  assert.equal(getRpgSkillCost('kakashi', 'q'), 10);
   assert.equal(getRpgSkillCost('kakashi', 'e'), 75);
   assert.equal(getRpgSkillCost('kakashi', 'r'), 25);
+  assert.equal(kakashi.qMaxCd, 7);
+  assert.equal(kakashi.eMaxCd, 30);
   assert.equal(isMeleeDuelistHero('kakashi'), true);
   assert.equal(getHeroAccentTint(kakashi), '#38bdf8');
 
@@ -680,7 +687,19 @@ test('Kakashi kit: 3-hit melee combo, mastery stacks, PvP bot AI, Kamui expiry, 
     grantKakashiMasteryStack(kakashi);
   }
   assert.equal(kakashi.kakashiPassiveStacks, 5);
-  assert.ok(Math.abs(getKakashiSkillMultiplier(kakashi.kakashiPassiveStacks) - 1.5) < 1e-6);
+  assert.equal(kakashi.kakashiPassiveTimer, 5.0);
+  assert.ok(Math.abs(getKakashiSkillMultiplier(kakashi.kakashiPassiveStacks) - 1.25) < 1e-6);
+  assert.ok(getKakashiEffectivePower(kakashi) > kakashi.baseDamage);
+  assert.equal(computeKakashiSkillPassiveTrueDamage(40), 20);
+
+  kakashi.kakashiBorrowedHeroId = 'naruto';
+  assert.equal(getRpgEffectiveSkillCost(kakashi, 'q'), 0);
+  kakashi.kakashiBorrowedHeroId = null;
+
+  assert.equal(KAKASHI_COPY_RANGE, 420);
+  const copyEnemy = spawnEnemy(71, 'skeleton', kakashi.x + 200, kakashi.y, 1);
+  const copyTarget = findKakashiCopyTarget(kakashi, 'pve', copyEnemy.x, copyEnemy.y, null, [copyEnemy]);
+  assert.equal(copyTarget?.heroId, 'zoro');
 
   assert.equal(KAKASHI_BASIC_COMBO_SPECS.length, 3);
   assert.equal(getKakashiBasicComboSpec(1).animation, 'buff_leiqie');
@@ -699,19 +718,11 @@ test('Kakashi kit: 3-hit melee combo, mastery stacks, PvP bot AI, Kamui expiry, 
   assert.equal(rDec.wantsR, true);
   assert.equal(rDec.wantsBasic, false);
 
-  // Q shurikens allow ranged basic shots
-  kakashiBot.kakashiQShots = 3;
-  kakashiBot.kakashiQBuffTimer = 6.0;
-  const qShotDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
-  assert.equal(qShotDec.wantsBasic, true);
-  kakashiBot.kakashiQShots = 0;
-  kakashiBot.kakashiQBuffTimer = 0;
-
   // Melee distance uses 3-hit melee combo
   kakashiBot.x = opponent.x + 90;
   const meleeDec = stepPvpBotDecision(kakashiBot, opponent, world.obstacles, [], brain, 0.016);
   assert.equal(meleeDec.wantsBasic, true);
-  kakashiBot.x = opponent.x + 320;
+  kakashiBot.x = opponent.x + 150;
 
   kakashiBot.rCd = 5;
   brain.skillThinkTimer = 0;
@@ -797,6 +808,12 @@ test('Doraemon kit: stats, costs, Paired Reaction marks, Take-copter passive, Pv
   assert.equal(isMeleeDuelistHero('doraemon'), false);
   assert.equal(getHeroBasicAttackCooldown('doraemon'), 0.75);
   assert.equal(getHeroAccentTint(dora), '#38bdf8');
+  // Q barrier lies horizontally/perpendicular across the aim vector rather than lengthwise
+  for (const aim of [-Math.PI / 2, 0, Math.PI / 4, -Math.PI * 0.75]) {
+    const barrierAngle = getDoraemonTrapLineAngle(aim);
+    const dot = Math.cos(aim) * Math.cos(barrierAngle) + Math.sin(aim) * Math.sin(barrierAngle);
+    assert.ok(Math.abs(dot) < 1e-9, `Expected perpendicular barrier for aim=${aim}`);
+  }
 
   // Paired reaction triggers 10% max HP true damage + 2s root when both E and Space marks meet
   const slime = spawnEnemy(88, 'slime', 900, 650, 1);
@@ -896,6 +913,7 @@ test('Doraemon kit: stats, costs, Paired Reaction marks, Take-copter passive, Pv
     'si_lanpangzi01',
     'si_lanpangzi02',
     'si_lanpangzi021',
+    'si_lanpangzi021_beam',
     'si_lanpangzi022',
     'si_lanpangzi022_beam',
     'buff_lanpangzi01',
@@ -1148,5 +1166,100 @@ test('Sasuke kit: stats, 0/100/0 MP, Amaterasu ignite, Counter -> Stealth -> 3 W
     assert.ok(fs.existsSync(filePath), `Missing staged Sasuke asset: ${filePath}`);
   }
 });
+
+test('Kakashi and Naruto character sprite animations resolve 8 directions, 3 states, and staged PNG files', () => {
+  const cases = [
+    {
+      heroId: 'kakashi',
+      idlePrefix: '/character_animate/kakashi_/Idle/animations/Idle/',
+      runPrefix: '/character_animate/kakashi_/Idle/animations/Running/',
+      attackPrefix: '/character_animate/kakashi_/Idle/animations/Create_a_spectacular_2D_pixel_art_Chidori_skill_ef/',
+    },
+    {
+      heroId: 'naruto',
+      idlePrefix: '/character_animate/naruto_/Idle/animations/Idle/',
+      runPrefix: '/character_animate/naruto_/Idle/animations/Running/',
+      attackPrefix: '/character_animate/naruto_/Idle/animations/2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl/',
+    },
+  ] as const;
+
+  for (const c of cases) {
+    assert.equal(getTankSpriteAttackDuration(c.heroId), 9 / 24);
+    const idle = getTankSpriteFrameSpec(
+      { heroId: c.heroId, facingAngle: Math.PI / 2, isMoving: false, moveAnimTime: 0, spriteAttackTimer: 0 },
+      0.5
+    )!;
+    assert.equal(idle.state, 'idle');
+    assert.equal(idle.direction, 'south');
+    assert.equal(idle.url, `${c.idlePrefix}south/frame_004.png`);
+
+    const run = getTankSpriteFrameSpec(
+      { heroId: c.heroId, facingAngle: 0, isMoving: true, moveAnimTime: 0.25, spriteAttackTimer: 0 },
+      1.0
+    )!;
+    assert.equal(run.state, 'running');
+    assert.equal(run.direction, 'east');
+    assert.equal(run.url, `${c.runPrefix}east/frame_003.png`);
+
+    const atkEnd = getTankSpriteFrameSpec(
+      { heroId: c.heroId, facingAngle: Math.PI, isMoving: false, moveAnimTime: 0, spriteAttackTimer: 0.01 },
+      2.0
+    )!;
+    assert.equal(atkEnd.state, 'attack');
+    assert.equal(atkEnd.direction, 'west');
+    assert.equal(atkEnd.frameIndex, 8);
+    assert.equal(atkEnd.url, `${c.attackPrefix}west/frame_008.png`);
+  }
+
+  const allUrls = getAllTankSpriteUrls();
+  const kakashiUrls = allUrls.filter((u) => u.startsWith('/character_animate/kakashi_/'));
+  const narutoUrls = allUrls.filter((u) => u.startsWith('/character_animate/naruto_/'));
+  assert.equal(kakashiUrls.length, (8 + 8 + 9) * 8);
+  assert.equal(narutoUrls.length, (8 + 8 + 9) * 8);
+  for (const url of [...kakashiUrls, ...narutoUrls]) {
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged character animation frame: ${filePath}`);
+  }
+});
+
+test('Updated TANK_ASSET_MAP skill sound mappings exist on disk and are wired in engine', () => {
+  const expectedSounds: Array<{ heroId: 'thor' | 'naruto' | 'luffy' | 'kakashi' | 'doraemon' | 'sasuke'; slot: 'basic' | 'basicImpact' | 'q' | 'e' | 'r' | 'rProjectile'; suffix: string }> = [
+    { heroId: 'thor', slot: 'e', suffix: '/thor_E.mp3' },
+    { heroId: 'thor', slot: 'r', suffix: '/thor_R.mp3' },
+    { heroId: 'doraemon', slot: 'q', suffix: '/Doraemon_Q.mp3' },
+    { heroId: 'doraemon', slot: 'e', suffix: '/Doraemon_E.mp3' },
+    { heroId: 'doraemon', slot: 'r', suffix: '/Doraemon_R.mp3' },
+    { heroId: 'sasuke', slot: 'q', suffix: '/sasuke_Q.mp3' },
+    { heroId: 'sasuke', slot: 'e', suffix: '/sasuke_E.mp3' },
+    { heroId: 'sasuke', slot: 'r', suffix: '/sasuke_R1.mp3' },
+    { heroId: 'sasuke', slot: 'rProjectile', suffix: '/sasuke_R2.mp3' },
+    { heroId: 'luffy', slot: 'basic', suffix: '/jurenzhiqiang.mp3' },
+    { heroId: 'luffy', slot: 'q', suffix: '/jurenzhiqiang.mp3' },
+    { heroId: 'luffy', slot: 'e', suffix: '/jurenzhiqiang.mp3' },
+    { heroId: 'luffy', slot: 'r', suffix: '/jurenzhiqiang.mp3' },
+    { heroId: 'naruto', slot: 'e', suffix: '/shoulijian.mp3' },
+    { heroId: 'kakashi', slot: 'r', suffix: '/kakaxi2.mp3' },
+    { heroId: 'kakashi', slot: 'rProjectile', suffix: '/kakaxi4.mp3' },
+  ];
+
+  for (const item of expectedSounds) {
+    const cat = getTankCatalog(item.heroId);
+    assert.ok(cat, `Missing catalog entry for ${item.heroId}`);
+    const url = cat.sounds[item.slot];
+    assert.ok(url && url.endsWith(item.suffix), `Expected ${item.heroId}.sounds.${item.slot} to end with ${item.suffix}, got ${url}`);
+    const filePath = path.join(process.cwd(), 'public', url.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(filePath), `Missing staged sound file: ${filePath}`);
+  }
+
+  const engineSource = fs.readFileSync(path.join(process.cwd(), 'src', 'game', 'engine.ts'), 'utf8');
+  assert.ok(engineSource.includes("getTankCatalog('sasuke')?.sounds.q"));
+  assert.ok(engineSource.includes("getTankCatalog('sasuke')?.sounds.e"));
+  assert.ok(engineSource.includes("getTankCatalog('sasuke')?.sounds.r"));
+  assert.ok(engineSource.includes("getTankCatalog('sasuke')?.sounds.rProjectile"));
+  assert.ok(engineSource.includes("getTankCatalog('doraemon')?.sounds.q"));
+  assert.ok(engineSource.includes("getTankCatalog('thor')?.sounds.r"));
+  assert.ok(engineSource.includes("getTankCatalog('luffy')?.sounds.q"));
+});
+
 
 

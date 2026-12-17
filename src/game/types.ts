@@ -115,6 +115,7 @@ export interface ZoneEffect {
     | 'chopperAura'
     | 'narutoVortex'
     | 'kakashiKamui'
+    | 'kakashiWood'
     | 'doraemonTrap'
     | 'doraemonSpaceCue'
     | 'doraemonPortal'
@@ -206,6 +207,7 @@ export interface Projectile {
   appliesAmaterasu?: boolean;
   amaterasuForm?: boolean;
   isBasicAttack?: boolean;
+  isSkill?: boolean;
   zoroSkin?: ZoroSkinId;
   tankId?: TankId;
   bulletUrl?: string;
@@ -365,7 +367,9 @@ export interface Player {
   // Kakashi
   kakashiQShots: number;
   kakashiQBuffTimer: number;
+  kakashiBorrowedHeroId: HeroId | null;
   kakashiEmpowerTimer: number;
+  kakashiVanishTimer: number;
   kakashiPassiveStacks: number;
   kakashiPassiveTimer: number;
   kakashiSubCd: number;
@@ -541,6 +545,8 @@ export interface HUDState {
   narutoShots: number;
   narutoNineTailsActive: boolean;
   kakashiQShots: number;
+  kakashiBorrowedHeroId: HeroId | null;
+  kakashiCopyReady: boolean;
   kakashiEmpowerActive: boolean;
   kakashiStacks: number;
   kakashiKamuiActive: boolean;

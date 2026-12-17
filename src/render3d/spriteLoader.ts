@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {
   getAllTankSpriteUrls,
+  getTankSpriteFrameUrl,
   isTankSpriteHero,
   TANK_SPRITE_CONFIG,
   type TankSpriteHeroId,
@@ -142,8 +143,8 @@ export class SpriteAssetBank {
     const essentialUrls: string[] = [];
     for (const dir of DIRS_8) {
       essentialUrls.push(`/zoro/animations/idle/${dir}/frame_000.png`);
-      for (const cfg of Object.values(TANK_SPRITE_CONFIG)) {
-        essentialUrls.push(`/tanks/${cfg.tankId}/animations/idle/${dir}/frame_000.png`);
+      for (const heroId of Object.keys(TANK_SPRITE_CONFIG) as TankSpriteHeroId[]) {
+        essentialUrls.push(getTankSpriteFrameUrl(heroId, 'idle', dir, 0));
       }
     }
     const essentialVfxUrls: string[] = [
@@ -226,9 +227,10 @@ export class SpriteAssetBank {
       for (let i = 0; i < ZORO_CLIP_COUNTS.idle; i++) {
         queuePixel(`/zoro/animations/idle/${dir}/frame_${String(i).padStart(3, '0')}.png`);
       }
-      for (const cfg of Object.values(TANK_SPRITE_CONFIG)) {
+      for (const heroId of Object.keys(TANK_SPRITE_CONFIG) as TankSpriteHeroId[]) {
+        const cfg = TANK_SPRITE_CONFIG[heroId];
         for (let i = 0; i < cfg.clips.idle.frameCount; i++) {
-          queuePixel(`/tanks/${cfg.tankId}/animations/idle/${dir}/frame_${String(i).padStart(3, '0')}.png`);
+          queuePixel(getTankSpriteFrameUrl(heroId, 'idle', dir, i));
         }
       }
     }
@@ -237,8 +239,8 @@ export class SpriteAssetBank {
     for (const anim of ['running', 'attack'] as const) {
       for (const dir of DIRS_8) {
         queuePixel(`/zoro/animations/${anim}/${dir}/frame_000.png`);
-        for (const cfg of Object.values(TANK_SPRITE_CONFIG)) {
-          queuePixel(`/tanks/${cfg.tankId}/animations/${anim}/${dir}/frame_000.png`);
+        for (const heroId of Object.keys(TANK_SPRITE_CONFIG) as TankSpriteHeroId[]) {
+          queuePixel(getTankSpriteFrameUrl(heroId, anim, dir, 0));
         }
       }
     }
@@ -590,14 +592,13 @@ export class SpriteAssetBank {
     frameIndex: number
   ): THREE.Texture {
     const cfg = TANK_SPRITE_CONFIG[heroId];
-    const tankId = cfg.tankId;
     const max = cfg.clips[anim].frameCount;
     const safeIdx = Math.max(0, Math.min(max - 1, Math.floor(frameIndex)));
-    const url = `/tanks/${tankId}/animations/${anim}/${dir}/frame_${String(safeIdx).padStart(3, '0')}.png`;
+    const url = getTankSpriteFrameUrl(heroId, anim, dir, safeIdx);
     return this.getReadyTexture(url, [
-      `/tanks/${tankId}/animations/${anim}/${dir}/frame_000.png`,
-      `/tanks/${tankId}/animations/idle/${dir}/frame_000.png`,
-      `/tanks/${tankId}/animations/idle/south/frame_000.png`,
+      getTankSpriteFrameUrl(heroId, anim, dir, 0),
+      getTankSpriteFrameUrl(heroId, 'idle', dir, 0),
+      getTankSpriteFrameUrl(heroId, 'idle', 'south', 0),
     ]);
   }
 
@@ -633,6 +634,20 @@ export class SpriteAssetBank {
         heightMeters: 3.4,
       };
     }
+    if (heroId === 'kakashi') {
+      return {
+        frameCount: TANK_SPRITE_CONFIG.kakashi.clips[anim].frameCount,
+        anchorY: 10 / 64,
+        heightMeters: 3.3,
+      };
+    }
+    if (heroId === 'naruto') {
+      return {
+        frameCount: TANK_SPRITE_CONFIG.naruto.clips[anim].frameCount,
+        anchorY: 10 / 68,
+        heightMeters: 3.35,
+      };
+    }
     if (heroId === 'doraemon') {
       return {
         frameCount: 8,
@@ -640,7 +655,7 @@ export class SpriteAssetBank {
         heightMeters: 4.65,
       };
     }
-    if (heroId === 'naruto' || heroId === 'kakashi' || heroId === 'luffy' || heroId === 'sasuke') {
+    if (heroId === 'luffy' || heroId === 'sasuke') {
       return {
         frameCount: 4,
         anchorY: 11 / 68,

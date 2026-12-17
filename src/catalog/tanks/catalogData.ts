@@ -17871,6 +17871,332 @@ export const TANK_CATALOG_DATA = {
           }
         ]
       },
+      "si_lanpangzi021_beam": {
+        "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png",
+        "fps": 30,
+        "frames": [
+          {
+            "sx": 1187,
+            "sy": 2,
+            "w": 194,
+            "h": 93,
+            "offsetX": -97,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1383,
+            "sy": 2,
+            "w": 211,
+            "h": 93,
+            "offsetX": -105,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1597,
+            "sy": 2,
+            "w": 247,
+            "h": 93,
+            "offsetX": -123,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1,
+            "sy": 161,
+            "w": 285,
+            "h": 93,
+            "offsetX": -142,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 289,
+            "sy": 161,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 614,
+            "sy": 161,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 939,
+            "sy": 161,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1264,
+            "sy": 161,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1589,
+            "sy": 161,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 2,
+            "sy": 258,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 327,
+            "sy": 258,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 652,
+            "sy": 258,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 977,
+            "sy": 258,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1302,
+            "sy": 258,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1627,
+            "sy": 258,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 2,
+            "sy": 355,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 327,
+            "sy": 355,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 652,
+            "sy": 355,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 977,
+            "sy": 355,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1302,
+            "sy": 355,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1627,
+            "sy": 355,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 2,
+            "sy": 452,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 327,
+            "sy": 452,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 652,
+            "sy": 452,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 977,
+            "sy": 452,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1302,
+            "sy": 452,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1627,
+            "sy": 452,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 2,
+            "sy": 549,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 327,
+            "sy": 549,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 652,
+            "sy": 549,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 977,
+            "sy": 549,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          },
+          {
+            "sx": 1302,
+            "sy": 549,
+            "w": 321,
+            "h": 93,
+            "offsetX": -160,
+            "offsetY": -46,
+            "empty": false,
+            "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/6bbff204dbd1f7148990_root_0.png"
+          }
+        ]
+      },
       "buff_lanpangzi01": {
         "atlasUrl": "/tanks/10000080_Doraemon/assets/runtime/html5/assets_m5/9187ea1aada697f3b270_root_0.png",
         "fps": 20,

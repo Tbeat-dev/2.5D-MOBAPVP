@@ -1,4 +1,4 @@
-﻿# Panda — bộ asset tách riêng
+# Panda — bộ asset tách riêng
 
 Tank ID: `10000003`. Bộ này được gom theo `dependencyManifests.tanks.10000003` trong catalog, gồm ngoại hình gốc (external 113), 5 ngoại hình/skin được khai báo, skill và các dependency liên quan.
 

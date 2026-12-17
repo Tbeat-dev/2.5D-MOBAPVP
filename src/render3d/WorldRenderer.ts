@@ -366,6 +366,48 @@ interface ZoneVisualRig {
   innerMat: THREE.MeshBasicMaterial;
   pulseMesh: THREE.Mesh;
   pulseMat: THREE.MeshBasicMaterial;
+  kamuiDome?: THREE.Mesh;
+  kamuiDomeMat?: THREE.MeshBasicMaterial;
+  kamuiRingA?: THREE.Mesh;
+  kamuiRingAMat?: THREE.MeshBasicMaterial;
+  kamuiRingB?: THREE.Mesh;
+  kamuiRingBMat?: THREE.MeshBasicMaterial;
+}
+
+interface DoraemonPylon3D {
+  group: THREE.Group;
+  shadow: THREE.Mesh;
+  base: THREE.Mesh;
+  collar: THREE.Mesh;
+  collarMat: THREE.MeshStandardMaterial;
+  post: THREE.Mesh;
+  orb: THREE.Mesh;
+  orbMat: THREE.MeshStandardMaterial;
+  gyroRing: THREE.Mesh;
+  gyroMat: THREE.MeshStandardMaterial;
+}
+
+interface DoraemonBarrier3DRig {
+  root: THREE.Group;
+  pylonA: DoraemonPylon3D;
+  pylonB: DoraemonPylon3D;
+  beamGroup: THREE.Group;
+  floorGlow: THREE.Mesh;
+  floorGlowMat: THREE.MeshBasicMaterial;
+  curtainMesh: THREE.Mesh;
+  curtainMat: THREE.MeshBasicMaterial;
+  coreCylinder: THREE.Mesh;
+  coreMat: THREE.MeshBasicMaterial;
+  arcMeshA: THREE.Mesh;
+  arcGeoA: THREE.BufferGeometry;
+  arcMeshB: THREE.Mesh;
+  arcGeoB: THREE.BufferGeometry;
+  arcMat: THREE.MeshBasicMaterial;
+  beamPlane0: THREE.Mesh;
+  beamPlane1: THREE.Mesh;
+  beamPlane2: THREE.Mesh;
+  beamGeo: THREE.PlaneGeometry;
+  beamMat: THREE.MeshBasicMaterial;
 }
 
 interface SkillEffectVisualRig {
@@ -638,7 +680,9 @@ export class WorldRenderer {
   private slashPool: SlashVisualRig[] = [];
   private afterImagePool: AfterImageVisualRig[] = [];
   private zonePool: ZoneVisualRig[] = [];
+  private doraemonBarrierPool: DoraemonBarrier3DRig[] = [];
   private sasukeDecoyPool: ActorVisualRig[] = [];
+  private kakashiWoodPool: THREE.Group[] = [];
   private skillPool: SkillEffectVisualRig[] = [];
   private floatTextPool: FloatingTextVisualRig[] = [];
   private particleInstMesh: THREE.InstancedMesh;
@@ -1756,6 +1800,8 @@ export class WorldRenderer {
     for (let i = 0; i < 2; i++) {
       const pRig = this.getOrCreateGlowProjRig(i);
       pRig.sprite.visible = false;
+      const bRig = this.getOrCreateDoraemonBarrierRig(i);
+      bRig.root.visible = false;
     }
 
     // Upload all preloaded sprite & VFX textures to GPU upfront to eliminate first-cast frame hitch
@@ -2997,7 +3043,7 @@ export class WorldRenderer {
     camYaw: number,
     showTeamRing: boolean
   ): void {
-    if (!actor || actor.hp <= 0) {
+    if (!actor || actor.hp <= 0 || actor.kakashiVanishActive) {
       rig.sprite.visible = false;
       rig.shadow.visible = false;
       rig.ring.visible = false;
@@ -3028,10 +3074,14 @@ export class WorldRenderer {
     rig.material.map = tex;
     if (actor.flashTimer > 0) {
       rig.material.color.setHex(0xff4d6d);
+    } else if (actor.kakashiStasisActive) {
+      rig.material.color.setHex(0x818cf8);
     } else if (actor.stunTimer > 0) {
       rig.material.color.setHex(0x93c5fd);
     } else if (actor.rootTimer > 0) {
       rig.material.color.setHex(0x67e8f9);
+    } else if (actor.kakashiStealthActive) {
+      rig.material.color.setHex(0x7dd3fc);
     } else if (actor.sasukeStealthActive) {
       rig.material.color.setHex(0xc4b5fd);
     } else {
@@ -3042,11 +3092,15 @@ export class WorldRenderer {
         ? 0.52 + 0.09 * Math.sin(this.simTime * 11)
         : 0;
     rig.material.opacity =
-      actor.heroId === 'doraemon' && actor.doraemonPortalActive
-        ? 0.68
-        : actor.sasukeStealthActive
-          ? 0.44
-          : 1;
+      actor.kakashiStealthActive
+        ? actor.isBot
+          ? 0.18
+          : 0.42
+        : actor.heroId === 'doraemon' && actor.doraemonPortalActive
+          ? 0.68
+          : actor.sasukeStealthActive
+            ? 0.44
+            : 1;
 
     rig.sprite.visible = true;
     rig.sprite.center.set(0.5, clip.anchorY);
@@ -3074,6 +3128,8 @@ export class WorldRenderer {
       actor.sasukeSusanooActive ||
       actor.sasukeCounterStanceActive ||
       actor.sasukeStealthActive ||
+      actor.kakashiStealthActive ||
+      actor.kakashiStasisActive ||
       actor.sasukeWards > 0 ||
       actor.rootTimer > 0 ||
       hasPortalPostIframe
@@ -3124,6 +3180,14 @@ export class WorldRenderer {
       } else if (actor.heroId === 'naruto' && actor.auraActive) {
         rig.ringMaterial.color.setHex(0xf97316);
         rig.ringMaterial.opacity = 0.72 + 0.18 * Math.sin(this.simTime * 10);
+      } else if (actor.kakashiStasisActive) {
+        rig.ringMaterial.color.setHex(0x818cf8);
+        rig.ringMaterial.opacity = 0.78 + 0.16 * Math.sin(this.simTime * 10);
+        rig.ring.scale.setScalar(1.42);
+      } else if (actor.heroId === 'kakashi' && actor.kakashiStealthActive) {
+        rig.ringMaterial.color.setHex(0x38bdf8);
+        rig.ringMaterial.opacity = actor.isBot ? 0.16 : 0.62 + 0.14 * Math.sin(this.simTime * 10);
+        rig.ring.scale.setScalar(1.36);
       } else if (actor.heroId === 'kakashi' && actor.auraActive) {
         rig.ringMaterial.color.setHex(0x38bdf8);
         rig.ringMaterial.opacity = 0.74 + 0.2 * Math.sin(this.simTime * 12);
@@ -3235,6 +3299,8 @@ export class WorldRenderer {
       rig.material.map = this.spriteBank.getEnemyTexture(en.kind, anim, frameIndex);
       if (en.flashTimer > 0) {
         rig.material.color.setHex(0xff4d6d);
+      } else if (en.stasisActive) {
+        rig.material.color.setHex(0x818cf8);
       } else if (en.stunTimer > 0) {
         rig.material.color.setHex(0x93c5fd);
       } else if (en.rootTimer > 0) {
@@ -3710,6 +3776,12 @@ export class WorldRenderer {
     let bestFlashY = 0;
     let bestFlashZ = 0;
 
+    const hideKamuiMeshes = (r: ZoneVisualRig) => {
+      if (r.kamuiDome) r.kamuiDome.visible = false;
+      if (r.kamuiRingA) r.kamuiRingA.visible = false;
+      if (r.kamuiRingB) r.kamuiRingB.visible = false;
+    };
+
     for (let i = 0; i < zones.length; i++) {
       const z = zones[i];
       const rig = this.getOrCreateZoneRig(i);
@@ -3720,7 +3792,11 @@ export class WorldRenderer {
         rig.mesh.visible = false;
         rig.innerMesh.visible = false;
         rig.pulseMesh.visible = false;
+        hideKamuiMeshes(rig);
         continue;
+      }
+      if (z.kind !== 'kakashiKamui') {
+        hideKamuiMeshes(rig);
       }
 
       const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
@@ -3811,34 +3887,103 @@ export class WorldRenderer {
         rig.pulseMat.color.setHex(0xfef08a);
         rig.pulseMat.opacity = (1 - ripple) * 0.44 * fade;
       } else if (z.kind === 'kakashiKamui') {
-        const fade = THREE.MathUtils.clamp(z.life / 0.45, 0, 1);
-        const ripple = (this.simTime * 1.55) % 1;
-        rig.mesh.scale.setScalar(r3d);
-        rig.material.color.setHex(0x818cf8);
-        rig.material.opacity = (0.46 + 0.12 * Math.sin(this.simTime * 12 + z.id)) * fade;
+        if (!rig.kamuiDome) {
+          rig.kamuiDomeMat = new THREE.MeshBasicMaterial({
+            color: 0x6366f1,
+            transparent: true,
+            opacity: 0.28,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+          });
+          rig.kamuiDome = new THREE.Mesh(
+            new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.58),
+            rig.kamuiDomeMat
+          );
+          rig.kamuiDome.renderOrder = 5;
+          this.vfxGroup.add(rig.kamuiDome);
 
-        rig.innerMesh.scale.setScalar(r3d * 0.98);
-        rig.innerMat.color.setHex(0x312e81);
-        rig.innerMat.opacity = (0.08 + 0.03 * Math.sin(this.simTime * 9 + z.id)) * fade;
+          rig.kamuiRingAMat = new THREE.MeshBasicMaterial({
+            color: 0x818cf8,
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          rig.kamuiRingA = new THREE.Mesh(new THREE.TorusGeometry(1, 0.024, 8, 48), rig.kamuiRingAMat);
+          rig.kamuiRingA.renderOrder = 6;
+          this.vfxGroup.add(rig.kamuiRingA);
 
-        rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
-        rig.pulseMat.color.setHex(0x38bdf8);
-        rig.pulseMat.opacity = (1 - ripple) * 0.56 * fade;
+          rig.kamuiRingBMat = new THREE.MeshBasicMaterial({
+            color: 0xc084fc,
+            transparent: true,
+            opacity: 0.78,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          rig.kamuiRingB = new THREE.Mesh(new THREE.TorusGeometry(1, 0.022, 8, 48), rig.kamuiRingBMat);
+          rig.kamuiRingB.renderOrder = 6;
+          this.vfxGroup.add(rig.kamuiRingB);
+        }
+
+        if (z.delay > 0) {
+          hideKamuiMeshes(rig);
+          const prog = THREE.MathUtils.clamp(1 - z.delay / 0.25, 0, 1);
+          rig.mesh.scale.setScalar(r3d);
+          rig.material.color.setHex(0x818cf8);
+          rig.material.opacity = 0.52 + prog * 0.3;
+
+          rig.innerMesh.scale.setScalar(r3d * (0.25 + prog * 0.7));
+          rig.innerMat.color.setHex(0x4f46e5);
+          rig.innerMat.opacity = 0.14 + prog * 0.14;
+
+          rig.pulseMesh.scale.setScalar(r3d * (1.05 - prog * 0.6));
+          rig.pulseMat.color.setHex(0x38bdf8);
+          rig.pulseMat.opacity = 0.45 + prog * 0.35;
+        } else {
+          const fade = THREE.MathUtils.clamp(z.life / 0.35, 0, 1);
+          const ripple = (this.simTime * 1.55) % 1;
+          rig.mesh.scale.setScalar(r3d);
+          rig.material.color.setHex(0x818cf8);
+          rig.material.opacity = (0.48 + 0.12 * Math.sin(this.simTime * 12 + z.id)) * fade;
+
+          rig.innerMesh.scale.setScalar(r3d * 0.98);
+          rig.innerMat.color.setHex(0x312e81);
+          rig.innerMat.opacity = (0.1 + 0.03 * Math.sin(this.simTime * 9 + z.id)) * fade;
+
+          rig.pulseMesh.scale.setScalar(r3d * (1 - ripple * 0.65));
+          rig.pulseMat.color.setHex(0x38bdf8);
+          rig.pulseMat.opacity = (1 - ripple) * 0.54 * fade;
+
+          rig.kamuiDome.visible = true;
+          rig.kamuiDome.position.set(this.tmp3D.x, groundY + 0.04, this.tmp3D.z);
+          rig.kamuiDome.scale.set(r3d, r3d * 0.82, r3d);
+          rig.kamuiDome.rotation.y = this.simTime * 0.85;
+          if (rig.kamuiDomeMat) {
+            rig.kamuiDomeMat.opacity = (0.22 + 0.06 * Math.sin(this.simTime * 9 + z.id)) * fade;
+          }
+
+          if (rig.kamuiRingA && rig.kamuiRingAMat) {
+            rig.kamuiRingA.visible = true;
+            rig.kamuiRingA.position.set(this.tmp3D.x, groundY + r3d * 0.36, this.tmp3D.z);
+            rig.kamuiRingA.scale.setScalar(r3d * 0.96);
+            rig.kamuiRingA.rotation.set(0.75 + Math.sin(this.simTime * 2.2) * 0.16, this.simTime * 2.1, 0.45);
+            rig.kamuiRingAMat.opacity = 0.78 * fade;
+          }
+
+          if (rig.kamuiRingB && rig.kamuiRingBMat) {
+            rig.kamuiRingB.visible = true;
+            rig.kamuiRingB.position.set(this.tmp3D.x, groundY + r3d * 0.42, this.tmp3D.z);
+            rig.kamuiRingB.scale.setScalar(r3d * 0.84);
+            rig.kamuiRingB.rotation.set(-0.85, -this.simTime * 2.7, 0.65);
+            rig.kamuiRingBMat.opacity = 0.68 * fade;
+          }
+        }
       } else if (z.kind === 'doraemonTrap') {
-        const fade = THREE.MathUtils.clamp(z.life / 0.4, 0, 1);
-        const armed = z.detonated;
-        const ripple = (this.simTime * (armed ? 1.35 : 2.4)) % 1;
-        rig.mesh.scale.setScalar(r3d);
-        rig.material.color.setHex(armed ? 0x38bdf8 : 0xfacc15);
-        rig.material.opacity = (armed ? 0.48 : 0.56) * fade;
-
-        rig.innerMesh.scale.setScalar(r3d * 0.98);
-        rig.innerMat.color.setHex(armed ? 0x0284c7 : 0xca8a04);
-        rig.innerMat.opacity = (armed ? 0.05 : 0.08) * fade;
-
-        rig.pulseMesh.scale.setScalar(r3d * (0.28 + ripple * 0.72));
-        rig.pulseMat.color.setHex(armed ? 0xbae6fd : 0xfef08a);
-        rig.pulseMat.opacity = (1 - ripple) * (armed ? 0.42 : 0.52) * fade;
+        // Rendered strictly as a single 3D straight-line electric barrier in updateDoraemonBarriers()
+        rig.mesh.visible = false;
+        rig.innerMesh.visible = false;
+        rig.pulseMesh.visible = false;
       } else if (z.kind === 'doraemonSpaceCue') {
         const fade = THREE.MathUtils.clamp(z.life / 0.35, 0, 1);
         const ripple = (this.simTime * 2.1) % 1;
@@ -3913,8 +4058,8 @@ export class WorldRenderer {
 
         rig.innerMesh.visible = false;
         rig.pulseMesh.visible = false;
-      } else if (z.kind === 'sasukeDecoy') {
-        // Decoy tank visual + subtle purple ring is rendered cleanly in updateSasukeDecoys()
+      } else if (z.kind === 'sasukeDecoy' || z.kind === 'kakashiWood') {
+        // Decoy visual is rendered cleanly in 3D via updateSasukeDecoys / updateKakashiWoodDecoys
         rig.mesh.visible = false;
         rig.innerMesh.visible = false;
         rig.pulseMesh.visible = false;
@@ -4009,9 +4154,11 @@ export class WorldRenderer {
     this.pendingFlashColor = 0xbae6fd;
 
     for (let i = extraZoneIdx; i < this.zonePool.length; i++) {
-      this.zonePool[i].mesh.visible = false;
-      this.zonePool[i].innerMesh.visible = false;
-      this.zonePool[i].pulseMesh.visible = false;
+      const rig = this.zonePool[i];
+      rig.mesh.visible = false;
+      rig.innerMesh.visible = false;
+      rig.pulseMesh.visible = false;
+      hideKamuiMeshes(rig);
     }
   }
 
@@ -4086,6 +4233,96 @@ export class WorldRenderer {
       rig.ring.visible = false;
       if (rig.hpBg) rig.hpBg.visible = false;
       if (rig.hpFill) rig.hpFill.visible = false;
+    }
+  }
+
+  private updateKakashiWoodDecoys(snap: GameWorldSnapshot): void {
+    let woodIdx = 0;
+    for (let i = 0; i < snap.zones.length; i++) {
+      const z = snap.zones[i];
+      if (z.kind !== 'kakashiWood') continue;
+      let group = this.kakashiWoodPool[woodIdx];
+      if (!group) {
+        group = new THREE.Group();
+        const barkMat = new THREE.MeshStandardMaterial({
+          color: 0x78492a,
+          roughness: 0.88,
+          metalness: 0.05,
+          transparent: true,
+          opacity: 1,
+        });
+        const barkMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 1.55, 14), barkMat);
+        barkMesh.position.y = 0.78;
+        barkMesh.castShadow = true;
+        barkMesh.receiveShadow = true;
+        group.add(barkMesh);
+
+        const capMat = new THREE.MeshStandardMaterial({
+          color: 0xd6b48c,
+          roughness: 0.75,
+          transparent: true,
+          opacity: 1,
+        });
+        const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.04, 14), capMat);
+        topCap.position.y = 1.56;
+        group.add(topCap);
+
+        const bandMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          roughness: 0.5,
+          transparent: true,
+          opacity: 1,
+        });
+        const bandMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.455, 0.465, 0.3, 14), bandMat);
+        bandMesh.position.y = 0.82;
+        group.add(bandMesh);
+
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: this.spriteBank.getContactShadowTexture(),
+          transparent: true,
+          opacity: 0.55,
+          depthWrite: false,
+        });
+        const shadowMesh = new THREE.Mesh(this.shadowGeo, shadowMat);
+        shadowMesh.position.y = 0.03;
+        shadowMesh.scale.set(1.5, 1, 1.15);
+        shadowMesh.renderOrder = 2;
+        group.add(shadowMesh);
+
+        group.userData.mats = [barkMat, capMat, bandMat];
+        group.userData.shadowMat = shadowMat;
+        this.entitiesGroup.add(group);
+        this.kakashiWoodPool[woodIdx] = group;
+      }
+      woodIdx++;
+
+      world2DTo3D(z.x, z.y, this.tmp3D);
+      if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, 10)) {
+        group.visible = false;
+        continue;
+      }
+
+      const groundY = this.resolveWalkableGroundY(this.tmp3D.x, this.tmp3D.z);
+      const age = Math.max(0, z.maxLife - z.life);
+      const popScale = age < 0.18 ? 0.65 + (age / 0.18) * 0.35 : 1;
+      const bounceY = age < 0.22 ? Math.sin((age / 0.22) * Math.PI) * 0.38 : 0;
+      const fade = THREE.MathUtils.clamp(z.life / 0.4, 0, 1);
+
+      group.visible = true;
+      group.position.set(this.tmp3D.x, groundY + bounceY, this.tmp3D.z);
+      group.rotation.set(0.08, (z.facingAngle ?? 0) * 0.5, -0.06);
+      group.scale.setScalar(popScale);
+
+      const mats = group.userData.mats as THREE.MeshStandardMaterial[];
+      for (let m = 0; m < mats.length; m++) {
+        mats[m].opacity = fade;
+      }
+      const shadowMat = group.userData.shadowMat as THREE.MeshBasicMaterial;
+      shadowMat.opacity = 0.55 * fade;
+    }
+
+    for (let i = woodIdx; i < this.kakashiWoodPool.length; i++) {
+      this.kakashiWoodPool[i].visible = false;
     }
   }
 
@@ -4442,7 +4679,10 @@ export class WorldRenderer {
       rig.mesh.visible = true;
       rig.mesh.scale.set(wM, hM, 1);
 
-      if (GROUND_SKILL_ANIMS.has(fx.anim)) {
+      const isFlatGround =
+        GROUND_SKILL_ANIMS.has(fx.anim) && !(fx.tankId === '10000055' && fx.anim === 'slow01');
+
+      if (isFlatGround) {
         const isHorizontalBeam = HORIZONTAL_BEAM_ANIMS.has(fx.anim);
         const alpha = DIRECTIONAL_ANIMS.has(fx.anim)
           ? isHorizontalBeam
@@ -4492,6 +4732,37 @@ export class WorldRenderer {
           rig.mesh.renderOrder = isDoraemonFlightHalo ? 6 : 3;
           rig.crossMeshA.visible = false;
           rig.crossMeshB.visible = false;
+        }
+      } else if (fx.tankId === '10000055' && fx.anim === 'si_fuzhirenzhe_r02') {
+        // Vertical 3D crossed lightning pillar anchored at ground level
+        const pillarY = groundY + hM * 0.48;
+        rig.material.blending = THREE.AdditiveBlending;
+
+        rig.mesh.position.set(this.tmp3D.x, pillarY, this.tmp3D.z);
+        rig.mesh.rotation.order = 'YXZ';
+        rig.mesh.rotation.set(0, fx.angle + Math.PI / 4, 0);
+        rig.mesh.scale.set(wM, hM, 1);
+        rig.mesh.renderOrder = 6;
+
+        rig.crossMeshA.visible = true;
+        rig.crossMeshA.position.set(this.tmp3D.x, pillarY, this.tmp3D.z);
+        rig.crossMeshA.rotation.order = 'YXZ';
+        rig.crossMeshA.rotation.set(0, fx.angle + (3 * Math.PI) / 4, 0);
+        rig.crossMeshA.scale.set(wM, hM, 1);
+        rig.crossMeshA.renderOrder = 6;
+
+        rig.crossMeshB.visible = false;
+
+        if (fx.elapsed < 0.45) {
+          const strikeFade = Math.pow(Math.max(0, 1 - fx.elapsed / 0.45), 1.3);
+          const flash = 8.0 * strikeFade;
+          if (flash > bestFlashIntensity) {
+            bestFlashIntensity = flash;
+            bestFlashX = this.tmp3D.x;
+            bestFlashY = groundY + 2.8;
+            bestFlashZ = this.tmp3D.z;
+            bestFlashColor = 0x38bdf8;
+          }
         }
       } else if (fx.isSpherical) {
         // Render spherical energy orbs/explosions with 3 orthogonal crossed planes (horizontal XZ + 2 perpendicular vertical planes)
@@ -4745,60 +5016,512 @@ export class WorldRenderer {
     renderCounterTargetOverhead(snap.player);
     renderCounterTargetOverhead(snap.bot);
 
-    // Draw the active Doraemon Q trap as its animated two-orb electric barrier beam.
-    const trapBeamDef = resolveTankAnim('si_lanpangzi021_beam', '10000080');
-    if (trapBeamDef && trapBeamDef.frames.length > 4) {
-      for (let zi = 0; zi < snap.zones.length; zi++) {
-        const z = snap.zones[zi];
-        if (z.kind !== 'doraemonTrap' || !z.detonated) continue;
-        world2DTo3D(z.x, z.y, this.tmp3D);
-        const r3d = z.radius / WORLD_SCALE_K;
-        if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, r3d + 6)) continue;
+    for (let i = poolIdx; i < this.skillPool.length; i++) {
+      this.skillPool[i].mesh.visible = false;
+      this.skillPool[i].crossMeshA.visible = false;
+      this.skillPool[i].crossMeshB.visible = false;
+    }
+  }
 
+  private getDoraemonBarrierTextures(): {
+    curtainTex: THREE.Texture;
+    floorGlowTex: THREE.Texture;
+  } {
+    const curtainKey = 'doraemon:barrierCurtain';
+    const floorKey = 'doraemon:barrierFloorGlow';
+    let curtainTex = this.loadedTextures.get(curtainKey);
+    if (!curtainTex) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 128;
+      const ctx = c.getContext('2d')!;
+      const vertGrad = ctx.createLinearGradient(0, 0, 0, c.height);
+      vertGrad.addColorStop(0.0, 'rgba(224, 242, 254, 0.92)');
+      vertGrad.addColorStop(0.14, 'rgba(56, 189, 248, 0.48)');
+      vertGrad.addColorStop(0.52, 'rgba(14, 165, 233, 0.16)');
+      vertGrad.addColorStop(0.88, 'rgba(56, 189, 248, 0.34)');
+      vertGrad.addColorStop(1.0, 'rgba(186, 230, 253, 0.75)');
+      ctx.fillStyle = vertGrad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Subtle vertical laser curtain ribs
+      for (let x = 16; x < c.width; x += 16) {
+        const rib = ctx.createLinearGradient(x - 3, 0, x + 3, 0);
+        rib.addColorStop(0, 'rgba(125, 211, 252, 0)');
+        rib.addColorStop(0.5, 'rgba(186, 230, 253, 0.24)');
+        rib.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        ctx.fillStyle = rib;
+        ctx.fillRect(x - 3, 0, 6, c.height);
+      }
+
+      // Smooth fade at both ends so curtain blends cleanly into the 3D pylons
+      ctx.globalCompositeOperation = 'destination-in';
+      const horizMask = ctx.createLinearGradient(0, 0, c.width, 0);
+      horizMask.addColorStop(0.0, 'rgba(255,255,255,0)');
+      horizMask.addColorStop(0.08, 'rgba(255,255,255,1)');
+      horizMask.addColorStop(0.92, 'rgba(255,255,255,1)');
+      horizMask.addColorStop(1.0, 'rgba(255,255,255,0)');
+      ctx.fillStyle = horizMask;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      curtainTex = new THREE.CanvasTexture(c);
+      curtainTex.colorSpace = THREE.SRGBColorSpace;
+      curtainTex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+      this.loadedTextures.set(curtainKey, curtainTex);
+    }
+
+    let floorGlowTex = this.loadedTextures.get(floorKey);
+    if (!floorGlowTex) {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 64;
+      const ctx = c.getContext('2d')!;
+      const yGrad = ctx.createLinearGradient(0, 0, 0, c.height);
+      yGrad.addColorStop(0.0, 'rgba(56, 189, 248, 0)');
+      yGrad.addColorStop(0.28, 'rgba(56, 189, 248, 0.35)');
+      yGrad.addColorStop(0.5, 'rgba(224, 242, 254, 0.96)');
+      yGrad.addColorStop(0.72, 'rgba(56, 189, 248, 0.35)');
+      yGrad.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = yGrad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.globalCompositeOperation = 'destination-in';
+      const xMask = ctx.createLinearGradient(0, 0, c.width, 0);
+      xMask.addColorStop(0.0, 'rgba(255,255,255,0)');
+      xMask.addColorStop(0.1, 'rgba(255,255,255,1)');
+      xMask.addColorStop(0.9, 'rgba(255,255,255,1)');
+      xMask.addColorStop(1.0, 'rgba(255,255,255,0)');
+      ctx.fillStyle = xMask;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      floorGlowTex = new THREE.CanvasTexture(c);
+      floorGlowTex.colorSpace = THREE.SRGBColorSpace;
+      floorGlowTex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+      this.loadedTextures.set(floorKey, floorGlowTex);
+    }
+
+    return { curtainTex, floorGlowTex };
+  }
+
+  private createDoraemonPylon(): DoraemonPylon3D {
+    const group = new THREE.Group();
+
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: this.spriteBank.getContactShadowTexture(),
+      transparent: true,
+      opacity: 0.52,
+      depthWrite: false,
+    });
+    const shadow = new THREE.Mesh(this.shadowGeo, shadowMat);
+    shadow.position.y = 0.02;
+    shadow.scale.set(1.05, 1, 1.05);
+    shadow.renderOrder = 2;
+    group.add(shadow);
+
+    const baseGeo = new THREE.CylinderGeometry(0.28, 0.39, 0.16, 16);
+    const baseMat = new THREE.MeshStandardMaterial({
+      color: 0x1e3a5f,
+      metalness: 0.78,
+      roughness: 0.28,
+    });
+    const base = new THREE.Mesh(baseGeo, baseMat);
+    base.position.y = 0.08;
+    group.add(base);
+
+    const collarGeo = new THREE.TorusGeometry(0.27, 0.045, 10, 24);
+    const collarMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0284c7,
+      emissiveIntensity: 1.6,
+      metalness: 0.35,
+      roughness: 0.22,
+    });
+    const collar = new THREE.Mesh(collarGeo, collarMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.y = 0.16;
+    group.add(collar);
+
+    const postGeo = new THREE.CylinderGeometry(0.06, 0.105, 1.0, 12);
+    const postMat = new THREE.MeshStandardMaterial({
+      color: 0xe0f2fe,
+      metalness: 0.85,
+      roughness: 0.18,
+    });
+    const post = new THREE.Mesh(postGeo, postMat);
+    post.position.y = 0.62;
+    group.add(post);
+
+    const orbGeo = new THREE.IcosahedronGeometry(0.27, 2);
+    const orbMat = new THREE.MeshStandardMaterial({
+      color: 0xbae6fd,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 2.3,
+      metalness: 0.12,
+      roughness: 0.14,
+    });
+    const orb = new THREE.Mesh(orbGeo, orbMat);
+    orb.position.y = 1.18;
+    group.add(orb);
+
+    const gyroGeo = new THREE.TorusGeometry(0.41, 0.036, 10, 28);
+    const gyroMat = new THREE.MeshStandardMaterial({
+      color: 0x7dd3fc,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 1.7,
+      metalness: 0.52,
+      roughness: 0.2,
+    });
+    const gyroRing = new THREE.Mesh(gyroGeo, gyroMat);
+    gyroRing.position.y = 1.18;
+    group.add(gyroRing);
+
+    return { group, shadow, base, collar, collarMat, post, orb, orbMat, gyroRing, gyroMat };
+  }
+
+  private static createDynamicRibbonGeometry(segments: number): THREE.BufferGeometry {
+    const vertCount = (segments + 1) * 2;
+    const positions = new Float32Array(vertCount * 3);
+    const indices = new Uint16Array(segments * 6);
+    for (let i = 0; i < segments; i++) {
+      const a = i * 2;
+      const b = a + 1;
+      const c = a + 2;
+      const d = a + 3;
+      const base = i * 6;
+      indices[base] = a;
+      indices[base + 1] = c;
+      indices[base + 2] = b;
+      indices[base + 3] = b;
+      indices[base + 4] = c;
+      indices[base + 5] = d;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setIndex(new THREE.BufferAttribute(indices, 1));
+    return geo;
+  }
+
+  private static updateDynamicLightningRibbon(
+    geo: THREE.BufferGeometry,
+    segments: number,
+    phase: number,
+    amp: number,
+    halfThick: number,
+    vertical: boolean
+  ): void {
+    const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i <= segments; i++) {
+      const u = i / segments;
+      const x = u - 0.5;
+      const env = Math.sin(u * Math.PI);
+      const wave =
+        (Math.sin(u * 23 + phase) * 0.58 + Math.sin(u * 47 - phase * 1.45) * 0.42) * amp * env;
+      const hw = halfThick * (0.55 + 0.45 * env);
+      const idx = i * 2;
+      if (vertical) {
+        pos.setXYZ(idx, x, wave - hw, 0);
+        pos.setXYZ(idx + 1, x, wave + hw, 0);
+      } else {
+        pos.setXYZ(idx, x, 0, wave - hw);
+        pos.setXYZ(idx + 1, x, 0, wave + hw);
+      }
+    }
+    pos.needsUpdate = true;
+  }
+
+  private getOrCreateDoraemonBarrierRig(index: number): DoraemonBarrier3DRig {
+    let rig = this.doraemonBarrierPool[index];
+    if (rig) return rig;
+
+    const { curtainTex, floorGlowTex } = this.getDoraemonBarrierTextures();
+    const root = new THREE.Group();
+    this.vfxGroup.add(root);
+
+    const pylonA = this.createDoraemonPylon();
+    const pylonB = this.createDoraemonPylon();
+    root.add(pylonA.group);
+    root.add(pylonB.group);
+
+    const beamGroup = new THREE.Group();
+    root.add(beamGroup);
+
+    const floorGlowMat = new THREE.MeshBasicMaterial({
+      map: floorGlowTex,
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.78,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+    });
+    const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.72), floorGlowMat);
+    floorGlow.rotation.x = -Math.PI / 2;
+    floorGlow.renderOrder = 3;
+    beamGroup.add(floorGlow);
+
+    const curtainMat = new THREE.MeshBasicMaterial({
+      map: curtainTex,
+      color: 0x7dd3fc,
+      transparent: true,
+      opacity: 0.56,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+    });
+    const curtainMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), curtainMat);
+    curtainMesh.renderOrder = 4;
+    beamGroup.add(curtainMesh);
+
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: 0xe0f2fe,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      toneMapped: false,
+    });
+    const coreCylinder = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.085, 0.085, 1, 12, 1, true),
+      coreMat
+    );
+    coreCylinder.rotation.z = Math.PI / 2;
+    coreCylinder.renderOrder = 5;
+    beamGroup.add(coreCylinder);
+
+    const ARC_SEGMENTS = 18;
+    const arcGeoA = WorldRenderer.createDynamicRibbonGeometry(ARC_SEGMENTS);
+    const arcGeoB = WorldRenderer.createDynamicRibbonGeometry(ARC_SEGMENTS);
+    const arcMat = new THREE.MeshBasicMaterial({
+      color: 0xa5f3fc,
+      transparent: true,
+      opacity: 0.92,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+    });
+    const arcMeshA = new THREE.Mesh(arcGeoA, arcMat);
+    arcMeshA.renderOrder = 6;
+    beamGroup.add(arcMeshA);
+
+    const arcMeshB = new THREE.Mesh(arcGeoB, arcMat);
+    arcMeshB.renderOrder = 6;
+    beamGroup.add(arcMeshB);
+
+    const beamGeo = new THREE.PlaneGeometry(1, 1);
+    const beamMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+    });
+    const beamPlane0 = new THREE.Mesh(beamGeo, beamMat);
+    beamPlane0.renderOrder = 5;
+    beamGroup.add(beamPlane0);
+
+    const beamPlane1 = new THREE.Mesh(beamGeo, beamMat);
+    beamPlane1.rotation.x = Math.PI / 3;
+    beamPlane1.renderOrder = 5;
+    beamGroup.add(beamPlane1);
+
+    const beamPlane2 = new THREE.Mesh(beamGeo, beamMat);
+    beamPlane2.rotation.x = -Math.PI / 3;
+    beamPlane2.renderOrder = 5;
+    beamGroup.add(beamPlane2);
+
+    rig = {
+      root,
+      pylonA,
+      pylonB,
+      beamGroup,
+      floorGlow,
+      floorGlowMat,
+      curtainMesh,
+      curtainMat,
+      coreCylinder,
+      coreMat,
+      arcMeshA,
+      arcGeoA,
+      arcMeshB,
+      arcGeoB,
+      arcMat,
+      beamPlane0,
+      beamPlane1,
+      beamPlane2,
+      beamGeo,
+      beamMat,
+    };
+    this.doraemonBarrierPool[index] = rig;
+    return rig;
+  }
+
+  private updateDoraemonBarriers(snap: GameWorldSnapshot): void {
+    const trapBeamDef = resolveTankAnim('si_lanpangzi021_beam', '10000080');
+    let barrierIdx = 0;
+
+    for (let zi = 0; zi < snap.zones.length; zi++) {
+      const z = snap.zones[zi];
+      if (z.kind !== 'doraemonTrap') continue;
+      world2DTo3D(z.x, z.y, this.tmp3D);
+      const r3d = z.radius / WORLD_SCALE_K;
+      if (!this.isInScene(this.tmp3D.x, this.camFocusPos.y, this.tmp3D.z, r3d + 6)) continue;
+
+      const rig = this.getOrCreateDoraemonBarrierRig(barrierIdx++);
+      rig.root.visible = true;
+
+      const angle = z.facingAngle ?? 0;
+      const dirX = Math.cos(angle);
+      const dirZ = Math.sin(angle);
+      const halfSpan = r3d * 0.88;
+
+      const ax = this.tmp3D.x - dirX * halfSpan;
+      const az = this.tmp3D.z - dirZ * halfSpan;
+      const bx = this.tmp3D.x + dirX * halfSpan;
+      const bz = this.tmp3D.z + dirZ * halfSpan;
+      const ayGround = this.groundHeightAt(ax, az);
+      const byGround = this.groundHeightAt(bx, bz);
+
+      const armed = z.detonated;
+      const armProg = armed ? 1 : THREE.MathUtils.clamp(1 - z.delay / 0.5, 0, 1);
+      const fade = armed ? THREE.MathUtils.clamp(z.life / 0.35, 0, 1) : 1;
+      const orbH = armed ? 1.18 : 0.3 + armProg * 0.88;
+      const pylonScale = (0.75 + 0.25 * armProg) * fade;
+
+      const updatePylon = (pylon: DoraemonPylon3D, px: number, py: number, pz: number, phaseShift: number) => {
+        pylon.group.position.set(px, py, pz);
+        pylon.group.scale.setScalar(Math.max(0.01, pylonScale));
+        const postH = Math.max(0.18, orbH - 0.14);
+        pylon.post.scale.set(1, postH, 1);
+        pylon.post.position.y = 0.12 + postH * 0.5;
+        pylon.orb.position.y = orbH;
+        const orbPulse = 1 + 0.08 * Math.sin(this.simTime * 14 + phaseShift);
+        pylon.orb.scale.setScalar(orbPulse);
+        pylon.gyroRing.position.y = orbH;
+        pylon.gyroRing.rotation.set(0.62, this.simTime * 4.6 + phaseShift, this.simTime * 2.1);
+
+        if (armed) {
+          pylon.orbMat.color.setHex(0xbae6fd);
+          pylon.orbMat.emissive.setHex(0x38bdf8);
+          pylon.orbMat.emissiveIntensity = 2.3 * fade;
+          pylon.collarMat.emissive.setHex(0x0284c7);
+          pylon.gyroMat.emissive.setHex(0x0ea5e9);
+        } else {
+          pylon.orbMat.color.setHex(0xfef08a);
+          pylon.orbMat.emissive.setHex(0xfacc15);
+          pylon.orbMat.emissiveIntensity = 1.6 + 0.6 * Math.sin(this.simTime * 18);
+          pylon.collarMat.emissive.setHex(0xca8a04);
+          pylon.gyroMat.emissive.setHex(0xfacc15);
+        }
+      };
+
+      updatePylon(rig.pylonA, ax, ayGround, az, z.id * 0.7);
+      updatePylon(rig.pylonB, bx, byGround, bz, z.id * 0.7 + Math.PI * 0.5);
+
+      const dx = bx - ax;
+      const dy = byGround + orbH - (ayGround + orbH);
+      const dz = bz - az;
+      const span3D = Math.max(0.5, Math.hypot(dx, dy, dz));
+      const yaw = -Math.atan2(dz, dx);
+      const pitchZ = Math.atan2(dy, Math.hypot(dx, dz));
+
+      rig.beamGroup.position.set(
+        (ax + bx) * 0.5,
+        (ayGround + byGround) * 0.5 + orbH,
+        (az + bz) * 0.5
+      );
+      rig.beamGroup.rotation.order = 'YXZ';
+      rig.beamGroup.rotation.set(0, yaw, pitchZ);
+
+      rig.floorGlow.position.set(0, -orbH + 0.06, 0);
+      rig.floorGlow.scale.set(span3D + 0.65, armed ? 1.0 : 0.45, 1);
+      rig.floorGlowMat.color.setHex(armed ? 0x38bdf8 : 0xfacc15);
+      rig.floorGlowMat.opacity = (armed ? 0.78 : 0.55) * fade;
+
+      const curtainH = Math.max(0.15, orbH - 0.1);
+      rig.curtainMesh.position.set(0, -curtainH * 0.5, 0);
+      rig.curtainMesh.scale.set(span3D, curtainH, 1);
+      rig.curtainMat.color.setHex(armed ? 0x7dd3fc : 0xfde047);
+      rig.curtainMat.opacity = (armed ? 0.54 + 0.08 * Math.sin(this.simTime * 16) : 0.24) * fade;
+
+      if (!armed) {
+        rig.coreCylinder.visible = true;
+        rig.coreCylinder.scale.set(0.38, span3D, 0.38);
+        rig.coreMat.color.setHex(0xfef08a);
+        rig.coreMat.opacity = 0.55 * armProg;
+        rig.arcMeshA.visible = false;
+        rig.arcMeshB.visible = false;
+        rig.beamPlane0.visible = false;
+        rig.beamPlane1.visible = false;
+        rig.beamPlane2.visible = false;
+        continue;
+      }
+
+      const corePulse = 0.88 + 0.24 * Math.sin(this.simTime * 22 + z.id);
+      rig.coreCylinder.visible = true;
+      rig.coreCylinder.scale.set(corePulse, span3D, corePulse);
+      rig.coreMat.color.setHex(0xe0f2fe);
+      rig.coreMat.opacity = 0.88 * fade;
+
+      rig.arcMeshA.visible = true;
+      rig.arcMeshB.visible = true;
+      rig.arcMeshA.scale.set(span3D, 1, 1);
+      rig.arcMeshB.scale.set(span3D, 1, 1);
+      rig.arcMat.opacity = 0.92 * fade;
+      const arcPhase = this.simTime * 28 + z.id * 1.9;
+      WorldRenderer.updateDynamicLightningRibbon(rig.arcGeoA, 18, arcPhase, 0.24, 0.055, true);
+      WorldRenderer.updateDynamicLightningRibbon(rig.arcGeoB, 18, arcPhase + 2.3, 0.24, 0.055, false);
+
+      let hasBeamSprite = false;
+      if (trapBeamDef && trapBeamDef.frames.length > 4) {
         const trapAge = Math.max(0, z.maxLife - z.life);
         const rawIdx = Math.floor(trapAge * trapBeamDef.fps);
         const frameIdx =
-          rawIdx < 4 ? rawIdx : 4 + ((rawIdx - 4) % (trapBeamDef.frames.length - 4));
+          rawIdx < 4 ? 4 + rawIdx : 4 + ((rawIdx - 4) % (trapBeamDef.frames.length - 4));
         const frame = trapBeamDef.frames[frameIdx];
         const tex =
           frame && !frame.empty
             ? this.spriteBank.getDoraemonCleanBeamTexture(frame.atlasUrl, trapBeamDef.frames)
             : null;
-        if (!tex) continue;
-        const texImg = tex.image as {
-          naturalWidth?: number;
-          naturalHeight?: number;
-          width?: number;
-          height?: number;
-        };
-        const imgW = texImg.naturalWidth || texImg.width || 0;
-        const imgH = texImg.naturalHeight || texImg.height || 0;
-        if (imgW <= 0 || imgH <= 0) continue;
-
-        const beamScale = (r3d * 2.15) / (286 * VFX_PX_TO_3D);
-        const wM = frame.w * beamScale * VFX_PX_TO_3D;
-        const hM = frame.h * beamScale * VFX_PX_TO_3D;
-        const groundY = this.groundHeightAt(this.tmp3D.x, this.tmp3D.z);
-        const rig = this.getOrCreateSkillRig(poolIdx++);
-        rig.material.map = tex;
-        rig.material.blending = THREE.NormalBlending;
-        setPlaneSubRectUV(rig.geometry, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH, false);
-
-        this.tmpQuatA.setFromEuler(this.tmpEuler.set(-Math.PI / 2, -(z.angle ?? 0), 0, 'YXZ'));
-        rig.mesh.visible = true;
-        rig.mesh.position.set(this.tmp3D.x, groundY + 0.56, this.tmp3D.z);
-        rig.mesh.quaternion.copy(this.tmpQuatA);
-        rig.mesh.scale.set(wM, hM, 1);
-        rig.mesh.renderOrder = 5;
-        rig.crossMeshA.visible = false;
-        rig.crossMeshB.visible = false;
+        if (tex) {
+          const texImg = tex.image as {
+            naturalWidth?: number;
+            naturalHeight?: number;
+            width?: number;
+            height?: number;
+          };
+          const imgW = texImg.naturalWidth || texImg.width || 0;
+          const imgH = texImg.naturalHeight || texImg.height || 0;
+          if (imgW > 0 && imgH > 0) {
+            const cxL = frame.w < 260 ? 27 : 33;
+            const orbSpanRatio = Math.max(0.45, 1 - (2 * cxL) / frame.w);
+            const wM = span3D / orbSpanRatio;
+            const hM = frame.h * (wM / frame.w) * 0.62;
+            rig.beamMat.map = tex;
+            rig.beamMat.opacity = 0.94 * fade;
+            setPlaneSubRectUV(rig.beamGeo, frame.sx, frame.sy, frame.w, frame.h, imgW, imgH, false);
+            rig.beamPlane0.scale.set(wM, hM, 1);
+            rig.beamPlane1.scale.set(wM, hM, 1);
+            rig.beamPlane2.scale.set(wM, hM, 1);
+            hasBeamSprite = true;
+          }
+        }
       }
+      rig.beamPlane0.visible = hasBeamSprite;
+      rig.beamPlane1.visible = hasBeamSprite;
+      rig.beamPlane2.visible = hasBeamSprite;
     }
 
-    for (let i = poolIdx; i < this.skillPool.length; i++) {
-      this.skillPool[i].mesh.visible = false;
-      this.skillPool[i].crossMeshA.visible = false;
-      this.skillPool[i].crossMeshB.visible = false;
+    for (let i = barrierIdx; i < this.doraemonBarrierPool.length; i++) {
+      this.doraemonBarrierPool[i].root.visible = false;
     }
   }
 
@@ -5269,12 +5992,14 @@ export class WorldRenderer {
     this.updateActorRig(this.playerRig, snap.player, camYaw, Boolean(snap.bot));
     this.updateActorRig(this.botRig, snap.bot, camYaw, true);
     this.updateSasukeDecoys(snap, camYaw);
+    this.updateKakashiWoodDecoys(snap);
     this.updateEnemies(snap.enemies);
     this.updateChests(snap);
     this.updateProjectiles(snap);
     this.updateSlashes(snap);
     this.updateAfterImages(snap, camYaw);
     this.updateZones(snap);
+    this.updateDoraemonBarriers(snap);
     this.updateSpriteEffects(snap);
     this.updateParticles(snap);
     this.updateFloatingTexts(snap);
@@ -5400,6 +6125,9 @@ export class WorldRenderer {
     this.debugOverlayInst = null;
     this.debugLines = null;
     this.skillPool.length = 0;
+    this.doraemonBarrierPool.length = 0;
+    this.kakashiWoodPool.length = 0;
+    this.sasukeDecoyPool.length = 0;
     this.bulletSheetPool.length = 0;
     this.floatTextPool.length = 0;
     this.terrainMeshes.length = 0;

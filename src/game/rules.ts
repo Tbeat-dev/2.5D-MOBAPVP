@@ -77,7 +77,7 @@ export function getRpgSkillCost(heroId: HeroId, slot: 'q' | 'e' | 'r'): number {
     case 'thor':
       return slot === 'q' ? 20 : slot === 'e' ? 35 : 45;
     case 'kakashi':
-      return slot === 'q' ? 25 : slot === 'e' ? 75 : 25;
+      return slot === 'q' ? 10 : slot === 'e' ? 75 : 25;
     case 'doraemon':
       return slot === 'q' ? 25 : slot === 'e' ? 60 : 35;
     case 'luffy':
@@ -91,12 +91,19 @@ export function getRpgSkillCost(heroId: HeroId, slot: 'q' | 'e' | 'r'): number {
 }
 
 export function getRpgEffectiveSkillCost(
-  actor: Pick<Player, 'heroId' | 'sasukeIndraReadyTimer' | 'sasukeCounterMarkTimer'>,
+  actor: Pick<Player, 'heroId' | 'sasukeIndraReadyTimer' | 'sasukeCounterMarkTimer'> & {
+    kakashiBorrowedHeroId?: HeroId | null;
+    kakashiKamuiActive?: boolean;
+  },
   slot: 'q' | 'e' | 'r'
 ): number {
   if (actor.heroId === 'sasuke') {
     if (slot === 'e' && actor.sasukeIndraReadyTimer > 0) return 0;
     if (slot === 'r' && actor.sasukeCounterMarkTimer > 0) return 0;
+  }
+  if (actor.heroId === 'kakashi') {
+    if (slot === 'q' && actor.kakashiBorrowedHeroId) return 0;
+    if (slot === 'e' && actor.kakashiKamuiActive) return 0;
   }
   return getRpgSkillCost(actor.heroId, slot);
 }
@@ -174,8 +181,8 @@ export function createInitialPlayer(
     eMaxCd = 25;
     rMaxCd = 8;
   } else if (heroId === 'kakashi') {
-    qMaxCd = 6;
-    eMaxCd = 25;
+    qMaxCd = 7;
+    eMaxCd = 30;
     rMaxCd = 8;
   } else if (heroId === 'doraemon') {
     qMaxCd = 8;
@@ -319,7 +326,9 @@ export function createInitialPlayer(
 
     kakashiQShots: 0,
     kakashiQBuffTimer: 0,
+    kakashiBorrowedHeroId: null,
     kakashiEmpowerTimer: 0,
+    kakashiVanishTimer: 0,
     kakashiPassiveStacks: 0,
     kakashiPassiveTimer: 0,
     kakashiSubCd: 0,
@@ -378,6 +387,14 @@ export function createPvpBot(
 
 export function getPlayerPower(p: Pick<Player, 'baseDamage' | 'swordLevel'>): number {
   return p.baseDamage * (1 + (p.swordLevel - 1) * 0.25);
+}
+
+export function getKakashiEffectivePower(
+  p: Pick<Player, 'heroId' | 'baseDamage' | 'swordLevel' | 'kakashiPassiveStacks'>
+): number {
+  const base = getPlayerPower(p);
+  if (p.heroId !== 'kakashi') return base;
+  return base * getKakashiSkillMultiplier(p.kakashiPassiveStacks);
 }
 
 export function buildWorldData(): WorldData {
@@ -996,14 +1013,80 @@ export function getSasukeBasicComboSpec(comboStep: number): SasukeMeleeComboSpec
 }
 
 export function getKakashiSkillMultiplier(stacks: number): number {
-  return 1 + 0.1 * clamp(stacks, 0, 5);
+  return 1 + 0.05 * clamp(stacks, 0, 5);
 }
 
 export function grantKakashiMasteryStack(attacker: Player): number {
   attacker.kakashiPassiveStacks = Math.min(5, attacker.kakashiPassiveStacks + 1);
-  attacker.kakashiPassiveTimer = 10.0;
+  attacker.kakashiPassiveTimer = 5.0;
   attacker.mana = Math.min(attacker.maxMana, attacker.mana + 10);
   return attacker.kakashiPassiveStacks;
+}
+
+export function computeKakashiSkillPassiveTrueDamage(effectiveAttack: number): number {
+  return Math.max(1, Math.round(effectiveAttack * 0.5));
+}
+
+export const KAKASHI_COPY_RANGE = 420;
+
+export function resolveKakashiPveCopyHero(kind: EnemyKind): HeroId {
+  switch (kind) {
+    case 'slime':
+      return 'chopper';
+    case 'skeleton':
+      return 'zoro';
+    case 'acolyte':
+    default:
+      return 'apocalypse';
+  }
+}
+
+export interface KakashiCopyTargetResult {
+  heroId: HeroId;
+  x: number;
+  y: number;
+}
+
+export function findKakashiCopyTarget(
+  caster: Pick<Player, 'x' | 'y'>,
+  mode: GameMode,
+  aimX: number,
+  aimY: number,
+  pvpOpponent: Pick<Player, 'heroId' | 'x' | 'y' | 'radius' | 'hp' | 'sasukeStealthTimer' | 'kakashiStealthTimer'> | null,
+  enemies: readonly Pick<Enemy, 'kind' | 'x' | 'y' | 'radius' | 'aiState'>[]
+): KakashiCopyTargetResult | null {
+  if (mode === 'pvp') {
+    if (!pvpOpponent || pvpOpponent.hp <= 0) return null;
+    const isStealthed =
+      (pvpOpponent.heroId === 'sasuke' && pvpOpponent.sasukeStealthTimer > 0) ||
+      (pvpOpponent.heroId === 'kakashi' && pvpOpponent.kakashiStealthTimer > 0);
+    if (isStealthed) return null;
+    if (Math.hypot(pvpOpponent.x - caster.x, pvpOpponent.y - caster.y) > KAKASHI_COPY_RANGE + pvpOpponent.radius) {
+      return null;
+    }
+    return {
+      heroId: pvpOpponent.heroId,
+      x: pvpOpponent.x,
+      y: pvpOpponent.y,
+    };
+  }
+
+  let bestScore = Infinity;
+  let best: KakashiCopyTargetResult | null = null;
+  for (const en of enemies) {
+    if (en.aiState === 'ko') continue;
+    if (Math.hypot(en.x - caster.x, en.y - caster.y) > KAKASHI_COPY_RANGE + en.radius) continue;
+    const score = Math.hypot(en.x - aimX, en.y - aimY);
+    if (score < bestScore) {
+      bestScore = score;
+      best = {
+        heroId: resolveKakashiPveCopyHero(en.kind),
+        x: en.x,
+        y: en.y,
+      };
+    }
+  }
+  return best;
 }
 
 export interface DoraemonMarkableTarget {
@@ -1040,6 +1123,10 @@ export function triggerDoraemonDamageSpeedBoost(victim: Player): boolean {
   victim.speedBoostTimer = Math.max(victim.speedBoostTimer, 2.0);
   victim.speedBoostPct = Math.max(victim.speedBoostPct, 0.25);
   return true;
+}
+
+export function getDoraemonTrapLineAngle(aimAngle: number): number {
+  return aimAngle + Math.PI * 0.5;
 }
 
 export function triggerDoraemonFlightPassive(victim: Player): boolean {
@@ -1532,7 +1619,8 @@ export function stepEnemyAI(
   enemy: Enemy,
   player: Player,
   dt: number,
-  canClaimAttackToken: boolean
+  canClaimAttackToken: boolean,
+  inKamuiStasis = false
 ): {
   spawnProjectile: boolean;
   meleeHitPlayer: boolean;
@@ -1579,6 +1667,16 @@ export function stepEnemyAI(
     enemy.vy *= Math.pow(0.03, dt);
     enemy.x += enemy.vx * dt;
     enemy.y += enemy.vy * dt;
+    return { spawnProjectile, meleeHitPlayer };
+  }
+
+  if (inKamuiStasis) {
+    enemy.vx = 0;
+    enemy.vy = 0;
+    if (enemy.aiState === 'windup' || enemy.aiState === 'attack') {
+      enemy.aiState = 'chase';
+      enemy.stateTimer = 0;
+    }
     return { spawnProjectile, meleeHitPlayer };
   }
 
@@ -1805,9 +1903,30 @@ export function stepPvpBotDecision(
   const aimY = opponent.y + opponent.vy * leadTime;
 
   const narutoHasQShots = bot.heroId === 'naruto' && bot.narutoShots > 0 && bot.narutoQBuffTimer > 0;
-  const kakashiHasQShots = bot.heroId === 'kakashi' && bot.kakashiQShots > 0 && bot.kakashiQBuffTimer > 0;
-  const isMelee = isMeleeDuelistHero(bot.heroId) && !narutoHasQShots && !kakashiHasQShots;
+  const isMelee = isMeleeDuelistHero(bot.heroId) && !narutoHasQShots;
   const hasLineOfSight = !segmentIntersectsObstacle(bot.x, bot.y, opponent.x, opponent.y, obstacles, 6);
+
+  const botInKamuiStasis = zones.some(
+    (z) =>
+      z.kind === 'kakashiKamui' &&
+      z.delay <= 0 &&
+      z.life > 0 &&
+      Math.hypot(bot.x - z.x, bot.y - z.y) <= z.radius
+  );
+  if (botInKamuiStasis) {
+    return {
+      moveX: 0,
+      moveY: 0,
+      aimX,
+      aimY,
+      wantsHeal: false,
+      wantsFlash: false,
+      wantsBasic: false,
+      wantsQ: false,
+      wantsE: false,
+      wantsR: false,
+    };
+  }
 
   let rawMoveX = 0;
   let rawMoveY = 0;
@@ -1911,8 +2030,8 @@ export function stepPvpBotDecision(
             ? 460
             : 98
           : bot.heroId === 'kakashi'
-            ? kakashiHasQShots
-              ? 460
+            ? bot.kakashiEmpowerTimer > 0
+              ? 300
               : 98
             : bot.heroId === 'apocalypse'
               ? 540
@@ -1951,7 +2070,10 @@ export function stepPvpBotDecision(
     brain.skillThinkTimer <= 0
   ) {
     const canMove = bot.rootTimer <= 0;
-    const canQ = bot.qCd <= 0 && bot.qCharges > 0 && bot.mana >= getRpgEffectiveSkillCost(bot, 'q');
+    const canQ =
+      ((bot.heroId === 'kakashi' && bot.kakashiBorrowedHeroId !== null) || bot.qCd <= 0) &&
+      bot.qCharges > 0 &&
+      bot.mana >= getRpgEffectiveSkillCost(bot, 'q');
     const canE = bot.eCd <= 0 && bot.eCharges > 0 && bot.mana >= getRpgEffectiveSkillCost(bot, 'e');
     const canR =
       (bot.heroId === 'zoro' && bot.reflectCharges > 0) ||
@@ -2007,9 +2129,11 @@ export function stepPvpBotDecision(
     } else if (bot.heroId === 'kakashi') {
       if (canR && canMove && dist <= 470 && dist >= 70 && hasLineOfSight) {
         wantsR = true;
-      } else if (canE && dist <= 420) {
+      } else if (canE && dist <= 185) {
         wantsE = true;
-      } else if (canQ && bot.kakashiQShots <= 0 && dist <= 500) {
+      } else if (canQ && bot.kakashiBorrowedHeroId !== null && dist <= 460) {
+        wantsQ = true;
+      } else if (canQ && !bot.kakashiBorrowedHeroId && !opponentStealthed && dist <= KAKASHI_COPY_RANGE) {
         wantsQ = true;
       }
     } else if (bot.heroId === 'doraemon') {

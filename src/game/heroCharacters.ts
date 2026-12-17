@@ -168,6 +168,26 @@ const TANK_SPRITE_FOOT_ANCHOR_Y: Record<TankSpriteHeroId, Record<TankSpriteDirec
     north: 55,
     'north-east': 56,
   },
+  kakashi: {
+    east: 53,
+    'south-east': 53,
+    south: 53,
+    'south-west': 53,
+    west: 53,
+    'north-west': 53,
+    north: 52,
+    'north-east': 53,
+  },
+  naruto: {
+    east: 57,
+    'south-east': 57,
+    south: 57,
+    'south-west': 57,
+    west: 57,
+    'north-west': 57,
+    north: 56,
+    'north-east': 57,
+  },
 };
 
 function drawTankAnimationSprite(
@@ -1003,8 +1023,10 @@ function drawApocalypse(
 function drawNaruto(
   ctx: CanvasRenderingContext2D,
   player: Player,
-  time: number
+  time: number,
+  getImage?: (url: string) => HTMLImageElement | null
 ): void {
+  if (getImage && drawTankAnimationSprite(ctx, player, time, getImage, 14.5, 6.4, 13)) return;
   const flash = player.hitFlashTimer > 0;
   const nineTails = player.narutoNineTailsTimer > 0;
   const bob = player.isMoving ? Math.sin(player.walkDist * 0.16) * 2.1 : Math.sin(time * 3.1) * 0.6;
@@ -1128,6 +1150,63 @@ function drawNaruto(
   }
 }
 
+function drawKakashi(
+  ctx: CanvasRenderingContext2D,
+  player: Player,
+  time: number,
+  getImage?: (url: string) => HTMLImageElement | null
+): void {
+  if (getImage && drawTankAnimationSprite(ctx, player, time, getImage, 14.5, 6.4, 13)) return;
+  const flash = player.hitFlashTimer > 0;
+  const bob = player.isMoving ? Math.sin(player.walkDist * 0.16) * 2.1 : Math.sin(time * 3.0) * 0.6;
+  const outline = '#0e131b';
+  const facing = player.facingAngle;
+
+  drawGroundShadow(ctx, 14.5, 6.4, 13);
+  ctx.scale(player.squashX, player.squashY);
+
+  drawStrideFeet(ctx, player.walkDist, player.isMoving, flash ? '#ffffff' : '#1e293b', outline, 10);
+
+  ctx.fillStyle = flash ? '#ffffff' : '#334155';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(-9.5, -8.5 + bob, 19, 17.5, 5);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(-9.5, -8.5 + bob, 19, 9.5);
+  }
+
+  ctx.fillStyle = flash ? '#ffffff' : '#f4cfb0';
+  ctx.beginPath();
+  ctx.arc(0, -15.5 + bob, 8.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (!flash) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.moveTo(-9, -18 + bob);
+    ctx.lineTo(-10, -25 + bob);
+    ctx.lineTo(-3, -24 + bob);
+    ctx.lineTo(1, -28 + bob);
+    ctx.lineTo(6, -24 + bob);
+    ctx.lineTo(9.5, -18 + bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(-8.5, -15 + bob, 17, 6);
+    const ex = Math.cos(facing) * 2.5;
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(ex + 1.5, -17.5 + bob, 2.2, 2.2);
+  }
+}
+
 function drawDoraemon(
   ctx: CanvasRenderingContext2D,
   player: Player,
@@ -1240,7 +1319,10 @@ export function drawHumanoidHero(
       drawApocalypse(ctx, player, time, getImage);
       break;
     case 'naruto':
-      drawNaruto(ctx, player, time);
+      drawNaruto(ctx, player, time, getImage);
+      break;
+    case 'kakashi':
+      drawKakashi(ctx, player, time, getImage);
       break;
     case 'doraemon':
       drawDoraemon(ctx, player, time, getImage);

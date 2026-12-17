@@ -1,4 +1,10 @@
-export type TankSpriteHeroId = 'chopper' | 'apocalypse' | 'panda' | 'thor';
+export type TankSpriteHeroId =
+  | 'chopper'
+  | 'apocalypse'
+  | 'panda'
+  | 'thor'
+  | 'kakashi'
+  | 'naruto';
 export type TankSpriteState = 'idle' | 'running' | 'attack';
 export type TankSpriteDirection =
   | 'east'
@@ -15,10 +21,14 @@ interface TankSpriteClip {
   fps: number;
 }
 
-export const TANK_SPRITE_CONFIG: Record<
-  TankSpriteHeroId,
-  { tankId: string; clips: Record<TankSpriteState, TankSpriteClip> }
-> = {
+interface TankSpriteConfigEntry {
+  tankId: string;
+  basePath?: string;
+  animDirNames?: Record<TankSpriteState, string>;
+  clips: Record<TankSpriteState, TankSpriteClip>;
+}
+
+export const TANK_SPRITE_CONFIG: Record<TankSpriteHeroId, TankSpriteConfigEntry> = {
   chopper: {
     tankId: '10000029',
     clips: {
@@ -51,10 +61,45 @@ export const TANK_SPRITE_CONFIG: Record<
       attack: { frameCount: 9, fps: 24 },
     },
   },
+  kakashi: {
+    tankId: '10000055',
+    basePath: '/character_animate/kakashi_/Idle/animations',
+    animDirNames: {
+      idle: 'Idle',
+      running: 'Running',
+      attack: 'Create_a_spectacular_2D_pixel_art_Chidori_skill_ef',
+    },
+    clips: {
+      idle: { frameCount: 8, fps: 8 },
+      running: { frameCount: 8, fps: 13 },
+      attack: { frameCount: 9, fps: 24 },
+    },
+  },
+  naruto: {
+    tankId: '10000044',
+    basePath: '/character_animate/naruto_/Idle/animations',
+    animDirNames: {
+      idle: 'Idle',
+      running: 'Running',
+      attack: '2D_anime-style_Rasengan_VFX_a_glowing_spherical_bl',
+    },
+    clips: {
+      idle: { frameCount: 8, fps: 8 },
+      running: { frameCount: 8, fps: 13 },
+      attack: { frameCount: 9, fps: 24 },
+    },
+  },
 };
 
 export function isTankSpriteHero(heroId: string): heroId is TankSpriteHeroId {
-  return heroId === 'chopper' || heroId === 'apocalypse' || heroId === 'panda' || heroId === 'thor';
+  return (
+    heroId === 'chopper' ||
+    heroId === 'apocalypse' ||
+    heroId === 'panda' ||
+    heroId === 'thor' ||
+    heroId === 'kakashi' ||
+    heroId === 'naruto'
+  );
 }
 
 export const TANK_SPRITE_DIRECTIONS: readonly TankSpriteDirection[] = [
@@ -85,7 +130,9 @@ export function getTankSpriteFrameUrl(
   const clip = config.clips[state];
   const safeIndex = Math.max(0, Math.min(clip.frameCount - 1, Math.floor(frameIndex)));
   const padded = String(safeIndex).padStart(3, '0');
-  return `/tanks/${config.tankId}/animations/${state}/${direction}/frame_${padded}.png`;
+  const basePath = config.basePath ?? `/tanks/${config.tankId}/animations`;
+  const folder = config.animDirNames?.[state] ?? state;
+  return `${basePath}/${folder}/${direction}/frame_${padded}.png`;
 }
 
 export function getTankSpriteAttackDuration(heroId: string): number {
